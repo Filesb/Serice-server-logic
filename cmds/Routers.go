@@ -16,28 +16,28 @@ func apiRouters(r *mux.Router, c Controllers) {
 	getRouter := r.Methods(http.MethodGet).Subrouter()
 
 	postRouter.HandleFunc("/login/api", func(writer http.ResponseWriter, request *http.Request) {
-		c.login.LoginController(writer, request)
+		c.Login.LoginController(writer, request)
 	})
 
 	postRouter.HandleFunc("/register/api", func(writer http.ResponseWriter, request *http.Request) {
-		c.register.Register(writer, request)
+		c.Register.Register(writer, request)
 	})
 	postRouter.HandleFunc("/upload/api", func(writer http.ResponseWriter, request *http.Request) {
-		c.uploader.FileUploader(writer, request)
+		c.Uploader.FileUploader(writer, request)
 	})
 	postRouter.HandleFunc("/uploadEncrypt/api", func(writer http.ResponseWriter, request *http.Request) {
-		c.encryptUpload.FileUploaderEncrypt(writer, request)
+		c.EncryptUpload.FileUploaderEncrypt(writer, request)
 	})
 	getRouter.HandleFunc("/doUrl/api", func(writer http.ResponseWriter, request *http.Request) {
-		c.urlBuild.SetUrl(writer, request)
+		c.UrlBuild.SetUrl(writer, request)
 	})
 
 	getRouter.HandleFunc("/d/{name}", func(writer http.ResponseWriter, request *http.Request) {
-		c.download.Download(writer, request)
+		c.Download.Download(writer, request)
 	})
 
 	getRouter.HandleFunc("/d2/{name}", func(writer http.ResponseWriter, request *http.Request) {
-		c.encryptDownload.DownloadEncrypt(writer, request)
+		c.EncryptDownload.DownloadEncrypt(writer, request)
 	})
 }
 

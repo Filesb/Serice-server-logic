@@ -33,17 +33,15 @@ func main() {
 	cryptoCollector := cmds.GetCryptoCollector()
 	databaseCollector := cmds.GetDatabaseCollector(connections.Db)
 	fileTransferringCollector := cmds.GetFileTransferringCollector()
-	parserCollector := cmds.GetNewParsersCollector()
-	redisCollector := cmds.GetNewRedisCollector(connections.Conn)
-	sessionKeys := cmds.GetNewSessionKeysCollector()
-	authTokensCollector := cmds.GetNewTokensAuthCollector()
-	sessionCollector := cmds.GetNewSessionCollector()
+	parserCollector := cmds.GetParsersCollector()
+	redisCollector := cmds.GetRedisCollector(connections.Conn)
+	authTokensCollector := cmds.GetTokensAuthCollector()
+	sessionCollector := cmds.GetSessionCollector()
 	apps := cmds.CollectApplicationBuilders(cmds.CollectorsApp{
 		FileTransferringCollector: fileTransferringCollector,
 		RedisCollector:            redisCollector,
 		ParserCollector:           parserCollector,
 		CryptoCollector:           cryptoCollector,
-		SessionKeys:               sessionKeys,
 		DatabaseCollector:         databaseCollector,
 		AuthTokensCollector:       authTokensCollector,
 	})

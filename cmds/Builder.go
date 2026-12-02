@@ -72,7 +72,7 @@ func GetLoginApplicationBuilder(L LoginApplication) Application.NewLogin {
 		ReaderDatabase: L.DB.Read,
 		Validate:       &L.Crypt.CryptoCheck,
 		Rf:             &L.Tokens.Rf,
-		Jwt:            &L.Tokens.Rf,
+		Jwt:            &L.Tokens.Jwt,
 	}
 }
 

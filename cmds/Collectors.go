@@ -98,7 +98,7 @@ type ParsersCollector struct {
 	Parser Parsers.Parsing
 }
 
-func GetNewParsersCollector() ParsersCollector {
+func GetParsersCollector() ParsersCollector {
 	return ParsersCollector{
 		Parser: Parsers.GetNewParsing(),
 	}
@@ -111,7 +111,7 @@ type RedisCollector struct {
 	Delete RedisInteration.RedisDelete
 }
 
-func GetNewRedisCollector(r *redis.Client) RedisCollector {
+func GetRedisCollector(r *redis.Client) RedisCollector {
 	RedisInteration.SetHub(r)
 	return RedisCollector{
 		Read:   RedisInteration.NewRedisRead(),
@@ -126,13 +126,13 @@ type TokensAuthCollector struct {
 	Rf  Tokens.RfToken
 }
 
-func GetNewTokensAuthCollector() TokensAuthCollector {
+func GetTokensAuthCollector() TokensAuthCollector {
 	return TokensAuthCollector{
 		Jwt: *Tokens.NewJwtToken(),
 		Rf:  *Tokens.NewRfToken(),
 	}
 }
 
-func GetNewSessionCollector() httpController.Session {
+func GetSessionCollector() httpController.Session {
 	return httpController.GetNewSessionConnect()
 }

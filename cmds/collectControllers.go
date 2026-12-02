@@ -10,14 +10,14 @@ import (
 )
 
 type Controllers struct {
-	download        httpController.DownloadController
-	encryptDownload httpController.DownloadEncryptController
-	uploader        httpController.UploadController
-	encryptUpload   httpController.UploadEncryptController
-	login           httpController.LoginController
-	register        httpController.RegisterController
-	urlBuild        httpController.BuildUrlController
-	checkUser       httpController.CheckUserAuthController
+	Download        httpController.DownloadController
+	EncryptDownload httpController.DownloadEncryptController
+	Uploader        httpController.UploadController
+	EncryptUpload   httpController.UploadEncryptController
+	Login           httpController.LoginController
+	Register        httpController.RegisterController
+	UrlBuild        httpController.BuildUrlController
+	CheckUser       httpController.CheckUserAuthController
 }
 
 type CollectorsController struct {
@@ -55,13 +55,13 @@ func CollectControllers(c CollectorsController) Controllers {
 	controllerUrlBuild := GetControllerUrlBuildBuilder()
 	controllerCheckUser := GetControllerCheckUserBuilder()
 	return Controllers{
-		download:        controllerDownload,
-		encryptDownload: controllerEncryptDownload,
-		uploader:        controllerUploader,
-		encryptUpload:   controllerUploadEncrypt,
-		login:           controllerLogin,
-		register:        controllerRegister,
-		urlBuild:        controllerUrlBuild,
-		checkUser:       controllerCheckUser,
+		Download:        controllerDownload,
+		EncryptDownload: controllerEncryptDownload,
+		Uploader:        controllerUploader,
+		EncryptUpload:   controllerUploadEncrypt,
+		Login:           controllerLogin,
+		Register:        controllerRegister,
+		UrlBuild:        controllerUrlBuild,
+		CheckUser:       controllerCheckUser,
 	}
 }
