@@ -70,12 +70,12 @@ type FileTransferringCollector struct {
 	HttpFileTransferringCollector
 }
 
-func GetFileTransferringCollector() FileTransferringCollector {
+func GetFileTransferringCollector(connection *s3Repo.Connection) FileTransferringCollector {
 	return FileTransferringCollector{
 		S3FileTransferringCollector: S3FileTransferringCollector{
-			Upload:   s3Repo.NewS3Upload(),
-			Download: s3Repo.NewS3Downloader(),
-			Delete:   s3Repo.NewS3Deleter(),
+			Upload:   s3Repo.NewS3Upload(connection),
+			Download: s3Repo.NewS3Downloader(connection),
+			Delete:   s3Repo.NewS3Deleter(connection),
 		},
 		HttpFileTransferringCollector: HttpFileTransferringCollector{
 			Upload: *TransferringHttpRepo.NewHttpUploader(),
@@ -112,12 +112,11 @@ type RedisCollector struct {
 }
 
 func GetRedisCollector(r *redis.Client) RedisCollector {
-	RedisInteration.SetHub(r)
 	return RedisCollector{
-		Read:   RedisInteration.NewRedisRead(),
-		Write:  *RedisInteration.NewRedisWrite(),
-		Check:  RedisInteration.NewRedisCheck(),
-		Delete: RedisInteration.NewRedisDelete(),
+		Read:   RedisInteration.NewRedisRead(r),
+		Write:  *RedisInteration.NewRedisWrite(r),
+		Check:  RedisInteration.NewRedisCheck(r),
+		Delete: RedisInteration.NewRedisDelete(r),
 	}
 }
 

@@ -21,6 +21,7 @@ type NewDownloadEncryptFileControl struct {
 type NewDownloadEncryptDelivery struct {
 	ReaderRedis  DomainLevel.ReadingRedis
 	DeleterRedis DomainLevel.DeleterRedis
+	WriterRedis  DomainLevel.WritingRedis
 }
 
 type NewDownloadEncryptCrypto struct {
@@ -40,15 +41,22 @@ type DownloadEncryptIncomeData struct {
 	EncryptedName string
 }
 
-func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeData) error {
+func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeData) (err error) {
 
 	g, _ := errgroup.WithContext(data.Ctx)
 
-	fileInfoInBytes, err := s.ReaderRedis.GetFileInfo(data.EncryptedName, data.Ctx)
+	fileInfoInBytes, TTL, err := s.ReaderRedis.GetFileInfo(data.Ctx, []byte(data.EncryptedName))
 	if err != nil {
 		return err
 	}
-
+	metadataDeleted := false
+	defer func() {
+		if !metadataDeleted {
+			if restoreErr := s.WriterRedis.ContinueTimer([]byte(data.EncryptedName), TTL); restoreErr != nil {
+				err = errors.Join(err, restoreErr)
+			}
+		}
+	}()
 	key, fileName, err := s.getFileData(fileInfoInBytes)
 	if err != nil {
 		return err
@@ -88,6 +96,8 @@ func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeD
 	if err != nil {
 		return err
 	}
+
+	metadataDeleted = true
 
 	deleteObject, err := s.Deleter.SetName(data.EncryptedName).Make(data.Ctx)
 	if err != nil {

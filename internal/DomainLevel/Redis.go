@@ -1,6 +1,8 @@
 package DomainLevel
 
-import "context"
+import (
+	"context"
+)
 
 const (
 	RedisPassword = "REDIS_PASSWORD"
@@ -10,11 +12,6 @@ const (
 
 type DeleterRedis interface {
 	DeleteFileInfo(string, context.Context) error
-	DeleterFileInfoTest(string, context.Context) error
-}
-type FileInfoLabels struct {
-	InfoAboutFile   []byte `redis:"InfoAboutFile"`
-	IsStartDownload bool   `redis:"IsStartDownload"`
 }
 
 type WriteDataIncomeData struct {
@@ -25,15 +22,10 @@ type WriteDataIncomeData struct {
 
 type WritingRedis interface {
 	WriteData(WriteDataIncomeData) error
-	EnableDownloadingParameter(string, context.Context) error
-}
-
-type RedisChecker interface {
-	ChekIsStartDownload(string, context.Context) bool
-	CheckFileInfoExists(string, context.Context) bool
+	ContinueTimer(InfoName []byte, TTL float64) error
 }
 
 type ReadingRedis interface {
 	GetKey(context.Context) ([]byte, error)
-	GetFileInfo(string, context.Context) ([]byte, error)
+	GetFileInfo(ctx context.Context, Key []byte) (info []byte, TTL float64, err error)
 }

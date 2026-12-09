@@ -32,6 +32,7 @@ func GetDownloadApplicationBuilder(Transferring DownloadBuilderApplication) Appl
 			Decoder:    Transferring.Parse.Parser,
 		},
 		Reader: Transferring.Red.Read,
+		Writer: &Transferring.Red.Write,
 	}
 }
 
@@ -45,11 +46,13 @@ type DownloadEncryptApplication struct {
 func GetDownloadEncryptApplicationBuilder(D DownloadEncryptApplication) Application.DownloadEncrypt {
 	return Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
+			WriterRedis:  &D.Red.Write,
 			ReaderRedis:  D.Red.Read,
 			DeleterRedis: D.Red.Delete,
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: &D.Crypt.AesCtrRealization,
+			Rsa: &D.Crypt.RsaRealization,
 		},
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
 			Uploader:   &D.Transferring.HttpFileTransferringCollector.Upload,
@@ -101,12 +104,8 @@ type UploadApplication struct {
 
 func GetUploadBuilder(U UploadApplication) Application.NewUpload {
 	return Application.NewUpload{
-		NewFileUploaderCrypto: Application.NewFileUploaderCrypto{
-			Generator: U.Crypt.Generate,
-		},
-		NewFileUploaderDataMange: Application.NewFileUploaderDataMange{
-			Encode: U.Parse.Parser,
-		},
+		Generator: U.Crypt.Generate,
+		Encode:    U.Parse.Parser,
 		NewFileUploaderDelivery: Application.NewFileUploaderDelivery{
 			Uploader:   &U.S3.Upload,
 			WriteRedis: &U.Red.Write,
@@ -130,13 +129,11 @@ func GetUploadEncryptBuilder(d UploadEncrypt) Application.UploadEncrypt {
 		NewUploadEncryptCrypto: Application.NewUploadEncryptCrypto{
 			Generate: d.Crypt.Generate,
 			Aes:      &d.Crypt.AesCtrRealization,
+			Rsa:      &d.Crypt.RsaRealization,
 		},
 		NewUploadEncryptDelivery: Application.NewUploadEncryptDelivery{
-			Uploader:     &d.Transferring.S3FileTransferringCollector.Upload,
-			RedisWriter:  &d.Red.Write,
-			RedisChecker: &d.Red.Check,
-			RedisDeleter: d.Red.Delete,
-			Deleter:      &d.Transferring.S3FileTransferringCollector.Delete,
+			Uploader:    &d.Transferring.S3FileTransferringCollector.Upload,
+			RedisWriter: &d.Red.Write,
 		},
 	}
 }

@@ -5,7 +5,7 @@ import (
 	"Kaban/internal/Drivers/Crypto"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"Kaban/internal/Service/Application"
 	"crypto/rand"
@@ -28,11 +28,8 @@ func TestEncryptUploading() Application.UploaderEncryptApplication {
 			Rsa:      Crypto.NewRsaEncryption(),
 		},
 		NewUploadEncryptDelivery: Application.NewUploadEncryptDelivery{
-			Uploader:     fl.U,
-			RedisWriter:  RedisInteration.NewRedisWriteTest(),
-			RedisChecker: RedisInteration.NewRedisCheckTest(),
-			RedisDeleter: RedisInteration.NewRedisDeleteTest(),
-			Deleter:      fl.D_,
+			Uploader:    fl.U,
+			RedisWriter: redisTests.NewRedisWriteTest(),
 		},
 	}
 	return &upload

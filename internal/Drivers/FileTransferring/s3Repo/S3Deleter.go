@@ -10,17 +10,18 @@ import (
 )
 
 type S3Delete struct {
-	fileName string
-	control  *s3.DeleteObjectInput
-	ctx      context.Context
+	connection *Connection
+	fileName   string
+	control    *s3.DeleteObjectInput
+	ctx        context.Context
 }
 
-func NewS3Deleter() S3Delete {
-	return S3Delete{}
+func NewS3Deleter(connection *Connection) S3Delete {
+	return S3Delete{connection: connection}
 }
 
 func (s *S3Delete) Deleter() error {
-	_, err := s3Cred.getConnect().DeleteObject(s.ctx, s.control)
+	_, err := s.connection.client.DeleteObject(s.ctx, s.control)
 	if err != nil {
 		slog.Debug("S3Delete: error to delete an object", "ERROR", err)
 		return ErrorFileDeleted
@@ -48,7 +49,7 @@ func (s *S3Delete) GetFileName() string {
 
 func (s *S3Delete) Make(ctx context.Context) (DomainLevel.Delete, error) {
 	x := &s3.DeleteObjectInput{
-		Bucket: aws.String(s3Cred.getBucket()),
+		Bucket: aws.String(s.connection.bucket),
 		Key:    aws.String(s.GetFileName()),
 	}
 	s.control = x

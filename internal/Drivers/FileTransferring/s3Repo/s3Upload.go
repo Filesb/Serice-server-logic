@@ -14,15 +14,16 @@ import (
 )
 
 type S3Upload struct {
-	uploader  *transfermanager.Client
-	ctx       context.Context
-	extension string
-	name      string
-	size      int64
+	connection *Connection
+	uploader   *transfermanager.Client
+	ctx        context.Context
+	extension  string
+	name       string
+	size       int64
 }
 
-func NewS3Upload() S3Upload {
-	return S3Upload{}
+func NewS3Upload(connection *Connection) S3Upload {
+	return S3Upload{connection: connection}
 }
 func (s *S3Upload) SetName(s2 string) DomainLevel.MakerUploader {
 	s.name = s2
@@ -42,7 +43,7 @@ func (s *S3Upload) SetAdditionalWriter(writer io.Writer) DomainLevel.MakerUpload
 func (s *S3Upload) Upload(reader io.Reader) error {
 
 	sa, err := s.uploader.UploadObject(s.ctx, &transfermanager.UploadObjectInput{
-		Bucket:      aws.String(s3Cred.getBucket()),
+		Bucket:      aws.String(s.connection.bucket),
 		Key:         aws.String(s.name),
 		Body:        reader,
 		ContentType: aws.String(s.extension),
@@ -90,7 +91,7 @@ func (s *S3Upload) Make(ctx context.Context) (DomainLevel.Upload, error) {
 	settings := DomainLevel.GetNewFileSettings(s.size, s.name)
 	parts, goroutines := settings.FindBestOptions()
 	s.extension = settings.FindFormatOfFile()
-	client := transfermanager.New(s3Cred.getConnect(), func(options *transfermanager.Options) {
+	client := transfermanager.New(s.connection.client, func(options *transfermanager.Options) {
 		options.Concurrency = goroutines
 		options.PartSizeBytes = int64(parts)
 	})

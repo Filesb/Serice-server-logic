@@ -3,70 +3,45 @@ package RedisInteration
 import (
 	"Kaban/internal/DomainLevel"
 	"context"
-	"errors"
 	"log/slog"
+	"time"
+
+	"github.com/redis/go-redis/v9"
 )
 
 type RedisWrite struct {
+	client *redis.Client
 }
 
-func NewRedisWrite() *RedisWrite {
-	return &RedisWrite{}
+func NewRedisWrite(client *redis.Client) *RedisWrite {
+	return &RedisWrite{client: client}
 }
 
-func (s *RedisWrite) EnableDownloadingParameter(nameOfFileInfo string, ctx context.Context) error {
-
-	err := hub.RedisConn.HSet(ctx, nameOfFileInfo, "IsStartDownload", true).Err()
+func (s *RedisWrite) ContinueTimer(infoName []byte, ttl float64) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
+	defer cancel()
+	//
+	if ttl == -1 {
+		//If ttl was not configured, just set the default expired time
+		ttl = 5 * time.Minute.Seconds()
+	}
+	ok, err := s.client.PExpire(ctx, string(infoName), time.Duration(ttl*float64(time.Second))).Result()
 	if err != nil {
-		slog.Error("EnableDownloadingParameter;Error set up the labels isStartDownload on true", "ERROR", err.Error())
+		slog.Error("ContinueTime: error to continue the time", "ERROR", err)
 		return err
 	}
-
+	if !ok {
+		return ErrorFindFileInfo
+	}
 	return nil
 }
 
 func (s *RedisWrite) WriteData(data DomainLevel.WriteDataIncomeData) error {
-
-	err := hub.RedisConn.HSet(data.Ctx, data.FileName, DomainLevel.FileInfoLabels{
-		InfoAboutFile:   data.Info,
-		IsStartDownload: false,
-	}).Err()
+	err := s.client.Set(data.Ctx, data.FileName, data.Info, 6*time.Minute).Err()
 	if err != nil {
 		slog.Error("WriteData;Redis WriteData; error to write data", "ERROR", err)
 		return ErrorWrite
 	}
 	return nil
 
-}
-
-type RedisWriteTest struct {
-	datas []DomainLevel.WriteDataIncomeData
-}
-
-func NewRedisWriteTest() *RedisWriteTest {
-	return &RedisWriteTest{}
-}
-
-func (r *RedisWriteTest) WriteData(data DomainLevel.WriteDataIncomeData) error {
-	return nil
-}
-
-func (r *RedisWriteTest) EnableDownloadingParameter(s string, ctx context.Context) error {
-	return nil
-}
-
-type RedisWriteErrorTest struct {
-}
-
-func NewRedisWriteErrorTest() *RedisWriteErrorTest {
-	return &RedisWriteErrorTest{}
-}
-
-func (r RedisWriteErrorTest) WriteData(data DomainLevel.WriteDataIncomeData) error {
-
-	return errors.New("error")
-}
-
-func (r RedisWriteErrorTest) EnableDownloadingParameter(s string, ctx context.Context) error {
-	return nil
 }

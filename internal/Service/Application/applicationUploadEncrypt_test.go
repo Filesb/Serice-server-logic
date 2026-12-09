@@ -5,7 +5,7 @@ import (
 	"Kaban/internal/Drivers/Crypto"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"bytes"
 	"context"
@@ -19,11 +19,8 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 	type fields struct {
 		NewUploadEncryptDataManage NewUploadEncryptDataManage
 		NewUploadEncryptCrypto     NewUploadEncryptCrypto
-		NewUploadEncryptDelivery   NewUploadEncryptDelivery
 	}
 	type args struct {
-		src  io.Reader
-		dst  DomainLevel.Upload
 		data []byte
 		ctx  context.Context
 	}
@@ -37,21 +34,8 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 			Aes:      Crypto.NewAesGcmEncryption(),
 			Rsa:      Crypto.NewRsaEncryption(),
 		},
-		NewUploadEncryptDelivery: func() NewUploadEncryptDelivery {
-			flow := testFileTransfering.GetTestFlow()
-			d := NewUploadEncryptDelivery{
-				Uploader: flow.U,
-				Deleter:  flow.D_,
-			}
-			return d
-		}(),
 	}
 	defaultArgs := args{
-		src: bytes.NewReader([]byte("Example data!")),
-		dst: func() DomainLevel.Upload {
-			u, _ := defaultFields.NewUploadEncryptDelivery.Uploader.Make(nil)
-			return u
-		}(),
 		data: func() []byte {
 			data := make([]byte, defaultFields.NewUploadEncryptCrypto.Aes.GetRequiredOverheadSize()+32)
 			io.ReadFull(rand.Reader, data)
@@ -75,14 +59,13 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 			name:   "test2",
 			fields: defaultFields,
 			args: args{
-				src: defaultArgs.src,
-				dst: defaultArgs.dst,
+
 				data: func() []byte {
 					data := make([]byte, 32+16)
 					io.ReadFull(rand.Reader, data)
 					return data
 				}(),
-				ctx: nil,
+				ctx: defaultArgs.ctx,
 			},
 			wantErr: true,
 		},
@@ -93,17 +76,15 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
 					Aes: Crypto.NewAesCtr(),
 				},
-				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,
 			},
 			args: args{
-				src: defaultArgs.src,
-				dst: defaultArgs.dst,
+
 				data: func() []byte {
 					data := make([]byte, 32+12)
 					io.ReadFull(rand.Reader, data)
 					return data
 				}(),
-				ctx: nil,
+				ctx: defaultArgs.ctx,
 			},
 			wantErr: true,
 		},
@@ -111,8 +92,7 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 			name:   "test4",
 			fields: defaultFields,
 			args: args{
-				src:  defaultArgs.src,
-				dst:  defaultArgs.dst,
+
 				data: nil,
 				ctx:  context.Background(),
 			},
@@ -127,29 +107,25 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 					Aes:      Crypto.NewAesCtr(),
 					Rsa:      defaultFields.NewUploadEncryptCrypto.Rsa,
 				},
-				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,
 			},
 			args: args{
-				src:  defaultArgs.src,
-				dst:  defaultArgs.dst,
+
 				data: nil,
 				ctx:  defaultArgs.ctx,
 			},
 			wantErr: true,
 		},
 		{
-			name: "test6",
+			name: "encryption error with nonempty input",
 			fields: fields{
 				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
 					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
 					Aes:      Crypto.NewAesGcmError(),
 				},
-				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,
 			},
 			args: args{
-				src: defaultArgs.src,
-				dst: defaultArgs.dst,
+
 				data: func() []byte {
 					key := make([]byte, 32+defaultFields.NewUploadEncryptCrypto.Aes.GetRequiredOverheadSize())
 					io.ReadFull(rand.Reader, key)
@@ -165,9 +141,13 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 			sa := &UploadEncrypt{
 				NewUploadEncryptDataManage: tt.fields.NewUploadEncryptDataManage,
 				NewUploadEncryptCrypto:     tt.fields.NewUploadEncryptCrypto,
-				NewUploadEncryptDelivery:   tt.fields.NewUploadEncryptDelivery,
 			}
-			if err := sa.encryptFile(tt.args.src, tt.args.dst, tt.args.data, tt.args.ctx); (err != nil) != tt.wantErr {
+			src := bytes.NewReader([]byte("Example data!"))
+			dst, err := testFileTransfering.GetTestFlow().U.Make(tt.args.ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := sa.encryptFile(src, dst, tt.args.data, tt.args.ctx); (err != nil) != tt.wantErr {
 				t.Errorf("encryptFile() error = %v, wantErr %v", err, tt.wantErr)
 			}
 		})
@@ -201,11 +181,8 @@ func TestUploadEncrypt_UploadEncryptApplication(t *testing.T) {
 		NewUploadEncryptDelivery: func() NewUploadEncryptDelivery {
 			flow := testFileTransfering.GetTestFlow()
 			d := NewUploadEncryptDelivery{
-				Uploader:     flow.U,
-				RedisWriter:  RedisInteration.NewRedisWriteTest(),
-				RedisChecker: RedisInteration.NewRedisCheckTest(),
-				RedisDeleter: RedisInteration.NewRedisDeleteTest(),
-				Deleter:      flow.D_,
+				Uploader:    flow.U,
+				RedisWriter: redisTests.NewRedisWriteTest(),
 			}
 			return d
 		}(),
@@ -287,11 +264,22 @@ func TestUploadEncrypt_UploadEncryptApplication(t *testing.T) {
 				NewUploadEncryptCrypto:     defaultFields.NewUploadEncryptCrypto,
 				Keys:                       defaultFields.Keys,
 				NewUploadEncryptDelivery: NewUploadEncryptDelivery{
-					Uploader:     defaultFields.NewUploadEncryptDelivery.Uploader,
-					RedisWriter:  RedisInteration.NewRedisWriteErrorTest(),
-					RedisChecker: defaultFields.NewUploadEncryptDelivery.RedisChecker,
-					RedisDeleter: defaultFields.NewUploadEncryptDelivery.RedisDeleter,
-					Deleter:      defaultFields.NewUploadEncryptDelivery.Deleter,
+					Uploader:    defaultFields.NewUploadEncryptDelivery.Uploader,
+					RedisWriter: redisTests.NewRedisWriteTest(1),
+				},
+			},
+			args:    defaultArgs.makeArgs(),
+			wantErr: true,
+		},
+		{
+			name: "test6",
+			fields: fields{
+				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
+				NewUploadEncryptCrypto:     defaultFields.NewUploadEncryptCrypto,
+				Keys:                       defaultFields.Keys,
+				NewUploadEncryptDelivery: NewUploadEncryptDelivery{
+					Uploader:    defaultFields.NewUploadEncryptDelivery.Uploader,
+					RedisWriter: redisTests.NewRedisWriteTest(1),
 				},
 			},
 			args:    defaultArgs.makeArgs(),

@@ -1,60 +1,23 @@
 package RedisInteration
 
 import (
-	"Kaban/internal/DomainLevel"
 	"context"
 	"log/slog"
-	"time"
+
+	"github.com/redis/go-redis/v9"
 )
 
 type RedisCheck struct {
+	client *redis.Client
 }
 
-func NewRedisCheck() RedisCheck {
-	return RedisCheck{}
-
+func NewRedisCheck(client *redis.Client) RedisCheck {
+	return RedisCheck{client: client}
 }
 
-func (d *RedisCheck) ChekIsStartDownloadTest(s string, context context.Context) bool {
-
-	select {
-	case <-time.After(1 * time.Second):
-		if ax, ds := context.Value("IsFllen").(bool); ax {
-			if ds {
-				return true
-			}
-			return false
-		}
-		return false
-	case <-context.Done():
-		slog.Error("ChekIsStartDownloadTest;Error context status", "Error", context.Err())
-		return true
-	}
-
-}
-
-func (d *RedisCheck) ChekIsStartDownload(name string, ctx context.Context) bool {
-
-	isExit := DomainLevel.FileInfoLabels{
-		InfoAboutFile:   nil,
-		IsStartDownload: false,
-	}
-	err := hub.RedisConn.HGetAll(ctx, name).Scan(&isExit)
-
-	if err != nil {
-		slog.Error("Can't get the label IsStartDownload", "Error", err)
-		return false
-	}
-	if isExit.IsStartDownload {
-		return true
-	}
-
-	return false
-
-}
 func (d *RedisCheck) CheckFileInfoExists(FileName string, ctx context.Context) bool {
 
-	c, err := hub.RedisConn.Exists(ctx, FileName).Result()
+	c, err := d.client.Exists(ctx, FileName).Result()
 	if err != nil {
 		slog.Error("CheckExistFileInfo error:", "Error", err)
 		return false
@@ -64,20 +27,4 @@ func (d *RedisCheck) CheckFileInfoExists(FileName string, ctx context.Context) b
 		return true
 	}
 	return false
-}
-
-type RedisCheckTest struct {
-}
-
-func NewRedisCheckTest() *RedisCheckTest {
-	return &RedisCheckTest{}
-}
-
-func (r RedisCheckTest) ChekIsStartDownload(s string, ctx context.Context) bool {
-	return false
-}
-
-func (r RedisCheckTest) CheckFileInfoExists(s string, ctx context.Context) bool {
-
-	return true
 }

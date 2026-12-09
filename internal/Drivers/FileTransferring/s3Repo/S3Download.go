@@ -14,15 +14,16 @@ import (
 )
 
 type S3Download struct {
-	name string
-	size int64
-	ctx  context.Context
-	obj  *transfermanager.Client
-	body *io.Reader
+	connection *Connection
+	name       string
+	size       int64
+	ctx        context.Context
+	obj        *transfermanager.Client
+	body       *io.Reader
 }
 
-func NewS3Downloader() S3Download {
-	return S3Download{}
+func NewS3Downloader(connection *Connection) S3Download {
+	return S3Download{connection: connection}
 }
 func (s *S3Download) SetAdditionalReader(reader io.Reader) DomainLevel.MakerDownloader {
 	return s
@@ -30,7 +31,7 @@ func (s *S3Download) SetAdditionalReader(reader io.Reader) DomainLevel.MakerDown
 
 func (s *S3Download) Downloader() (io.Reader, error) {
 	output, err := s.obj.GetObject(s.ctx, &transfermanager.GetObjectInput{
-		Bucket: aws.String(s3Cred.getBucket()),
+		Bucket: aws.String(s.connection.bucket),
 		Key:    aws.String(s.name),
 	})
 	if err == nil {
@@ -84,7 +85,7 @@ func (s *S3Download) Make(ctx context.Context) (DomainLevel.Download, error) {
 	}
 
 	opts, goroutines := DomainLevel.GetNewFileSettings(s.size, "").FindBestOptions()
-	downloadObj := transfermanager.New(s3Cred.getConnect(), func(options *transfermanager.Options) {
+	downloadObj := transfermanager.New(s.connection.client, func(options *transfermanager.Options) {
 		options.Concurrency = goroutines
 		options.PartSizeBytes = int64(opts)
 	})

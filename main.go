@@ -32,7 +32,7 @@ func main() {
 	router := mux.NewRouter()
 	cryptoCollector := cmds.GetCryptoCollector()
 	databaseCollector := cmds.GetDatabaseCollector(connections.Db)
-	fileTransferringCollector := cmds.GetFileTransferringCollector()
+	fileTransferringCollector := cmds.GetFileTransferringCollector(connections.S3)
 	parserCollector := cmds.GetParsersCollector()
 	redisCollector := cmds.GetRedisCollector(connections.Conn)
 	authTokensCollector := cmds.GetTokensAuthCollector()

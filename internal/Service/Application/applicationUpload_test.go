@@ -5,7 +5,7 @@ import (
 	"Kaban/internal/Drivers/Crypto"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"bytes"
 	"context"
@@ -19,26 +19,17 @@ func TestNewUpload_UploadApplication(t *testing.T) {
 	rsaK, _ := rsa.GenerateKey(rand.Reader, 2048)
 
 	DomainLevel.GetCryptoKeys = RepoEncrypterKeys.NewTestEncrypterKeys(x509.MarshalPKCS1PrivateKey(rsaK))
-	type fields struct {
-		NewFileUploaderCrypto    NewFileUploaderCrypto
-		NewFileUploaderDataMange NewFileUploaderDataMange
-		NewFileUploaderDelivery  NewFileUploaderDelivery
-	}
 	type args struct {
 		r UploadIncomeData
 	}
 
 	inputData := bytes.NewReader([]byte("Hello!"))
-	defaultFields := fields{
-		NewFileUploaderCrypto: NewFileUploaderCrypto{
-			Generator: Crypto.GetNewGenerating(),
-		},
-		NewFileUploaderDataMange: NewFileUploaderDataMange{
-			Encode: Parsers.GetNewParsing(),
-		},
+	defaultFields := NewUpload{
+		Generator: Crypto.GetNewGenerating(),
+		Encode:    Parsers.GetNewParsing(),
 		NewFileUploaderDelivery: NewFileUploaderDelivery{
 			Uploader:   testFileTransfering.GetTestFlow().U,
-			WriteRedis: RedisInteration.NewRedisWriteTest(),
+			WriteRedis: redisTests.NewRedisWriteTest(),
 		},
 	}
 	defaultParams := args{
@@ -51,7 +42,7 @@ func TestNewUpload_UploadApplication(t *testing.T) {
 	}
 	tests := []struct {
 		name    string
-		fields  fields
+		fields  NewUpload
 		args    args
 		wantErr bool
 	}{
@@ -76,12 +67,12 @@ func TestNewUpload_UploadApplication(t *testing.T) {
 		},
 		{
 			name: "test3",
-			fields: fields{
-				NewFileUploaderCrypto:    defaultFields.NewFileUploaderCrypto,
-				NewFileUploaderDataMange: defaultFields.NewFileUploaderDataMange,
+			fields: NewUpload{
+				Generator: defaultFields.Generator,
+				Encode:    defaultFields.Encode,
 				NewFileUploaderDelivery: NewFileUploaderDelivery{
 					Uploader:   testFileTransfering.GetTestErrorFlow().U,
-					WriteRedis: RedisInteration.NewRedisWriteTest(),
+					WriteRedis: redisTests.NewRedisWriteTest(),
 				},
 			},
 			args:    defaultParams,
@@ -89,11 +80,9 @@ func TestNewUpload_UploadApplication(t *testing.T) {
 		},
 		{
 			name: "test4",
-			fields: fields{
-				NewFileUploaderCrypto: defaultFields.NewFileUploaderCrypto,
-				NewFileUploaderDataMange: NewFileUploaderDataMange{
-					Encode: Parsers.GetParseError(),
-				},
+			fields: NewUpload{
+				Generator:               defaultFields.Generator,
+				Encode:                  Parsers.GetParseError(),
 				NewFileUploaderDelivery: defaultFields.NewFileUploaderDelivery,
 			},
 			args:    defaultParams,
@@ -102,12 +91,7 @@ func TestNewUpload_UploadApplication(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			sa := &NewUpload{
-				NewFileUploaderCrypto:    tt.fields.NewFileUploaderCrypto,
-				NewFileUploaderDataMange: tt.fields.NewFileUploaderDataMange,
-				NewFileUploaderDelivery:  tt.fields.NewFileUploaderDelivery,
-			}
-			_, err := sa.UploadApplication(tt.args.r)
+			_, err := tt.fields.UploadApplication(tt.args.r)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("UploadApplication() error = %v, wantErr %v", err, tt.wantErr)
 				return

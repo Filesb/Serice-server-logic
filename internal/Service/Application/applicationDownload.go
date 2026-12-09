@@ -3,6 +3,7 @@ package Application
 import (
 	"Kaban/internal/DomainLevel"
 	"context"
+	"errors"
 	"io"
 
 	"golang.org/x/sync/errgroup"
@@ -18,25 +19,31 @@ type DownloadFileControl struct {
 type NewDownload struct {
 	DownloadFileControl
 	Reader DomainLevel.ReadingRedis
+	Writer DomainLevel.WritingRedis
 }
 
-func (sa *NewDownload) DownloadApplication(IncomeContext context.Context, name string, dst io.Writer) error {
-	fileNameInBytes, err := sa.Reader.GetFileInfo(name, IncomeContext)
+func (sa *NewDownload) DownloadApplication(IncomeContext context.Context, name string, dst io.Writer) (err error) {
+	fileNameInBytes, ttl, err := sa.Reader.GetFileInfo(IncomeContext, []byte(name))
 	if err != nil {
 		return err
 	}
+	defer func() {
+		if restoreErr := sa.Writer.ContinueTimer([]byte(name), ttl); restoreErr != nil {
+			err = errors.Join(err, restoreErr)
+		}
+	}()
 	g, _ := errgroup.WithContext(IncomeContext)
 	var trueFileName string
-	err = sa.Decoder.Decode([]byte(trueFileName), fileNameInBytes)
+	err = sa.Decoder.Decode(&trueFileName, fileNameInBytes)
 	if err != nil {
 		return err
 	}
 
-	downloaderObject, err := sa.Downloader.SetName(name).Make(IncomeContext)
+	downloaderObject, err := sa.Downloader.SetName(trueFileName).Make(IncomeContext)
 	if err != nil {
 		return err
 	}
-	uploaded, err := sa.Uploader.SetName(name).SetSize(sa.Downloader.GetFileSize()).SetAdditionalWriter(dst).Make(IncomeContext)
+	uploaded, err := sa.Uploader.SetName(trueFileName).SetSize(sa.Downloader.GetFileSize()).SetAdditionalWriter(dst).Make(IncomeContext)
 	if err != nil {
 		return err
 	}

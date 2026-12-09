@@ -51,9 +51,8 @@ type NewRegisterApplication struct {
 	CheckingDb DomainLevel.CheckingDb
 	WriterDb   DomainLevel.WriteDb
 	Generator  DomainLevel.CryptoGenerating
-
-	Rft DomainLevel.AuthMaker
-	Jwt DomainLevel.AuthMaker
+	Rft        DomainLevel.AuthMaker
+	Jwt        DomainLevel.AuthMaker
 }
 
 func (sa *NewRegisterApplication) RegisterApplication(input InputRegister) DomainLevel.RegisterApplicationOutComingData {

@@ -6,7 +6,7 @@ import (
 	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"bytes"
 	"context"
@@ -64,8 +64,9 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 	}
 	defaultfields := fields{
 		NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-			ReaderRedis:  RedisInteration.NewRedisTestDownloadEncrypt(label),
-			DeleterRedis: RedisInteration.NewRedisDeleteTest(),
+			WriterRedis:  redisTests.NewRedisWriteTest(),
+			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(label),
+			DeleterRedis: redisTests.NewRedisDeleteTest(),
 		},
 		NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -123,6 +124,22 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 				},
 			},
 			wantErr: true,
+		},
+		{
+			name: "test4",
+			fields: fields{
+				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
+					ReaderRedis:  defaultfields.NewDownloadEncryptDelivery.ReaderRedis,
+					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
+					WriterRedis:  redisTests.NewRedisWriteTest(),
+				},
+				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
+				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
+				Decoder:                       defaultfields.Decoder,
+				f:                             defaultfields.f,
+			},
+			args:    defaultArgs,
+			wantErr: false,
 		},
 	}
 	for _, tt := range tests {

@@ -9,27 +9,15 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-type NewFileUploaderDataMange struct {
-	Encode DomainLevel.Encoder
-}
-type NewFileUploaderCrypto struct {
-	Generator DomainLevel.CryptoGenerating
-}
-
 type NewFileUploaderDelivery struct {
 	Uploader   DomainLevel.MakerUploader
 	WriteRedis DomainLevel.WritingRedis
 }
 type NewUpload struct {
-	NewFileUploaderCrypto
-	NewFileUploaderDataMange
 	NewFileUploaderDelivery
+	Generator DomainLevel.CryptoGenerating
+	Encode    DomainLevel.Encoder
 }
-
-func GetNewFileUploader(newFileUploaderCrypto NewFileUploaderCrypto, newFileUploaderDataMange NewFileUploaderDataMange, newFileUploaderDelivery NewFileUploaderDelivery) *NewUpload {
-	return &NewUpload{NewFileUploaderCrypto: newFileUploaderCrypto, NewFileUploaderDataMange: newFileUploaderDataMange, NewFileUploaderDelivery: newFileUploaderDelivery}
-}
-
 type UploadIncomeData struct {
 	File io.Reader
 	Name string

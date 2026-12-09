@@ -1,47 +1,50 @@
 package RedisInteration
 
 import (
-	"Kaban/internal/DomainLevel"
 	"context"
-	"crypto/rand"
-	"encoding/json"
 	"log/slog"
 	"os"
 	"time"
-)
 
-const (
-	ServerName = "serverName"
+	"github.com/redis/go-redis/v9"
 )
 
 type RedisRead struct {
+	client *redis.Client
 }
 
-func NewRedisRead() RedisRead {
-	return RedisRead{}
+func NewRedisRead(client *redis.Client) RedisRead {
+	return RedisRead{client: client}
 }
 
-func (d RedisRead) GetFileInfo(fileInfoName string, ctx context.Context) ([]byte, error) {
+func (d RedisRead) GetFileInfo(ctx context.Context, key []byte) ([]byte, float64, error) {
+	name := string(key)
+	info, err := d.client.Get(ctx, name).Bytes()
 
-	StructOfFileInfo := DomainLevel.FileInfoLabels{
-		InfoAboutFile: nil,
-	}
-
-	err := hub.RedisConn.HGetAll(ctx, fileInfoName).Scan(&StructOfFileInfo)
 	if err != nil {
-		slog.Error("Redis GetFileInfo; error happened during getting info about a file", "ERROR", err)
-		return nil, ErrorFindFileInfo
+		return nil, 0, ErrorFindFileInfo
 	}
 
-	return StructOfFileInfo.InfoAboutFile, nil
-
+	ttl, err := d.client.PTTL(ctx, name).Result()
+	if err != nil || ttl == -2 {
+		return nil, 0, ErrorFindFileInfo
+	}
+	if ttl == -1 {
+		return info, -1, nil
+	}
+	extended, err := d.client.PExpire(ctx, name, ttl+14*time.Minute).Result()
+	if err != nil || !extended {
+		return nil, 0, ErrorFindFileInfo
+	}
+	return info, ttl.Seconds(), nil
 }
+
 func (d RedisRead) GetKey(Ctx context.Context) ([]byte, error) {
 	sec := 1
 	ctx, cancel := context.WithTimeout(Ctx, time.Second*10)
 	defer cancel()
 	for count := range 20 {
-		err := hub.RedisConn.Get(ctx, os.Getenv(ServerName)).Err()
+		err := d.client.Get(ctx, os.Getenv("serverName")).Err()
 
 		if err != nil {
 			sec++
@@ -50,13 +53,13 @@ func (d RedisRead) GetKey(Ctx context.Context) ([]byte, error) {
 			continue
 		}
 		var data []byte
-		err = hub.RedisConn.Get(ctx, os.Getenv(ServerName)).Scan(&data)
+		err = d.client.Get(ctx, os.Getenv("serverName")).Scan(&data)
 		if err != nil {
 			slog.Error("GetPacketData; error to read data", "ERROR", err)
 			return nil, ErrorRead
 		}
 
-		err = hub.RedisConn.Del(ctx, os.Getenv(ServerName)).Err()
+		err = d.client.Del(ctx, os.Getenv("serverName")).Err()
 		if err != nil {
 			slog.Error("GetPacketData; error to delete file info", "ERROR", err)
 			return nil, ErrorDeleteInfo
@@ -65,64 +68,4 @@ func (d RedisRead) GetKey(Ctx context.Context) ([]byte, error) {
 
 	}
 	return nil, ErrorReadTimeout
-}
-
-type RedisReadTest struct {
-}
-
-func NewRedisReadTest() *RedisReadTest {
-	return &RedisReadTest{}
-}
-
-func (r RedisReadTest) GetKey(ctx context.Context) ([]byte, error) {
-
-	d, _ := json.Marshal([]byte(rand.Text()))
-	return d, nil
-}
-
-func (r RedisReadTest) GetFileInfo(s string, ctx context.Context) ([]byte, error) {
-	d, _ := json.Marshal([]byte(rand.Text()))
-
-	return d, nil
-}
-
-type RedisTestIO struct {
-	d []byte
-}
-
-func NewRedisTestIO() *RedisTestIO {
-	return &RedisTestIO{}
-}
-
-func (r *RedisTestIO) WriteData(data DomainLevel.WriteDataIncomeData) error {
-	r.d = data.Info
-	return nil
-}
-
-func (r *RedisTestIO) EnableDownloadingParameter(s string, ctx context.Context) error {
-	return nil
-}
-
-func (r *RedisTestIO) GetKey(ctx context.Context) ([]byte, error) {
-	return nil, nil
-}
-
-func (r *RedisTestIO) GetFileInfo(s string, ctx context.Context) ([]byte, error) {
-	return r.d, nil
-}
-
-type RedisTestDownloadEncrypt struct {
-	d []byte
-}
-
-func NewRedisTestDownloadEncrypt(d []byte) *RedisTestDownloadEncrypt {
-	return &RedisTestDownloadEncrypt{d: d}
-}
-
-func (r *RedisTestDownloadEncrypt) GetKey(ctx context.Context) ([]byte, error) {
-	return nil, nil
-}
-
-func (r *RedisTestDownloadEncrypt) GetFileInfo(s string, ctx context.Context) ([]byte, error) {
-	return r.d, nil
 }

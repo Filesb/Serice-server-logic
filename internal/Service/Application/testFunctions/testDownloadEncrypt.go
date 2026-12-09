@@ -7,7 +7,7 @@ import (
 	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"Kaban/internal/Service/Application"
 	"bytes"
@@ -43,8 +43,9 @@ func DownloadEncryptTest(inputData []byte) Application.DownloadEncryptApplicatio
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			ReaderRedis:  RedisInteration.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: RedisInteration.NewRedisDelete(),
+			WriterRedis:  redisTests.NewRedisWriteTest(),
+			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
+			DeleterRedis: redisTests.NewRedisDeleteTest(),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -86,8 +87,9 @@ func DownloadEncryptBadRsa(inputData []byte) Application.DownloadEncryptApplicat
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			ReaderRedis:  RedisInteration.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: RedisInteration.NewRedisDelete(),
+			WriterRedis:  redisTests.NewRedisWriteTest(),
+			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
+			DeleterRedis: redisTests.NewRedisDeleteTest(),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -131,8 +133,9 @@ func DownloadEncryptBadAesKey(inputData []byte) Application.DownloadEncryptAppli
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			ReaderRedis:  RedisInteration.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: RedisInteration.NewRedisDelete(),
+			WriterRedis:  redisTests.NewRedisWriteTest(),
+			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
+			DeleterRedis: redisTests.NewRedisDeleteTest(),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),

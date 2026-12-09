@@ -5,7 +5,7 @@ import (
 	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Drivers/RedisInteration"
+	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Service/Application"
 	"errors"
 	"io"
@@ -26,7 +26,8 @@ func GetDownloadTest(testData io.Reader) *Application.NewDownload {
 			Deleter:    s3Repo.NewS3DeleteTest(),
 			Decoder:    Parsers.GetNewParsing(),
 		},
-		Reader: RedisInteration.NewRedisReadTest(),
+		Reader: redisTests.NewRedisReadTest(),
+		Writer: redisTests.NewRedisWriteTest(),
 	}
 
 }
@@ -38,6 +39,7 @@ func GetDownloadErrorTest() *Application.NewDownload {
 			Deleter:    nil,
 			Decoder:    Parsers.GetNewParsing(),
 		},
-		Reader: RedisInteration.NewRedisReadTest(),
+		Reader: redisTests.NewRedisReadTest(),
+		Writer: redisTests.NewRedisWriteTest(),
 	}
 }

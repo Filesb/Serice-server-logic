@@ -7,7 +7,6 @@ import (
 	"crypto/rand"
 	"io"
 	"log/slog"
-	"time"
 
 	"github.com/awnumar/memguard"
 	"golang.org/x/sync/errgroup"
@@ -22,11 +21,8 @@ type NewUploadEncryptDataManage struct {
 	Encode DomainLevel.Encoder
 }
 type NewUploadEncryptDelivery struct {
-	Uploader     DomainLevel.MakerUploader
-	RedisWriter  DomainLevel.WritingRedis
-	RedisChecker DomainLevel.RedisChecker
-	RedisDeleter DomainLevel.DeleterRedis
-	Deleter      DomainLevel.MakerDeleter
+	Uploader    DomainLevel.MakerUploader
+	RedisWriter DomainLevel.WritingRedis
 }
 type UploadEncrypt struct {
 	NewUploadEncryptDataManage
@@ -103,7 +99,6 @@ func (u *UploadEncrypt) UploadEncryptApplication(data UploadEncryptIncomeData) (
 	if err != nil {
 		return "", err
 	}
-	u.setDeleteFile(shortNameFile)
 	return shortNameFile, nil
 
 }
@@ -147,36 +142,4 @@ func (u *UploadEncrypt) encryptFile(src io.Reader, dst DomainLevel.Upload, crypt
 		}
 	}
 	return nil
-}
-
-func (u *UploadEncrypt) setDeleteFile(shortNameFile string) *time.Timer {
-	return time.AfterFunc(5*time.Minute, func() {
-		g2, Ctx := errgroup.WithContext(context.Background())
-		Ctx, cancel := context.WithTimeout(Ctx, 25*time.Second)
-		defer cancel()
-		DownloadingHaveStarted := u.RedisChecker.ChekIsStartDownload(shortNameFile, Ctx)
-		if DownloadingHaveStarted {
-			return
-		}
-		g2.Go(func() error {
-
-			err := u.RedisDeleter.DeleteFileInfo(shortNameFile, Ctx)
-			if err != nil {
-				return err
-			}
-			return nil
-		})
-		g2.Go(func() error {
-			s, err := u.Deleter.SetName(shortNameFile).Make(Ctx)
-			if err != nil {
-				return err
-			}
-			return s.Deleter()
-		})
-		if err := g2.Wait(); err != nil {
-			slog.Error("Deleter S3; error to delete a File", "ERROR", err)
-			return
-		}
-		return
-	})
 }
