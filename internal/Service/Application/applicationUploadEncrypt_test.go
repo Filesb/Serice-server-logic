@@ -3,6 +3,7 @@ package Application
 import (
 	"Kaban/internal/DomainLevel"
 	"Kaban/internal/Drivers/Crypto"
+	"Kaban/internal/Drivers/Crypto/testCryptoFunctions"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
 	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
@@ -121,7 +122,7 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
 					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
-					Aes:      Crypto.NewAesGcmError(),
+					Aes:      testCryptoFunctions.NewAesGcmError(),
 				},
 			},
 			args: args{
@@ -147,7 +148,7 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := sa.encryptFile(src, dst, tt.args.data, tt.args.ctx); (err != nil) != tt.wantErr {
+			if err := sa.encryptFile(tt.args.ctx, src, dst, tt.args.data); (err != nil) != tt.wantErr {
 				t.Errorf("encryptFile() error = %v, wantErr %v", err, tt.wantErr)
 			}
 		})
@@ -233,7 +234,7 @@ func TestUploadEncrypt_UploadEncryptApplication(t *testing.T) {
 				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
 					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
-					Aes:      Crypto.NewAesGcmError(),
+					Aes:      testCryptoFunctions.NewAesGcmError(),
 					Rsa:      defaultFields.NewUploadEncryptCrypto.Rsa,
 				},
 				Keys:                     defaultFields.Keys,
@@ -249,7 +250,7 @@ func TestUploadEncrypt_UploadEncryptApplication(t *testing.T) {
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
 					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
 					Aes:      defaultFields.NewUploadEncryptCrypto.Aes,
-					Rsa:      Crypto.NewRsaError(),
+					Rsa:      testCryptoFunctions.NewRsaError(),
 				},
 				Keys:                     defaultFields.Keys,
 				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,

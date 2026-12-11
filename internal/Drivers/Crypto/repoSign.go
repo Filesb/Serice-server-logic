@@ -24,7 +24,7 @@ func (r *RsaSign) MakeSign(signData []byte) ([]byte, error) {
 	KeyPrivate, err := x509.ParsePKCS1PrivateKey(r.key.Bytes())
 	if err != nil {
 		slog.Error("RsaMake: error to convert a key", "ERROR", err)
-		return nil, ErrorStrangeCrypto
+		return nil, ErrorCrypto
 	}
 	HashData := sha256.Sum256(signData)
 	SignedMessage, err := rsa.SignPKCS1v15(rand.Reader, KeyPrivate, crypto.SHA256, HashData[:])

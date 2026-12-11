@@ -18,7 +18,7 @@ type Conns struct {
 	GrpcConnect *grpc.ClientConn
 }
 
-func (c Conns) CloseConnections() {
+func (c *Conns) CloseConnections() {
 	c.GrpcConnect.Close()
 	c.Conn.Close()
 	c.Db.Close()

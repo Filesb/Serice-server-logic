@@ -25,7 +25,7 @@ func TestUploadController_FileUploader(t *testing.T) {
 		name      string
 		fields    fields
 		args      args
-		wantError bool
+		wantError string
 	}{
 		{
 			name: "test1",
@@ -33,7 +33,7 @@ func TestUploadController_FileUploader(t *testing.T) {
 				FileUploaderSessions: FileUploaderSessions{
 					Rf:       Tokens.NewRfToken(),
 					Jwt:      Tokens.NewJwtToken(),
-					Sessions: newTestSession(),
+					Sessions: newSessionTest(0),
 				},
 				UploadApplication: testFunctions.TestUpload(),
 			},
@@ -41,7 +41,7 @@ func TestUploadController_FileUploader(t *testing.T) {
 				w: httptest.NewRecorder(),
 				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
 			},
-			wantError: false,
+			wantError: "",
 		},
 		{
 			name: "test2",
@@ -49,7 +49,7 @@ func TestUploadController_FileUploader(t *testing.T) {
 				FileUploaderSessions: FileUploaderSessions{
 					Rf:       Tokens.NewRfToken(),
 					Jwt:      Tokens.NewJwtToken(),
-					Sessions: newTestBadSession(),
+					Sessions: newSessionTest(2),
 				},
 				UploadApplication: testFunctions.TestUpload(),
 			},
@@ -57,7 +57,36 @@ func TestUploadController_FileUploader(t *testing.T) {
 				w: httptest.NewRecorder(),
 				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
 			},
-			wantError: true,
+			wantError: ErrorAuthExpired.Error(),
+		},
+		{
+			name: "test3",
+			fields: fields{
+				FileUploaderSessions: FileUploaderSessions{
+					Rf:       Tokens.NewRfToken(),
+					Jwt:      Tokens.NewJwtToken(),
+					Sessions: newSessionTest(3),
+				},
+				UploadApplication: testFunctions.TestUpload(),
+			},
+			args: args{
+				w: httptest.NewRecorder(),
+				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
+			},
+			wantError: ErrorAuthExpired.Error(),
+		},
+		{
+			name: "test4",
+			fields: fields{
+				FileUploaderSessions: FileUploaderSessions{
+					Rf:       Tokens.NewRfToken(),
+					Jwt:      Tokens.NewJwtToken(),
+					Sessions: newSessionTest(3),
+				},
+				UploadApplication: testFunctions.TestUpload(),
+			},
+			args:      args{},
+			wantError: "",
 		},
 	}
 	for _, tt := range tests {
@@ -72,11 +101,8 @@ func TestUploadController_FileUploader(t *testing.T) {
 			if err := json.NewDecoder(tt.args.w.Body).Decode(&answer); err != nil {
 				t.Fatalf("FileUploader() can't parse the answer: %v", err)
 			}
-			if tt.wantError && answer.Error == "" {
-				t.Errorf("FileUploader() expected an error, got none, answer = %+v", answer)
-			}
-			if !tt.wantError && answer.Error != "" {
-				t.Errorf("FileUploader() unexpected error = %s", answer.Error)
+			if answer.Error != tt.wantError {
+				t.Errorf("FileUploader() error = %q, want %q", answer.Error, tt.wantError)
 			}
 		})
 	}

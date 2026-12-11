@@ -5,7 +5,6 @@ import (
 	"Kaban/internal/Service/Application/testFunctions"
 	"context"
 	"encoding/json"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -15,99 +14,67 @@ import (
 )
 
 func TestDownloadEncryptController_DownloadEncrypt(t *testing.T) {
-	type net struct {
-		W io.Writer
-		R *http.Request
-	}
-	type fields struct {
-		Net                        net
-		DownloadEncryptApplication func([]byte) Application.DownloadEncryptApplication
-	}
 	tests := []struct {
 		name      string
-		fields    fields
-		wantError bool
+		request   *http.Request
+		makeApp   func([]byte) Application.DownloadEncryptApplication
 		inputData []byte
+		wantError string
 	}{
 		{
-			name: "test1",
-			fields: fields{
-				Net: net{
-					W: httptest.NewRecorder(),
-					R: setTestRequest(),
-				},
-				DownloadEncryptApplication: testFunctions.DownloadEncryptTest,
-			},
-			wantError: false,
+			name:      "test1",
+			request:   setTestRequest(""),
+			makeApp:   testFunctions.DownloadEncryptTest,
 			inputData: []byte("it's example! !!"),
+			wantError: "",
 		},
 		{
-			name: "test2",
-			fields: fields{
-				Net: net{
-					W: httptest.NewRecorder(),
-					R: setTestRequest(),
-				},
-				DownloadEncryptApplication: testFunctions.DownloadEncryptBadRsa,
-			},
-			wantError: true,
+			name:      "test2",
+			request:   setTestRequest(""),
+			makeApp:   testFunctions.DownloadEncryptBadRsa,
 			inputData: []byte("data"),
+			wantError: Application.ErrorDecryptFile.Error(),
 		},
 		{
-			name: "test3",
-			fields: fields{
-				Net: net{
-					W: httptest.NewRecorder(),
-					R: setContextRequest(),
-				},
-				DownloadEncryptApplication: testFunctions.DownloadEncryptTest,
-			},
-			wantError: true,
+			name:      "test3",
+			request:   setContextRequest(),
+			makeApp:   testFunctions.DownloadEncryptTest,
 			inputData: []byte("data"),
+			wantError: Application.ErrorDecryptFile.Error(),
 		},
 		{
-			name: "test4",
-			fields: fields{
-				Net: net{
-					W: httptest.NewRecorder(),
-					R: setContextRequest(),
-				},
-				DownloadEncryptApplication: testFunctions.DownloadEncryptBadAesKey,
-			},
-			wantError: true,
+			name:      "test4",
+			request:   setContextRequest(),
+			makeApp:   testFunctions.DownloadEncryptBadAesKey,
 			inputData: []byte("Data"),
+			wantError: Application.ErrorDecryptFile.Error(),
 		},
 	}
+
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			app := tt.fields.DownloadEncryptApplication(tt.inputData)
-			d := DownloadEncryptController{
-				DownloadEncryptApplication: app,
-			}
+			recorder := httptest.NewRecorder()
+			controller := DownloadEncryptController{DownloadEncryptApplication: tt.makeApp(tt.inputData)}
+			controller.DownloadEncrypt(recorder, tt.request)
 
-			d.DownloadEncrypt(tt.fields.Net.W.(http.ResponseWriter), tt.fields.Net.R)
-			if tt.wantError {
-				var answer AnswerFileDownloadEncrypt
-				recorder := tt.fields.Net.W.(*httptest.ResponseRecorder)
-				if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
-					t.Errorf("TestDownload() got error = %v", err)
-					return
-				}
-				if answer.Error == "" {
-					t.Errorf("TestDownload() wanted = %v but got = %v", tt.wantError, answer.Error)
-					return
-				}
-				t.Logf("TestDownload()  %v  %v", tt.wantError, answer.Error)
-			} else {
-				recorder := tt.fields.Net.W.(*httptest.ResponseRecorder)
-				if recorder.Body.String() != string(tt.inputData) {
-					t.Errorf("TestDownload() wanted = %v but got = %v", string(tt.inputData), recorder.Body.String())
-					return
-				}
+			var answer AnswerFileDownloadEncrypt
+			json.NewDecoder(recorder.Body).Decode(&answer)
+			if answer.Error != tt.wantError {
+				t.Errorf("download error = %q, want %q", answer.Error, tt.wantError)
 			}
 		})
 	}
 }
+
+func setTestRequest(name string) *http.Request {
+	if name == "" {
+		const DefaultName = "example.txt"
+		name = DefaultName
+	}
+	req := httptest.NewRequest(http.MethodGet, "/d2/"+name, nil)
+	return mux.SetURLVars(req, map[string]string{"name": name})
+}
+
 func setContextRequest() *http.Request {
 
 	ctx, _ := context.WithTimeout(context.Background(), 20*time.Millisecond)

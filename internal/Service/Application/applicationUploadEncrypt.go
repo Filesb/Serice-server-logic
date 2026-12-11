@@ -63,7 +63,7 @@ func (u *UploadEncrypt) UploadEncryptApplication(data UploadEncryptIncomeData) (
 	}()
 
 	g.Go(func() error {
-		err := u.encryptFile(data.File, x, cryptoData.Data(), ctx)
+		err := u.encryptFile(ctx, data.File, x, cryptoData.Data())
 		if err != nil {
 			return err
 		}
@@ -103,7 +103,7 @@ func (u *UploadEncrypt) UploadEncryptApplication(data UploadEncryptIncomeData) (
 
 }
 
-func (u *UploadEncrypt) encryptFile(src io.Reader, dst DomainLevel.Upload, cryptoData []byte, ctx context.Context) error {
+func (u *UploadEncrypt) encryptFile(ctx context.Context, src io.Reader, dst DomainLevel.Upload, cryptoData []byte) error {
 	if len(cryptoData) < u.Aes.GetRequiredOverheadSize() {
 		return ErrorWrongCryptoData
 	}
@@ -112,7 +112,6 @@ func (u *UploadEncrypt) encryptFile(src io.Reader, dst DomainLevel.Upload, crypt
 		return err
 	}
 	buf := memguard.NewBuffer(ChunkSize)
-
 	defer buf.Destroy()
 	for {
 		select {

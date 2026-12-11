@@ -1,162 +1,90 @@
 package httpController
 
 import (
-	"Kaban/internal/Deliver/httpController/httpData"
-	"Kaban/internal/DomainLevel"
-	"Kaban/internal/Drivers/Parsers"
-	"Kaban/internal/Service/Application"
-	"Kaban/internal/Service/Application/testFunctions"
 	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"Kaban/internal/Deliver/httpController/httpData"
+	"Kaban/internal/DomainLevel"
+	"Kaban/internal/Drivers/Crypto"
+	"Kaban/internal/Drivers/Parsers"
+	"Kaban/internal/Service/Application"
 )
 
+type loginAppFunc func(Application.InputLogin) DomainLevel.LoginApplicationOutComingData
+
+func (f loginAppFunc) LoginApplication(input Application.InputLogin) DomainLevel.LoginApplicationOutComingData {
+	return f(input)
+}
+
+type loginSessionStub struct {
+	sessionTest
+	save func(IncomingSessionData) ReturnedSessionKey
+}
+
+func (s loginSessionStub) SetNewSession(data IncomingSessionData) ReturnedSessionKey {
+	return s.save(data)
+}
+
 func TestLoginController_LoginController(t *testing.T) {
-	type fields struct {
-		Sess   Session
-		Parses DomainLevel.Decoder
-		App    Application.LoginApplication
-	}
-
-	type args struct {
-		W http.ResponseWriter
-		R *http.Request
-	}
-	defaultFields := fields{
-		Sess:   newTestSession(),
-		Parses: Parsers.GetNewParsing(),
-		App:    testFunctions.NewTestLogin(),
-	}
-	defaultArgs := args{
-		W: httptest.NewRecorder(),
-		R: httptest.NewRequest(http.MethodPost, "/login", bytes.NewReader(func() []byte {
-			a := httpData.LoginData{
-				Email:    "33123@gmail.com",
-				Password: []byte("123331232131231"),
-			}
-
-			d, _ := json.Marshal(a)
-			return d
-		}())),
+	credentials := httpData.LoginData{Email: "user@example.com", Password: []byte("password")}
+	body, err := json.Marshal(credentials)
+	if err != nil {
+		t.Fatal(err)
 	}
 	tests := []struct {
-		name      string
-		fields    fields
-		arg       args
-		wantError bool
+		name                                string
+		body                                []byte
+		appErr, sessionErr                  error
+		wantLogin, wantSession              bool
+		wantCode                            int
+		wantStatus, wantRedirect, wantError string
 	}{
-
-		{
-			name:      "test1",
-			fields:    defaultFields,
-			arg:       defaultArgs,
-			wantError: false,
-		},
-		{
-			name:   "test2",
-			fields: defaultFields,
-			arg: args{
-				W: defaultArgs.W,
-				R: httptest.NewRequest(http.MethodPost, "/example", bytes.NewReader(func() []byte {
-					a := httpData.LoginData{
-						Email:    "21312321313123131232132323j21jdsjfjjffjfjfjjjjjjjjfffffffffffffffffffffffffffffffffffffffff@gmail.com",
-						Password: []byte("123331232131231"),
-					}
-					marshal, _ := json.Marshal(a)
-					return marshal
-
-				}())),
-			},
-			wantError: true,
-		},
-		{
-			name:   "test3",
-			fields: defaultFields,
-			arg: args{
-				W: httptest.NewRecorder(),
-				R: httptest.NewRequest(http.MethodPost, "/data", bytes.NewReader(func() []byte {
-
-					h := httpData.LoginData{
-						Email:    "",
-						Password: []byte("123331232131231"),
-					}
-					marshal, _ := json.Marshal(h)
-					return marshal
-				}())),
-			},
-			wantError: true,
-		},
-		{
-			name:   "test4",
-			fields: defaultFields,
-			arg: args{
-				W: httptest.NewRecorder(),
-				R: httptest.NewRequest(http.MethodPost, "/data", bytes.NewReader(func() []byte {
-					h := httpData.LoginData{
-						Email:    "",
-						Password: []byte{},
-					}
-					marshal, _ := json.Marshal(h)
-					return marshal
-				}())),
-			},
-			wantError: true,
-		},
-		{
-			name:   "test5",
-			fields: defaultFields,
-			arg: args{
-				W: httptest.NewRecorder(),
-				R: httptest.NewRequest(http.MethodPost, "/login", bytes.NewReader(func() []byte {
-					h := httpData.LoginData{
-						Email:    "12312321@gmail.com",
-						Password: []byte("123331232131231123331232131231123331232131231123331232131231123331232131231123331232131231123331232131231"),
-					}
-					marshal, _ := json.Marshal(h)
-					return marshal
-				}())),
-			},
-			wantError: true,
-		},
-		{
-			name:   "test5",
-			fields: defaultFields,
-			arg: args{
-				W: httptest.NewRecorder(),
-				R: httptest.NewRequest(http.MethodPost, "/login", bytes.NewReader(func() []byte {
-
-					data := httpData.RegisterData{
-						Name:     "123",
-						Email:    "123",
-						Password: []byte("1231321"),
-					}
-					marshal, _ := json.Marshal(data)
-					return marshal
-				}())),
-			},
-			wantError: true,
-		},
+		{name: "success", body: body, wantLogin: true, wantSession: true, wantCode: http.StatusOK, wantStatus: Success, wantRedirect: MainPageUrl},
+		{name: "malformed JSON", body: []byte("{"), wantCode: http.StatusBadRequest, wantStatus: NotStart, wantError: DomainLevel.ErrorParseInfo},
+		{name: "invalid email", body: []byte(`{"Email":"invalid"}`), wantCode: http.StatusNotFound, wantStatus: NotStart, wantError: DomainLevel.NotCorrectEmail},
+		{name: "login rejected", body: body, appErr: Crypto.ErrorPassword, wantLogin: true, wantCode: http.StatusUnauthorized, wantStatus: Break, wantError: Crypto.ErrorPassword.Error()},
+		{name: "session save failed", body: body, sessionErr: ErrorSaveCookie, wantLogin: true, wantSession: true, wantCode: http.StatusBadRequest, wantStatus: Break, wantError: ErrorSaveCookie.Error()},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			D := &LoginController{
-				Sess:   tt.fields.Sess,
-				Parses: tt.fields.Parses,
-				App:    tt.fields.App,
+			req := httptest.NewRequest(http.MethodPost, "/login/api", bytes.NewReader(tt.body))
+			recorder := httptest.NewRecorder()
+			var loggedIn, savedSession bool
+			controller := LoginController{
+				Parses: Parsers.GetNewParsing(),
+				App: loginAppFunc(func(input Application.InputLogin) DomainLevel.LoginApplicationOutComingData {
+					loggedIn = true
+					if input.Ctx != req.Context() || input.Email != credentials.Email || !bytes.Equal(input.Password, credentials.Password) {
+						t.Error("login received incorrect credentials or request context")
+					}
+					return DomainLevel.LoginApplicationOutComingData{Jwt: "access-token", Rft: "refresh-token", Err: tt.appErr}
+				}),
+				Sess: loginSessionStub{save: func(data IncomingSessionData) ReturnedSessionKey {
+					savedSession = true
+					if data.Request != req || data.Writer != recorder || data.Jwt != "access-token" || data.Rt != "refresh-token" {
+						t.Error("session received incorrect request, writer, or tokens")
+					}
+					return ReturnedSessionKey{Error: tt.sessionErr}
+				}},
 			}
-			D.LoginController(tt.arg.W, tt.arg.R)
-
-			var answer AnswerLogin
-			recorder := tt.arg.W.(*httptest.ResponseRecorder)
-			if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
-				t.Errorf("LoginController() got error = %v", err)
-				return
+			controller.LoginController(recorder, req)
+			if loggedIn != tt.wantLogin || savedSession != tt.wantSession {
+				t.Errorf("login called = %t, session called = %t; want %t, %t", loggedIn, savedSession, tt.wantLogin, tt.wantSession)
 			}
-			if (answer.ErrorMessage != "") != tt.wantError {
-				t.Errorf("LoginController() wantError = %v but got error = %v", tt.wantError, answer.ErrorMessage)
-				return
+			if recorder.Code != tt.wantCode {
+				t.Errorf("HTTP status = %d, want %d", recorder.Code, tt.wantCode)
+			}
+			var got AnswerLogin
+			if err := json.NewDecoder(recorder.Body).Decode(&got); err != nil {
+				t.Fatal(err)
+			}
+			want := AnswerLogin{StatusOfOperation: tt.wantStatus, UrlToRedirect: tt.wantRedirect, ErrorMessage: tt.wantError}
+			if got != want {
+				t.Errorf("login response = %+v, want %+v", got, want)
 			}
 		})
 	}

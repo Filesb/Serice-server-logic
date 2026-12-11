@@ -3,6 +3,7 @@ package Application
 import (
 	"Kaban/internal/DomainLevel"
 	"Kaban/internal/Drivers/Crypto"
+	"Kaban/internal/Drivers/Crypto/testCryptoFunctions"
 	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
@@ -97,7 +98,7 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			fields: fields{
 				NewDownloadEncryptDelivery: defaultfields.NewDownloadEncryptDelivery,
 				NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
-					Aes: Crypto.NewAesCtrError{},
+					Aes: testCryptoFunctions.NewAesCtrError{},
 					Rsa: defaultfields.NewDownloadEncryptCrypto.Rsa,
 				},
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
@@ -129,9 +130,9 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			name: "test4",
 			fields: fields{
 				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-					ReaderRedis:  defaultfields.NewDownloadEncryptDelivery.ReaderRedis,
+					ReaderRedis:  redisTests.NewRedisReadTest(1),
 					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
-					WriterRedis:  redisTests.NewRedisWriteTest(),
+					WriterRedis:  defaultfields.NewDownloadEncryptDelivery.WriterRedis,
 				},
 				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
@@ -139,7 +140,23 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 				f:                             defaultfields.f,
 			},
 			args:    defaultArgs,
-			wantErr: false,
+			wantErr: true,
+		},
+		{
+			name: "test5",
+			fields: fields{
+				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
+					ReaderRedis:  defaultfields.NewDownloadEncryptDelivery.ReaderRedis,
+					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
+					WriterRedis:  redisTests.NewRedisWriteTest(0),
+				},
+				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
+				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
+				Decoder:                       defaultfields.Decoder,
+				f:                             defaultfields.f,
+			},
+			args:    defaultArgs,
+			wantErr: true,
 		},
 	}
 	for _, tt := range tests {
@@ -245,14 +262,17 @@ func TestDownloadEncrypt_getFileData(t *testing.T) {
 		{
 			name: "test4",
 			fields: fields{
-				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{},
+				NewDownloadEncryptDelivery: defaultFields.NewDownloadEncryptDelivery,
 				NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
-					Rsa: Crypto.NewRsaError(),
+					Aes: defaultFields.NewDownloadEncryptCrypto.Aes,
+					Rsa: testCryptoFunctions.NewRsaBadDecrypt(),
 				},
-				NewDownloadEncryptFileControl: NewDownloadEncryptFileControl{},
-				Decoder:                       Parsers.GetNewParsing(),
+				NewDownloadEncryptFileControl: defaultFields.NewDownloadEncryptFileControl,
+				Decoder:                       defaultFields.Decoder,
 			},
-			args:    args{},
+			args: args{
+				fileInfoInBytes: data.cipherNew,
+			},
 			wantErr: true,
 		},
 	}
@@ -351,7 +371,7 @@ func TestDownloadEncrypt_decryptFile(t *testing.T) {
 			name: "test4",
 			fields: fields{
 				NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
-					Aes: Crypto.NewAesCtrError{},
+					Aes: testCryptoFunctions.NewAesCtrError{},
 				},
 			},
 			args:      args{},

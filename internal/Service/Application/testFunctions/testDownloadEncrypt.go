@@ -52,7 +52,7 @@ func DownloadEncryptTest(inputData []byte) Application.DownloadEncryptApplicatio
 			Rsa: Crypto.NewRsaEncryption(),
 		},
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
-			Uploader:   TransferringHttpRepo.NewHttpUploader(),
+			Uploader:   flow.U,
 			Downloader: flow.D,
 			Deleter:    s3Repo.NewS3DeleteTest(),
 		},

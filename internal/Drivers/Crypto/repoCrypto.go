@@ -9,7 +9,6 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/x509"
-	"errors"
 	"io"
 	"log/slog"
 )
@@ -79,10 +78,6 @@ func (a AesEncryption) GetRequiredOverheadSize() int {
 	return 0
 }
 
-var ErrorCryptoInvalidData = errors.New("the crypto input data isn't correct")
-
-var ErrorCrypto = errors.New("the unexpected error")
-
 func (a AesEncryption) Encrypt(data []byte) ([]byte, error) {
 
 	nonce := make([]byte, a.aesBlock.NonceSize())
@@ -95,7 +90,7 @@ func (a AesEncryption) Encrypt(data []byte) ([]byte, error) {
 
 func (a AesEncryption) Decrypt(cipherText []byte) ([]byte, error) {
 	if len(cipherText) <= a.aesBlock.NonceSize()+a.aesBlock.Overhead() {
-		return nil, ErrorCryptoInvalidData
+		return nil, ErrorInvalidData
 	}
 	nonce := cipherText[:a.aesBlock.NonceSize()]
 	data := cipherText[a.aesBlock.NonceSize():]
@@ -160,7 +155,7 @@ func (a *AesCtrEncryption) Decrypt(cipherText []byte) ([]byte, error) {
 
 func (a *AesCtrEncryption) MakeCrypto(key []byte, i []byte) (DomainLevel.Crypto, error) {
 	if key == nil || i == nil {
-		return nil, ErrorCryptoInvalidData
+		return nil, ErrorInvalidData
 	}
 	block, err := aes.NewCipher(key)
 	if err != nil {

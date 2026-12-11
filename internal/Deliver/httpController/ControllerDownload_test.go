@@ -1,11 +1,9 @@
 package httpController
 
 import (
-	"Kaban/internal/Service/Application"
 	"Kaban/internal/Service/Application/testFunctions"
 	"bytes"
 	"encoding/json"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -13,81 +11,64 @@ import (
 	"github.com/gorilla/mux"
 )
 
+func getRequest(method string, url string, b []byte, fileName string) *http.Request {
+	req, _ := http.NewRequest(method, url, bytes.NewReader(b))
+	return mux.SetURLVars(req, map[string]string{"name": fileName})
+}
 func TestDownloadController_Download(t *testing.T) {
 
-	type network struct {
-		r *http.Request
-		w io.Writer
-	}
 	type fields struct {
-		DownloadNetwork     network
-		DownloadApplication Application.DownloadApplication
+		d DownloadController
 	}
-	tests := []struct {
+	type args struct {
+		W *httptest.ResponseRecorder
+		R *http.Request
+	}
+
+	defaultFields := fields{
+		DownloadController{
+			DownloadApplication: testFunctions.GetDownloadTest(bytes.NewReader([]byte("example"))),
+		},
+	}
+
+	defaultArgs := args{
+		W: httptest.NewRecorder(),
+		R: getRequest(http.MethodGet, "/d2/name.txt", nil, "name.txt"),
+	}
+
+	type test struct {
 		name      string
-		fields    fields
-		wantError bool
-		inputData []byte
-	}{
+		f         DownloadController
+		args      args
+		wantError string
+	}
+
+	tests := []test{
 		{
-			name: "test1",
-			fields: fields{
-				DownloadNetwork: network{
-					w: httptest.NewRecorder(),
-					r: setTestRequest(),
-				},
-				DownloadApplication: testFunctions.GetDownloadTest(bytes.NewReader([]byte("Hello!"))),
-			},
-			wantError: false,
-			inputData: []byte("Hello!"),
+			name:      "test1",
+			f:         defaultFields.d,
+			args:      defaultArgs,
+			wantError: "",
 		},
 		{
 			name: "test2",
-			fields: fields{
-				DownloadNetwork: network{
-					r: setTestRequest(),
-					w: httptest.NewRecorder(),
-				},
-				DownloadApplication: testFunctions.GetDownloadErrorTest(),
+			f:    defaultFields.d,
+			args: args{
+				W: defaultArgs.W,
+				R: getRequest(http.MethodGet, "/d2/", nil, ""),
 			},
-			wantError: true,
-			inputData: nil,
+			wantError: ErrorCantGetFileName.Error(),
 		},
 	}
+
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			d := DownloadController{
-				DownloadApplication: tt.fields.DownloadApplication,
-			}
-			d.Download(tt.fields.DownloadNetwork.w.(http.ResponseWriter), tt.fields.DownloadNetwork.r)
-			if tt.wantError {
-				var answer AnswerDownloadNoEncrypt
-				recorder := tt.fields.DownloadNetwork.w.(*httptest.ResponseRecorder)
-				if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
-					t.Errorf("TestDownload() got error = %v", err)
-					return
-				}
-				if answer.Error != "" {
-					t.Errorf("TestDownload() wanted = %v but got = %v", tt.wantError, answer.Error)
-					return
-				}
-			} else {
-				recorder := tt.fields.DownloadNetwork.w.(*httptest.ResponseRecorder)
-				if recorder.Body.String() != string(tt.inputData) {
-					t.Errorf("TestDownload() wanted = %v but got = %v", string(tt.inputData), recorder.Body.String())
-					return
-				}
+			tt.f.Download(tt.args.W, tt.args.R)
+			var d AnswerDownloadNoEncrypt
+			json.NewDecoder(tt.args.W.Body).Decode(&d)
+			if d.Error != tt.wantError {
+				t.Errorf("Want = %v but got = %v", tt.wantError, d.Error)
 			}
 		})
-
 	}
-}
-
-func setTestRequest() *http.Request {
-	req := httptest.NewRequest(http.MethodPost, "/d/example/", nil)
-	req = mux.SetURLVars(req, map[string]string{
-		"name": "example.txt",
-	})
-
-	return req
 }

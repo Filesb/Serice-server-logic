@@ -92,19 +92,13 @@ func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeD
 		return err
 	}
 
-	err = s.DeleterRedis.DeleteFileInfo(data.EncryptedName, data.Ctx)
+	// Mark this key as expired and then a deleter server will immediately delete a file and its info
+	err = s.WriterRedis.ContinueTimer(fileName.Bytes(), -1)
 	if err != nil {
 		return err
 	}
-
 	metadataDeleted = true
-
-	deleteObject, err := s.Deleter.SetName(data.EncryptedName).Make(data.Ctx)
-	if err != nil {
-		return err
-	}
-
-	return deleteObject.Deleter()
+	return nil
 }
 
 func (s *DownloadEncrypt) decryptFile(AesKey []byte, src DomainLevel.Download, dst DomainLevel.Upload) error {
@@ -153,28 +147,22 @@ func (s *DownloadEncrypt) decryptFile(AesKey []byte, src DomainLevel.Download, d
 	return nil
 }
 
-func (s *DownloadEncrypt) getFileData(fileInfoInBytes []byte) (*memguard.LockedBuffer, *memguard.LockedBuffer, error) {
+func (s *DownloadEncrypt) getFileData(fileInfo []byte) (*memguard.LockedBuffer, *memguard.LockedBuffer, error) {
 	outputData := &memguard.LockedBuffer{}
 	defer outputData.Destroy()
 
-	cr, errMakeCrypto := s.Rsa.MakeCrypto(DomainLevel.GetCryptoKeys.GetKey(), []byte(""))
-	if errMakeCrypto != nil {
-		return nil, nil, ErrorDecryptFile
-	}
-	outDataNewKey, err := cr.Decrypt(fileInfoInBytes)
+	metaData, err := decryptFileInfo(fileInfo, s.Rsa, DomainLevel.GetCryptoKeys.GetKey())
 	switch {
 	case errors.Is(err, rsa.ErrDecryption):
-		cr, err = s.Rsa.MakeCrypto(DomainLevel.GetCryptoKeys.GetOldKey(), []byte(""))
+		metaDataOld, err := decryptFileInfo(fileInfo, s.Rsa, DomainLevel.GetCryptoKeys.GetOldKey())
 		if err != nil {
 			return nil, nil, ErrorDecryptFile
 		}
-		outDataOldKey, err := cr.Decrypt(fileInfoInBytes)
-		if err != nil {
-			return nil, nil, ErrorDecryptFile
-		}
-		outputData = memguard.NewBufferFromBytes(outDataOldKey)
+		outputData = memguard.NewBufferFromBytes(metaDataOld)
+	case err != nil:
+		return nil, nil, ErrorDecryptFile
 	default:
-		outputData = memguard.NewBufferFromBytes(outDataNewKey)
+		outputData = memguard.NewBufferFromBytes(metaData)
 	}
 
 	var fileData DomainLevel.FileLabelsBytes
@@ -185,4 +173,12 @@ func (s *DownloadEncrypt) getFileData(fileInfoInBytes []byte) (*memguard.LockedB
 	key := memguard.NewBufferFromBytes(fileData.AesKey)
 	fileName := memguard.NewBufferFromBytes(fileData.FileName)
 	return key, fileName, nil
+}
+
+func decryptFileInfo(fileInfoInBytes []byte, cr DomainLevel.CryptoMaker, key []byte) ([]byte, error) {
+	_cr, err := cr.MakeCrypto(key, []byte(""))
+	if err != nil {
+		return nil, err
+	}
+	return _cr.Decrypt(fileInfoInBytes)
 }

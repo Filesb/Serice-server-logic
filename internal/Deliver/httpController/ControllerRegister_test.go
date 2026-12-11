@@ -26,7 +26,7 @@ func TestRegisterController_Register(t *testing.T) {
 	}
 
 	defaultFields := fields{
-		Session: newTestSession(),
+		Session: newSessionTest(0),
 		Decoder: Parsers.GetNewParsing(),
 		App:     testFunctions.GetTestRegister(),
 	}

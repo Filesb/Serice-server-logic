@@ -16,46 +16,42 @@ func TestUploadEncryptController_FileUploaderEncrypt(t *testing.T) {
 		UploaderEncryptApplication    Application.UploaderEncryptApplication
 	}
 	type args struct {
-		W http.ResponseWriter
 		R *http.Request
 	}
 
 	defualtFields := fields{
 		NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
-			ReadSession: newTestSession(),
+			ReadSession: newSessionTest(0),
 			Jwt:         Tokens.NewJwtToken(),
 			Rf:          Tokens.NewRfToken(),
 		},
 		UploaderEncryptApplication: testFunctions.TestEncryptUploading(),
 	}
-	defaultArgs := args{
-		W: httptest.NewRecorder(),
-		R: newFileUploadRequest("/data", "File", "fileName.txt", []byte("DatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatat")),
-	}
+	defaultBody := []byte("DatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatat")
 	tests := []struct {
 		name      string
 		fields    fields
 		args      args
-		wantError bool
+		wantError string
 	}{
 		{
 			name:      "test1",
 			fields:    defualtFields,
-			args:      defaultArgs,
-			wantError: false,
+			args:      args{R: newEncryptedUploadRequest(defaultBody, "fileName.txt")},
+			wantError: "",
 		},
 		{
 			name: "test2",
 			fields: fields{
 				NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
-					ReadSession: newTestBadSession(),
+					ReadSession: newSessionTest(0),
 					Jwt:         defualtFields.NewFileUploaderEncryptSession.Jwt,
 					Rf:          defualtFields.NewFileUploaderEncryptSession.Rf,
 				},
 				UploaderEncryptApplication: defualtFields.UploaderEncryptApplication,
 			},
-			args:      defaultArgs,
-			wantError: true,
+			args:      args{R: newEncryptedUploadRequest(defaultBody, "fileName.txt")},
+			wantError: ErrorAuthExpired.Error(),
 		},
 		{
 			name: "test3",
@@ -68,10 +64,9 @@ func TestUploadEncryptController_FileUploaderEncrypt(t *testing.T) {
 				UploaderEncryptApplication: defualtFields.UploaderEncryptApplication,
 			},
 			args: args{
-				W: defaultArgs.W,
-				R: newFileUploadRequest("/data", "file", "f", []byte("data")),
+				R: newFileUploadRequest("/uploadEncrypt/api", "file", "f", []byte("data")),
 			},
-			wantError: true,
+			wantError: ErrorFile.Error(),
 		},
 	}
 	for _, tt := range tests {
@@ -80,18 +75,22 @@ func TestUploadEncryptController_FileUploaderEncrypt(t *testing.T) {
 				NewFileUploaderEncryptSession: tt.fields.NewFileUploaderEncryptSession,
 				UploaderEncryptApplication:    tt.fields.UploaderEncryptApplication,
 			}
-			S.FileUploaderEncrypt(tt.args.W, tt.args.R)
+			recorder := httptest.NewRecorder()
+			S.FileUploaderEncrypt(recorder, tt.args.R)
 
 			var answer AnswerUploadEncrypt
-			recorder := tt.args.W.(*httptest.ResponseRecorder)
 			if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
 				t.Errorf("FileUploaderEncrypt() got error = %v", err)
 				return
 			}
-			if (answer.Error != "") != tt.wantError {
-				t.Errorf("FileUploaderEncrypt() wantError = %v but got error = %v", tt.wantError, answer.Error)
+			if answer.Error != tt.wantError {
+				t.Errorf("FileUploaderEncrypt() error = %q, want %q", answer.Error, tt.wantError)
 				return
 			}
 		})
 	}
+}
+
+func newEncryptedUploadRequest(body []byte, fileName string) *http.Request {
+	return newFileUploadRequest("/uploadEncrypt/api", "File", fileName, body)
 }

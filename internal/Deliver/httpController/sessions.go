@@ -107,52 +107,57 @@ func (s SessionConnect) SetNewSession(data IncomingSessionData) ReturnedSessionK
 	}
 }
 
-type testSession struct {
+type sessionTest struct {
+	goal int
 }
 
-func newTestSession() *testSession {
-	return &testSession{}
+func newSessionTest(i int) *sessionTest {
+	var d sessionTest
+	d.goal = i
+	return &d
 }
 
-func (t testSession) GetSessionData(data IncomingSessionData) ReturnedSessionKey {
+func (s sessionTest) GetSessionData(data IncomingSessionData) ReturnedSessionKey {
 
-	rf, _ := Tokens.NewRfToken().Make()
-	jwt, _ := Tokens.NewJwtToken().Make()
-	jwtToken, _ := jwt.GetAuthToken(nil)
-	rfToken, _ := rf.GetAuthToken(nil)
+	switch s.goal {
 
-	return ReturnedSessionKey{
-		Rft:   string(rfToken),
-		Jwt:   string(jwtToken),
-		Error: nil,
+	case 2:
+		rf, _ := Tokens.NewTestTokensBadTime().Make()
+		jwt, _ := Tokens.NewTestTokensBadTime().Make()
+
+		rfToken, _ := rf.GetAuthToken(nil)
+		jwtToken, _ := jwt.GetAuthToken(nil)
+		return ReturnedSessionKey{
+			Rft:   string(rfToken),
+			Jwt:   string(jwtToken),
+			Error: nil,
+		}
+
+	case 3:
+		rf, _ := Tokens.NewTestTokensBadTime().Make()
+		jwt, _ := Tokens.NewTestTokensBadTime().Make()
+		jwtToken, _ := jwt.GetAuthToken(nil)
+		rfToken, _ := rf.GetAuthToken(nil)
+		return ReturnedSessionKey{
+			Rft:   string(rfToken),
+			Jwt:   string(jwtToken),
+			Error: nil,
+		}
+	default:
+		rf, _ := Tokens.NewRfToken().Make()
+		jwt, _ := Tokens.NewJwtToken().Make()
+		jwtToken, _ := jwt.GetAuthToken(nil)
+		rfToken, _ := rf.GetAuthToken(nil)
+		return ReturnedSessionKey{
+			Rft:   string(rfToken),
+			Jwt:   string(jwtToken),
+			Error: nil,
+		}
 	}
-
 }
 
-func (t testSession) SetNewSession(data IncomingSessionData) ReturnedSessionKey {
-	return ReturnedSessionKey{}
-}
+func (s sessionTest) SetNewSession(data IncomingSessionData) ReturnedSessionKey {
 
-type testBadSession struct {
-}
-
-func newTestBadSession() *testBadSession {
-	return &testBadSession{}
-}
-
-func (t testBadSession) GetSessionData(data IncomingSessionData) ReturnedSessionKey {
-	rf, _ := Tokens.NewTestTokensBadTime().Make()
-	jwt, _ := Tokens.NewTestTokensBadTime().Make()
-
-	rfToken, _ := rf.GetAuthToken(nil)
-	jwtToken, _ := jwt.GetAuthToken(nil)
-	return ReturnedSessionKey{
-		Rft:   string(rfToken),
-		Jwt:   string(jwtToken),
-		Error: nil,
-	}
-}
-
-func (t testBadSession) SetNewSession(data IncomingSessionData) ReturnedSessionKey {
+	//default case
 	return ReturnedSessionKey{}
 }
