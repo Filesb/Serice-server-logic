@@ -14,11 +14,15 @@ const (
 	NotCorrectEmail = "the email isn't correct"
 	EmailEmpty      = "the email's filed is empty"
 	EmailMaxSize    = "the email's size is bigger than the default size"
+	EmailMinSize    = "the email's size isn't enough"
 )
 const (
 	NameMaxSize = "the name size is bigger than the default size"
 	NameMinSize = "the name size is smaller then the default size"
+	NameEmpty   = "the name's field is empty"
 )
+
+const RequestId = "RequestID"
 
 type LoginApplicationOutComingData struct {
 	Jwt string

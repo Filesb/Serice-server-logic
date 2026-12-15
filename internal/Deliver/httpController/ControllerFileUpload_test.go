@@ -18,14 +18,15 @@ func TestUploadController_FileUploader(t *testing.T) {
 		UploadApplication    Application.UploadApplication
 	}
 	type args struct {
-		w *httptest.ResponseRecorder
 		r *http.Request
 	}
 	tests := []struct {
-		name      string
-		fields    fields
-		args      args
-		wantError string
+		name          string
+		fields        fields
+		args          args
+		wantError     string
+		wantStatus    int
+		wantOperation string
 	}{
 		{
 			name: "test1",
@@ -38,10 +39,11 @@ func TestUploadController_FileUploader(t *testing.T) {
 				UploadApplication: testFunctions.TestUpload(),
 			},
 			args: args{
-				w: httptest.NewRecorder(),
 				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
 			},
-			wantError: "",
+			wantError:     "",
+			wantStatus:    http.StatusCreated,
+			wantOperation: Success,
 		},
 		{
 			name: "test2",
@@ -54,10 +56,11 @@ func TestUploadController_FileUploader(t *testing.T) {
 				UploadApplication: testFunctions.TestUpload(),
 			},
 			args: args{
-				w: httptest.NewRecorder(),
 				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
 			},
-			wantError: ErrorAuthExpired.Error(),
+			wantError:     ErrorAuthExpired.Error(),
+			wantStatus:    http.StatusUnauthorized,
+			wantOperation: Break,
 		},
 		{
 			name: "test3",
@@ -70,10 +73,11 @@ func TestUploadController_FileUploader(t *testing.T) {
 				UploadApplication: testFunctions.TestUpload(),
 			},
 			args: args{
-				w: httptest.NewRecorder(),
 				r: newFileUploadRequest("/data", "File", "example.txt", []byte("Hello!")),
 			},
-			wantError: ErrorAuthExpired.Error(),
+			wantError:     ErrorAuthExpired.Error(),
+			wantStatus:    http.StatusUnauthorized,
+			wantOperation: Break,
 		},
 		{
 			name: "test4",
@@ -81,12 +85,14 @@ func TestUploadController_FileUploader(t *testing.T) {
 				FileUploaderSessions: FileUploaderSessions{
 					Rf:       Tokens.NewRfToken(),
 					Jwt:      Tokens.NewJwtToken(),
-					Sessions: newSessionTest(3),
+					Sessions: newSessionTest(0),
 				},
 				UploadApplication: testFunctions.TestUpload(),
 			},
-			args:      args{},
-			wantError: "",
+			args:          args{r: httptest.NewRequest(http.MethodPost, "/data", nil)},
+			wantError:     ErrorFile.Error(),
+			wantStatus:    http.StatusBadRequest,
+			wantOperation: Break,
 		},
 	}
 	for _, tt := range tests {
@@ -95,11 +101,18 @@ func TestUploadController_FileUploader(t *testing.T) {
 				FileUploaderSessions: tt.fields.FileUploaderSessions,
 				UploadApplication:    tt.fields.UploadApplication,
 			}
-			d.FileUploader(tt.args.w, tt.args.r)
+			recorder := httptest.NewRecorder()
+			d.FileUploader(recorder, tt.args.r)
+			if recorder.Code != tt.wantStatus {
+				t.Errorf("status code = %d, want %d", recorder.Code, tt.wantStatus)
+			}
 
 			var answer AnswerUploaderFileNoEncrypt
-			if err := json.NewDecoder(tt.args.w.Body).Decode(&answer); err != nil {
+			if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
 				t.Fatalf("FileUploader() can't parse the answer: %v", err)
+			}
+			if answer.StatusOperation != tt.wantOperation {
+				t.Errorf("StatusOperation = %q, want %q", answer.StatusOperation, tt.wantOperation)
 			}
 			if answer.Error != tt.wantError {
 				t.Errorf("FileUploader() error = %q, want %q", answer.Error, tt.wantError)

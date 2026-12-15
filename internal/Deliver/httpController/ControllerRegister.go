@@ -15,10 +15,7 @@ type RegisterController struct {
 
 func (D RegisterController) Register(W http.ResponseWriter, R *http.Request) {
 	var dataRegister httpData.RegisterData
-
 	err := D.Decoder.DecodeFlow(&dataRegister, R.Body)
-	defer R.Body.Close()
-
 	if err != nil {
 		SetAnswer(InputAnswerData{
 			W:    W,

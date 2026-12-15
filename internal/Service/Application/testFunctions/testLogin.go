@@ -7,7 +7,14 @@ import (
 	"Kaban/internal/Service/Application"
 )
 
-func NewTestLogin() Application.LoginApplication {
+func NewTestLogin(i int) Application.LoginApplication {
+
+	switch i {
+
+	case 1:
+
+	}
+
 	return &Application.NewLogin{
 		ReaderDatabase: DatabaseControl.NewReaderTest(),
 		Validate:       testCryptoFunctions.NewCheckingTest(),

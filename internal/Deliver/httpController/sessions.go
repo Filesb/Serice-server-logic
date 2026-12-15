@@ -157,7 +157,16 @@ func (s sessionTest) GetSessionData(data IncomingSessionData) ReturnedSessionKey
 }
 
 func (s sessionTest) SetNewSession(data IncomingSessionData) ReturnedSessionKey {
+	switch s.goal {
+	case 4:
 
+		return ReturnedSessionKey{
+			Rft:   "",
+			Jwt:   "",
+			Error: ErrorSaveCookie,
+		}
+
+	}
 	//default case
 	return ReturnedSessionKey{}
 }

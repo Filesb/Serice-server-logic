@@ -35,28 +35,28 @@ func (r *RegisterData) ValidateDate() error {
 	return nil
 }
 
-func (r *RegisterData) getPasswordError(e string) error {
+func (r RegisterData) getPasswordError(e string) error {
+	if len(r.Password) == 0 {
+		return errors.New(DomainLevel.PasswordEmpty)
+	}
 	if e == "min" {
 		return errors.New(DomainLevel.PasswordSizeSmall)
 	}
 	if e == "max" {
 		return errors.New(DomainLevel.PasswordSizeBig)
 	}
-	if e == "required" {
-		return errors.New(DomainLevel.PasswordEmpty)
-	}
 	return errors.New(DomainLevel.NonIdentifyError)
 }
 
-func (r *RegisterData) getEmailError(e string) error {
+func (r RegisterData) getEmailError(e string) error {
+	if len(r.Email) == 0 {
+		return errors.New(DomainLevel.EmailEmpty)
+	}
 	if e == "email" {
 		return errors.New(DomainLevel.NotCorrectEmail)
 	}
 	if e == "min" {
-		return errors.New(DomainLevel.NotCorrectEmail)
-	}
-	if e == "required" {
-		return errors.New(DomainLevel.EmailEmpty)
+		return errors.New(DomainLevel.EmailMinSize)
 	}
 	if e == "max" {
 		return errors.New(DomainLevel.EmailMaxSize)
@@ -64,7 +64,10 @@ func (r *RegisterData) getEmailError(e string) error {
 	return errors.New(DomainLevel.NonIdentifyError)
 }
 
-func (r *RegisterData) getNameError(e string) error {
+func (r RegisterData) getNameError(e string) error {
+	if len(r.Name) == 0 {
+		return errors.New(DomainLevel.NameEmpty)
+	}
 	if e == "max" {
 		return errors.New(DomainLevel.NameMaxSize)
 	}

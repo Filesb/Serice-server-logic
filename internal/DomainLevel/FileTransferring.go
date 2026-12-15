@@ -31,13 +31,3 @@ type MakerDownloader interface {
 	Make(ctx context.Context) (Download, error)
 	SetAdditionalReader(io.Reader) MakerDownloader
 }
-
-type Delete interface {
-	Deleter() error
-}
-
-type MakerDeleter interface {
-	SetName(string) MakerDeleter
-	SetSize(int64) MakerDeleter
-	Make(context.Context) (Delete, error)
-}

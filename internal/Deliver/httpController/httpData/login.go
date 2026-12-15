@@ -22,9 +22,9 @@ func (s *LoginData) ValidateData() error {
 			for _, e := range validateErrs {
 				switch {
 				case e.Field() == "Password":
-					return s.getPasswordError(e.Field())
+					return s.getPasswordError(e.Tag())
 				case e.Field() == "Email":
-					return s.getEmailError(e.Field())
+					return s.getEmailError(e.Tag())
 				}
 			}
 		}
@@ -33,24 +33,31 @@ func (s *LoginData) ValidateData() error {
 }
 
 func (r *LoginData) getPasswordError(e string) error {
+
+	if len(r.Password) == 0 {
+		return errors.New(DomainLevel.PasswordEmpty)
+	}
 	if e == "min" {
 		return errors.New(DomainLevel.PasswordSizeSmall)
 	}
 	if e == "max" {
 		return errors.New(DomainLevel.PasswordSizeBig)
 	}
-	if e == "required" {
-		return errors.New(DomainLevel.PasswordEmpty)
-	}
+
 	return errors.New(DomainLevel.NonIdentifyError)
 }
 
 func (r *LoginData) getEmailError(e string) error {
-	if e == "Email" {
-		return errors.New(DomainLevel.NotCorrectEmail)
+
+	if e == "max" {
+		return errors.New(DomainLevel.EmailMaxSize)
 	}
-	if e == "required" {
+	if len(r.Email) == 0 {
 		return errors.New(DomainLevel.EmailEmpty)
+
+	}
+	if e == "email" {
+		return errors.New(DomainLevel.NotCorrectEmail)
 	}
 
 	return errors.New(DomainLevel.NonIdentifyError)

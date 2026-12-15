@@ -162,8 +162,11 @@ func (a *AesCtrEncryption) MakeCrypto(key []byte, i []byte) (DomainLevel.Crypto,
 		return nil, err
 	}
 	ctrBlock := cipher.NewCTR(block, i)
-	a.nonce = i
-	a.block = ctrBlock
-	a.isStart = false
-	return a, nil
+
+	return &AesCtrEncryption{
+		block:            ctrBlock,
+		isStart:          false,
+		isDecryptedStart: false,
+		nonce:            i,
+	}, nil
 }

@@ -32,7 +32,7 @@ func (D *LoginController) LoginController(W http.ResponseWriter, R *http.Request
 	if err != nil {
 		SetAnswer(InputAnswerData{
 			W:    W,
-			Code: http.StatusNotFound,
+			Code: http.StatusBadRequest,
 			Data: AnswerLogin{
 				StatusOfOperation: NotStart,
 				ErrorMessage:      err.Error(),

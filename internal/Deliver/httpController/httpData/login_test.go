@@ -102,7 +102,7 @@ func TestUserLoginData_getPasswordError(t *testing.T) {
 	}{
 		{
 			name:   "test1",
-			fields: fields{},
+			fields: fields{Password: "short"},
 			args: args{
 				e: "min",
 			},
@@ -110,7 +110,7 @@ func TestUserLoginData_getPasswordError(t *testing.T) {
 		},
 		{
 			name:   "test2",
-			fields: fields{},
+			fields: fields{Password: "abcdefghijklmnopqrstuvwxyz"},
 			args: args{
 				e: "max",
 			},

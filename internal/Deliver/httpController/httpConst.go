@@ -9,7 +9,6 @@ var (
 	UrlDownload        = "https://filesbes.com/d/"
 	MainPageUrl        = "/main"
 	LoginPage          = "/login"
-	Bots               = "Bot"
 )
 
 var (

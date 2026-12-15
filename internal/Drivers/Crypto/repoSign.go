@@ -59,12 +59,13 @@ func (r *RsaSign) CheckSign(signature []byte, payload []byte) error {
 	return nil
 }
 
-func (r *RsaSign) SetAdditionalData(data []byte) DomainLevel.SignatureMaker {
+func (r RsaSign) SetAdditionalData(data []byte) DomainLevel.SignatureMaker {
 	return r
 }
 
-func (r *RsaSign) MakeSigner(key []byte) (DomainLevel.Signer, error) {
-	r.key = memguard.NewBuffer(len(key))
-	r.key.Copy(key)
-	return r, nil
+func (r RsaSign) MakeSigner(key []byte) (DomainLevel.Signer, error) {
+	_key := memguard.NewBuffer(len(key))
+	return &RsaSign{
+		key: _key,
+	}, nil
 }

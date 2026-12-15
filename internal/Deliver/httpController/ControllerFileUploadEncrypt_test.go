@@ -2,7 +2,6 @@ package httpController
 
 import (
 	"Kaban/internal/Drivers/Tokens"
-	"Kaban/internal/Service/Application"
 	"Kaban/internal/Service/Application/testFunctions"
 	"encoding/json"
 	"net/http"
@@ -12,79 +11,96 @@ import (
 
 func TestUploadEncryptController_FileUploaderEncrypt(t *testing.T) {
 	type fields struct {
-		NewFileUploaderEncryptSession NewFileUploaderEncryptSession
-		UploaderEncryptApplication    Application.UploaderEncryptApplication
+		app UploadEncryptController
 	}
 	type args struct {
-		R *http.Request
+		R     *http.Request
+		Param AnswerUploadEncrypt
+		Code  int
 	}
 
-	defualtFields := fields{
-		NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
-			ReadSession: newSessionTest(0),
-			Jwt:         Tokens.NewJwtToken(),
-			Rf:          Tokens.NewRfToken(),
+	defaultFields := fields{
+		app: UploadEncryptController{
+			NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
+				ReadSession: newSessionTest(0),
+				Jwt:         Tokens.NewJwtToken(),
+				Rf:          Tokens.NewRfToken(),
+			},
+			UploaderEncryptApplication: testFunctions.TestEncryptUploading(),
 		},
-		UploaderEncryptApplication: testFunctions.TestEncryptUploading(),
 	}
-	defaultBody := []byte("DatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatatDatat")
+	defaultArgs := args{
+		R: newEncryptedUploadRequest([]byte("TestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTest"), "example.txt"),
+		Param: AnswerUploadEncrypt{
+			StatusOperation: Success,
+		},
+		Code: http.StatusOK,
+	}
+
 	tests := []struct {
-		name      string
-		fields    fields
-		args      args
-		wantError string
+		name          string
+		f             fields
+		a             args
+		expectedError string
 	}{
 		{
-			name:      "test1",
-			fields:    defualtFields,
-			args:      args{R: newEncryptedUploadRequest(defaultBody, "fileName.txt")},
-			wantError: "",
+			name:          "test1",
+			f:             defaultFields,
+			a:             defaultArgs,
+			expectedError: "",
 		},
 		{
 			name: "test2",
-			fields: fields{
-				NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
-					ReadSession: newSessionTest(0),
-					Jwt:         defualtFields.NewFileUploaderEncryptSession.Jwt,
-					Rf:          defualtFields.NewFileUploaderEncryptSession.Rf,
+			f: fields{
+				app: UploadEncryptController{
+					NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
+						ReadSession: newSessionTest(2),
+						Jwt:         defaultFields.app.Jwt,
+						Rf:          defaultFields.app.Rf,
+					},
+					UploaderEncryptApplication: defaultFields.app,
 				},
-				UploaderEncryptApplication: defualtFields.UploaderEncryptApplication,
 			},
-			args:      args{R: newEncryptedUploadRequest(defaultBody, "fileName.txt")},
-			wantError: ErrorAuthExpired.Error(),
+			a: args{
+				R: defaultArgs.R,
+				Param: AnswerUploadEncrypt{
+					StatusOperation: Break,
+				},
+				Code: http.StatusUnauthorized,
+			},
+			expectedError: ErrorAuthExpired.Error(),
 		},
 		{
 			name: "test3",
-			fields: fields{
-				NewFileUploaderEncryptSession: NewFileUploaderEncryptSession{
-					ReadSession: defualtFields.NewFileUploaderEncryptSession.ReadSession,
-					Jwt:         defualtFields.NewFileUploaderEncryptSession.Jwt,
-					Rf:          defualtFields.NewFileUploaderEncryptSession.Rf,
+			f:    defaultFields,
+			a: args{
+				R: httptest.NewRequest(http.MethodGet, "/d2", nil),
+				Param: AnswerUploadEncrypt{
+					StatusOperation: Break,
 				},
-				UploaderEncryptApplication: defualtFields.UploaderEncryptApplication,
+				Code: http.StatusBadRequest,
 			},
-			args: args{
-				R: newFileUploadRequest("/uploadEncrypt/api", "file", "f", []byte("data")),
-			},
-			wantError: ErrorFile.Error(),
+			expectedError: ErrorFile.Error(),
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			S := &UploadEncryptController{
-				NewFileUploaderEncryptSession: tt.fields.NewFileUploaderEncryptSession,
-				UploaderEncryptApplication:    tt.fields.UploaderEncryptApplication,
-			}
 			recorder := httptest.NewRecorder()
-			S.FileUploaderEncrypt(recorder, tt.args.R)
-
+			tt.f.app.FileUploaderEncrypt(recorder, tt.a.R)
+			if recorder.Code != tt.a.Code {
+				t.Errorf("status code = %d, want %d", recorder.Code, tt.a.Code)
+			}
 			var answer AnswerUploadEncrypt
 			if err := json.NewDecoder(recorder.Body).Decode(&answer); err != nil {
 				t.Errorf("FileUploaderEncrypt() got error = %v", err)
 				return
 			}
-			if answer.Error != tt.wantError {
-				t.Errorf("FileUploaderEncrypt() error = %q, want %q", answer.Error, tt.wantError)
+			if answer.Error != tt.expectedError {
+				t.Errorf("FileUploaderEncrypt() error = %q, want %q", answer.Error, tt.expectedError)
+				return
+			}
+			if answer.StatusOperation != tt.a.Param.StatusOperation {
+				t.Errorf("FileUploaderEncrypt() error = %q, want %q", answer.StatusOperation, tt.a.Param.StatusOperation)
 				return
 			}
 		})

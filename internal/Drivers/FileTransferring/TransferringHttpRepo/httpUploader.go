@@ -20,20 +20,20 @@ func NewHttpUploader() *HttpUploader {
 	return &HttpUploader{}
 }
 
-func (h *HttpUploader) SetName(s string) DomainLevel.MakerUploader {
+func (h HttpUploader) SetName(s string) DomainLevel.MakerUploader {
 	h.name = s
-	return h
+	return &h
 }
 
-func (h *HttpUploader) SetSize(i int64) DomainLevel.MakerUploader {
+func (h HttpUploader) SetSize(i int64) DomainLevel.MakerUploader {
 
 	h.sizeFile = i
-	return h
+	return &h
 }
 
-func (h *HttpUploader) SetAdditionalWriter(writer io.Writer) DomainLevel.MakerUploader {
+func (h HttpUploader) SetAdditionalWriter(writer io.Writer) DomainLevel.MakerUploader {
 	h.source = writer
-	return h
+	return &h
 }
 
 func (h *HttpUploader) Upload(reader io.Reader) error {
@@ -64,6 +64,10 @@ func (h *HttpUploader) GetFileName() string {
 	return h.name
 }
 
-func (h *HttpUploader) Make(ctx context.Context) (DomainLevel.Upload, error) {
-	return h, nil
+func (h HttpUploader) Make(ctx context.Context) (DomainLevel.Upload, error) {
+	return &HttpUploader{
+		sizeFile: h.sizeFile,
+		name:     h.name,
+		source:   h.source,
+	}, nil
 }

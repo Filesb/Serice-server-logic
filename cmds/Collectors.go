@@ -60,7 +60,6 @@ func GetDatabaseCollector(conn *pgxpool.Pool) DatabaseCollector {
 type S3FileTransferringCollector struct {
 	Upload   s3Repo.S3Upload
 	Download s3Repo.S3Download
-	Delete   s3Repo.S3Delete
 }
 type HttpFileTransferringCollector struct {
 	Upload TransferringHttpRepo.HttpUploader
@@ -75,7 +74,6 @@ func GetFileTransferringCollector(connection *s3Repo.Connection) FileTransferrin
 		S3FileTransferringCollector: S3FileTransferringCollector{
 			Upload:   s3Repo.NewS3Upload(connection),
 			Download: s3Repo.NewS3Downloader(connection),
-			Delete:   s3Repo.NewS3Deleter(connection),
 		},
 		HttpFileTransferringCollector: HttpFileTransferringCollector{
 			Upload: *TransferringHttpRepo.NewHttpUploader(),

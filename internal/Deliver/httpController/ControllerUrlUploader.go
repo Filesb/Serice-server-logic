@@ -10,13 +10,10 @@ type BuildUrlController struct {
 	Url func(r *http.Request) OutComingUrlData
 }
 
-func GetNewBuildUrl() *BuildUrlController {
-	return &BuildUrlController{Url: UrlBuilder}
-}
-
 func (d *BuildUrlController) SetUrl(W http.ResponseWriter, R *http.Request) {
-	urlData := d.Url(R)
-	if urlData.NameFile == "" {
+	name := R.URL.Query().Get(FileUrlName)
+	boolParametric := R.URL.Query().Get(TypeFile)
+	if name == "" {
 		slog.Error("UrlUploader name file empty", slog.Group("Request details", slog.String("URL", R.RequestURI)))
 		SetAnswer(InputAnswerData{
 			W: W,
@@ -28,21 +25,21 @@ func (d *BuildUrlController) SetUrl(W http.ResponseWriter, R *http.Request) {
 		return
 	}
 	switch {
-	case urlData.FileType == "true":
+	case boolParametric == "true":
 		SetAnswer(InputAnswerData{
 			W:    W,
 			Code: http.StatusOK,
 			Data: AnswerUrlBuilder{
 
 				StatusOperation: Success,
-				Url:             EncryptURLDownload + urlData.NameFile,
+				Url:             EncryptURLDownload + name,
 				ErrorMessage:    "",
 			},
 		})
 
 		return
 
-	case urlData.FileType == "false":
+	case boolParametric == "false":
 		SetAnswer(InputAnswerData{
 			W:    W,
 			Code: http.StatusOK,
@@ -62,13 +59,4 @@ func (d *BuildUrlController) SetUrl(W http.ResponseWriter, R *http.Request) {
 			ErrorMessage: DomainLevel.NonIdentifyError,
 		},
 	})
-}
-
-func UrlBuilder(r *http.Request) OutComingUrlData {
-	name := r.URL.Query().Get(FileUrlName)
-	boolParametric := r.URL.Query().Get(TypeFile)
-	return OutComingUrlData{
-		NameFile: name,
-		FileType: boolParametric,
-	}
 }

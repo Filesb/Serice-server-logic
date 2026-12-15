@@ -21,7 +21,6 @@ func TestDownloadController_Download(t *testing.T) {
 		d DownloadController
 	}
 	type args struct {
-		W *httptest.ResponseRecorder
 		R *http.Request
 	}
 
@@ -32,40 +31,58 @@ func TestDownloadController_Download(t *testing.T) {
 	}
 
 	defaultArgs := args{
-		W: httptest.NewRecorder(),
 		R: getRequest(http.MethodGet, "/d2/name.txt", nil, "name.txt"),
 	}
 
 	type test struct {
-		name      string
-		f         DownloadController
-		args      args
-		wantError string
+		name          string
+		f             DownloadController
+		args          args
+		wantError     string
+		wantStatus    int
+		wantOperation string
 	}
 
 	tests := []test{
 		{
-			name:      "test1",
-			f:         defaultFields.d,
-			args:      defaultArgs,
-			wantError: "",
+			name:       "test1",
+			f:          defaultFields.d,
+			args:       defaultArgs,
+			wantError:  "",
+			wantStatus: http.StatusOK,
 		},
 		{
 			name: "test2",
 			f:    defaultFields.d,
 			args: args{
-				W: defaultArgs.W,
 				R: getRequest(http.MethodGet, "/d2/", nil, ""),
 			},
-			wantError: ErrorCantGetFileName.Error(),
+			wantError:     ErrorCantGetFileName.Error(),
+			wantStatus:    http.StatusBadRequest,
+			wantOperation: Break,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			tt.f.Download(tt.args.W, tt.args.R)
+			recorder := httptest.NewRecorder()
+			tt.f.Download(recorder, tt.args.R)
+			if recorder.Code != tt.wantStatus {
+				t.Errorf("status code = %d, want %d", recorder.Code, tt.wantStatus)
+			}
+			if tt.wantOperation == "" {
+				if got := recorder.Body.String(); got != "example" {
+					t.Errorf("download body = %q, want %q", got, "example")
+				}
+				return
+			}
 			var d AnswerDownloadNoEncrypt
-			json.NewDecoder(tt.args.W.Body).Decode(&d)
+			if err := json.NewDecoder(recorder.Body).Decode(&d); err != nil {
+				t.Fatalf("decode download response: %v", err)
+			}
+			if d.StatusOperation != tt.wantOperation {
+				t.Errorf("StatusOperation = %q, want %q", d.StatusOperation, tt.wantOperation)
+			}
 			if d.Error != tt.wantError {
 				t.Errorf("Want = %v but got = %v", tt.wantError, d.Error)
 			}

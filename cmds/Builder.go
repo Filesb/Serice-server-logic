@@ -217,9 +217,7 @@ func GetControllerRegisterBuilder(c RegisterController) httpController.RegisterC
 }
 
 func GetControllerUrlBuildBuilder() httpController.BuildUrlController {
-	return httpController.BuildUrlController{
-		Url: httpController.UrlBuilder,
-	}
+	return httpController.BuildUrlController{}
 }
 
 func GetControllerCheckUserBuilder() httpController.CheckUserAuthController {

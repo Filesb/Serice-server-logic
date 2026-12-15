@@ -1,6 +1,7 @@
 package cmds
 
 import (
+	"Kaban/internal/Deliver/httpController/Middlewares"
 	"net/http"
 
 	"github.com/gorilla/mux"
@@ -14,6 +15,8 @@ func SetRouters(r *mux.Router, controllers *Controllers) {
 func apiRouters(r *mux.Router, c Controllers) {
 	postRouter := r.Methods(http.MethodPost).Subrouter()
 	getRouter := r.Methods(http.MethodGet).Subrouter()
+	downloadRequests := getRouter.NewRoute().Subrouter()
+	downloadRequests.Use(Middlewares.CheckBots)
 
 	postRouter.HandleFunc("/login/api", func(writer http.ResponseWriter, request *http.Request) {
 		c.Login.LoginController(writer, request)
@@ -32,11 +35,11 @@ func apiRouters(r *mux.Router, c Controllers) {
 		c.UrlBuild.SetUrl(writer, request)
 	})
 
-	getRouter.HandleFunc("/d/{name}", func(writer http.ResponseWriter, request *http.Request) {
+	downloadRequests.HandleFunc("/d/{name}", func(writer http.ResponseWriter, request *http.Request) {
 		c.Download.Download(writer, request)
 	})
 
-	getRouter.HandleFunc("/d2/{name}", func(writer http.ResponseWriter, request *http.Request) {
+	downloadRequests.HandleFunc("/d2/{name}", func(writer http.ResponseWriter, request *http.Request) {
 		c.EncryptDownload.DownloadEncrypt(writer, request)
 	})
 }

@@ -4,33 +4,38 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 9.12.26&#10;&#10;The timer method has been added in the Redis write interface.&#10;Updates have been in the applicationUploadEncrypt and applicationDownloadEncrypt">
-      <change afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/testCryptoFunctions/aesCtrTest.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/testCryptoFunctions/aesGcmTest.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/testCryptoFunctions/cryptoChecking.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/testCryptoFunctions/rsaTest.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/Service/Application/applicationAuth_test.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/Service/Application/applicationDownload_test.go" afterDir="false" />
+    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 11.12.26&#10;&#10;some additional tests are being developed">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmds/connections.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/connections.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmds/Builder.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Builder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmds/Collectors.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Collectors.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmds/Routers.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Routers.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/LoggerSetting.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/CheckerBots.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/CheckerBots.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/LoggingRequests.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/LoggingRequests.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/checkAuth.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/checkAuth.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownload_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownload_test.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUploadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUploadEncrypt_test.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerUrlUploader.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerUrlUploader.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpConst.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpConst.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/register.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/register.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/cryptoErrors.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/cryptoErrors.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/DomainLevel/DeliverRepo.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/DomainLevel/DeliverRepo.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/DomainLevel/FileTransferring.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/DomainLevel/FileTransferring.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/repoCrypto.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/repoCrypto.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/repoSign.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/repoSign.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/testFunctions.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/InfrastructureLayer/FileTransferring/testFileTransfering/testUploading.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/applicationDownload.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/applicationDownload.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testDownloadEncrypt.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testDownloadEncrypt.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/TransferringHttpRepo/httpUploader.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/TransferringHttpRepo/httpUploader.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Deleter.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Download.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Download.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Variables.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/s3Upload.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/s3Upload.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testLogin.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testLogin.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -99,61 +104,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4775056633978993" />
-      <entry key="MS500" value="3.4112402106248845" />
-      <entry key="S2" value="4.510459749511438" />
-      <entry key="S5" value="4.795441259844843" />
-      <entry key="S10" value="4.918892446125472" />
-      <entry key="S30" value="5.733090502055976" />
-      <entry key="S60" value="6.921539828892632" />
-      <entry key="M2" value="8.149106613589456" />
-      <entry key="M5" value="11.563279856347256" />
-      <entry key="M10" value="20.540498326378458" />
-      <entry key="M15" value="30.73627885241679" />
-      <entry key="M30" value="60.84714889585465" />
-      <entry key="H1" value="107.2082382011003" />
-      <entry key="H2" value="161.1863810982302" />
-      <entry key="H4" value="223.0049394010546" />
-      <entry key="D1" value="1312.124846140518" />
-      <entry key="W1" value="2596.360869965877" />
+      <entry key="MS100" value="4.2031631094720724E-63" />
+      <entry key="MS500" value="3.6231360831172724E-13" />
+      <entry key="S2" value="0.0011681147785304003" />
+      <entry key="S5" value="0.1009654993526141" />
+      <entry key="S10" value="0.485099825229713" />
+      <entry key="S30" value="2.056008805097295" />
+      <entry key="S60" value="3.3961714053904495" />
+      <entry key="M2" value="4.661245702447775" />
+      <entry key="M5" value="7.9871834490115345" />
+      <entry key="M10" value="14.170381311042288" />
+      <entry key="M15" value="20.19156704199089" />
+      <entry key="M30" value="34.123181891938486" />
+      <entry key="H1" value="52.40792704761727" />
+      <entry key="H2" value="93.42015265505255" />
+      <entry key="H4" value="179.98469143404688" />
+      <entry key="D1" value="588.147540759174" />
+      <entry key="W1" value="2443.1999503179636" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.385233703656169E-83" />
-      <entry key="MS500" value="4.166296804052001E-17" />
-      <entry key="S2" value="1.3255382498255614E-4" />
-      <entry key="S5" value="0.04262846277383228" />
-      <entry key="S10" value="0.3006098476326136" />
-      <entry key="S30" value="1.284990977818409" />
-      <entry key="S60" value="2.063757969641408" />
-      <entry key="M2" value="2.791715548396739" />
-      <entry key="M5" value="4.49722783373439" />
-      <entry key="M10" value="9.008629284686892" />
-      <entry key="M15" value="14.280588698624388" />
-      <entry key="M30" value="30.038149347291974" />
-      <entry key="H1" value="54.01369443383075" />
-      <entry key="H2" value="82.08558184758702" />
-      <entry key="H4" value="111.05937794757598" />
-      <entry key="D1" value="322.51967802887793" />
-      <entry key="W1" value="505.7534606781162" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000172733243" />
+      <entry key="S2" value="1.0253251036037336" />
+      <entry key="S5" value="1.3303538207504788" />
+      <entry key="S10" value="1.80494446362167" />
+      <entry key="S30" value="2.473384589381944" />
+      <entry key="S60" value="2.717652106290481" />
+      <entry key="M2" value="2.9556436503244408" />
+      <entry key="M5" value="4.397040408631874" />
+      <entry key="M10" value="7.476341704810689" />
+      <entry key="M15" value="10.633883409039568" />
+      <entry key="M30" value="18.6026651478366" />
+      <entry key="H1" value="29.90713888704027" />
+      <entry key="H2" value="57.286962320921674" />
+      <entry key="H4" value="119.88646641410499" />
+      <entry key="D1" value="362.16364547663613" />
+      <entry key="W1" value="773.9441607660768" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4418295881659546" />
-      <entry key="MS500" value="3.3981515346840077" />
-      <entry key="S2" value="4.506442215189632" />
-      <entry key="S5" value="4.8325563027269505" />
-      <entry key="S10" value="5.204289587467678" />
-      <entry key="S30" value="6.9885088893020715" />
-      <entry key="S60" value="8.955932178542321" />
-      <entry key="M2" value="10.918403433463103" />
-      <entry key="M5" value="16.045045079655633" />
-      <entry key="M10" value="29.532880999465192" />
-      <entry key="M15" value="44.99908249556278" />
-      <entry key="M30" value="90.86572884530602" />
-      <entry key="H1" value="161.20390473882136" />
-      <entry key="H2" value="243.25816073324478" />
-      <entry key="H4" value="334.0549016474545" />
-      <entry key="D1" value="1634.6393420993968" />
-      <entry key="W1" value="3102.1131250767125" />
+      <entry key="MS100" value="0.01159784039553944" />
+      <entry key="MS500" value="0.410086499829758" />
+      <entry key="S2" value="0.8201163297165112" />
+      <entry key="S5" value="1.3091975421335473" />
+      <entry key="S10" value="2.1985980599133033" />
+      <entry key="S30" value="4.483291463258818" />
+      <entry key="S60" value="6.08770586762563" />
+      <entry key="M2" value="7.602010466791912" />
+      <entry key="M5" value="12.372060453436976" />
+      <entry key="M10" value="21.63235694623559" />
+      <entry key="M15" value="30.81010246335617" />
+      <entry key="M30" value="52.71134482511124" />
+      <entry key="H1" value="82.30316536983217" />
+      <entry key="H2" value="150.69596526394187" />
+      <entry key="H4" value="299.8598732795968" />
+      <entry key="D1" value="950.3054751964155" />
+      <entry key="W1" value="3217.142315325769" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -169,283 +174,288 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultGoTemplateProperty": "Go File",
-    "Docker.Dockerfile.executor": "Run",
-    "Go Build.go build Kaban.executor": "Run",
-    "Go Build.go build RepoEncryption.go.executor": "Debug",
-    "Go Build.go build main.go.executor": "Run",
-    "Go Build.go build sa.go.executor": "Run",
-    "Go Build.go build scratch.go (1).executor": "Run",
-    "Go Build.go build scratch.go (2).executor": "Run",
-    "Go Build.go build scratch.go (3).executor": "Run",
-    "Go Build.go build scratch.go (4).executor": "Debug",
-    "Go Build.go build scratch.go (5).executor": "Run",
-    "Go Build.go build scratch.go.executor": "Run",
-    "Go Build.go build scratch_1.go.executor": "Run",
-    "Go Build.go build testData.go.executor": "Debug",
-    "Go Test.BenchmarkDecryptFileModify in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkDecryptFilesNormal in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.BenchmarkDownloadEncrypt_DownloadEncrypt in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor": "Profiler#1",
-    "Go Test.BenchmarkEncryptFile in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkEncryptFile/Decrypt in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkEncryptFile/Encrypt in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkIoCrypto in Kaban/internal/Service/Application.executor": "Profiler#2",
-    "Go Test.BenchmarkNewAesCtr in Kaban/internal/InfrastructureLayer/Crypto.executor": "Profiler#2",
-    "Go Test.BenchmarkNewHttpUploader in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Profiler#2",
-    "Go Test.TestAesCtrEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesCtr_Encrypter in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesCtr_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesCtr_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesCtr_MakeCrypto1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestAesCtr_MakeCrypto1/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestAesCtr_MakeCrypto1/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestAesEncryption_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesEncryption_MakeCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesEncryption_MakeCrypto/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestAesEncryption_MakeCrypto/test4 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestAesStreamCTR_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestAesStreamCTR_MakeCrypto/test_1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Debug",
-    "Go Test.TestApplicationIO in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationIO/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationIO/test1#01 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationIOCrypto in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationIOCrypto/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationIOCrypto/test1#01 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestApplicationLayer in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationUploaders in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationUploaders/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestApplicationUploaders/test1#01 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestChecking_CheckJwt in Kaban/internal/InfrastructureLayer/AuthTokensManage.executor": "Run",
-    "Go Test.TestChecking_CheckJwt/Test_1 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestChecking_CheckJwt/Test_2 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestChecking_CheckJwt/Test_3 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestChecking_CheckJwt/Test_4 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestChecking_CheckingDenyList/Test_1 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestChecking_CheckingDenyList/Test_2 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor": "Run",
-    "Go Test.TestCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestCryptoFunctions in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDecryptFileInfo in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadController_Download in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadController_Download/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadController_Download/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadController_DownloadWithNotEncrypt/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadEncryptController_DownloadEncrypt in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadEncryptController_DownloadEncrypt/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadEncryptController_DownloadEncrypt/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadEncryptController_DownloadEncrypt/test3 in Kaban/internal/Deliver/httpController.executor": "Debug",
-    "Go Test.TestDownloadEncryptController_DownloadEncrypt/test4 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test5 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_DownloadEncryptdecryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_decryptFile/test1 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestDownloadEncrypt_decryptFile/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_decryptFile/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_decryptFile/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_decryptFile/test_5 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestDownloadEncrypt_getFileData in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestDownloadEncrypt_getFileData/test1 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestDownloadEncrypt_getFileData/test2 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestDownloadEncrypt_getFileData/test3 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestDownloadEncrypt_getFileData/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestEe2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestEe2 in Kaban/internal/InfrastructureLayer/GrpcManage/HandlingRequests.executor": "Run",
-    "Go Test.TestEncryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestEncryptFile/test1 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestEncryptFile/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestEncryption/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestEncryption/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestFirstExchange_GetEncryptedPacket/test1 in Kaban/internal/Protocol/send.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData/test1 in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData/test2 in Kaban/internal/Protocol/receive.executor": "Debug",
-    "Go Test.TestGetNewKey_GetPacketData/test3 in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData/test4 in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData/test5 in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetNewKey_GetPacketData/test6 in Kaban/internal/Protocol/receive.executor": "Run",
-    "Go Test.TestGetTestFlow in Kaban/internal/InfrastructureLayer/FileTransferring/testFileTransfering.executor": "Debug",
-    "Go Test.TestHandlerPackAuthTokens_AuthTest in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestHttpUploader_Uploader in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Run",
-    "Go Test.TestHttpUploader_Uploader/test1 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Run",
-    "Go Test.TestHttpUploader_Uploader/test2 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Run",
-    "Go Test.TestHttpUploader_Uploader/test3 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Run",
-    "Go Test.TestHttpUploader_Uploader/test4 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor": "Run",
-    "Go Test.TestIo in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestIoCrypto in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestIoCrypto/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestIoCrypto/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestIoCrypto/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestIoCrypto/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestKeys_UpdateNewKey in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Run",
-    "Go Test.TestKeys_UpdateNewKey/#00 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Debug",
-    "Go Test.TestKeys_UpdateNewKey/test1 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Run",
-    "Go Test.TestKeys_UpdateNewKey/test2 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Debug",
-    "Go Test.TestKeys_UpdateOldKey/test1 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Debug",
-    "Go Test.TestKeys_UpdateOldKey/test2 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Debug",
-    "Go Test.TestKeys_UpdateOldKey/test3 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor": "Debug",
-    "Go Test.TestLoginController_LoginController/test in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestLoginController_LoginController/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestLoginController_LoginController/test2 in Kaban/internal/Deliver/httpController.executor": "Debug",
-    "Go Test.TestLoginController_LoginController/test3 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestLoginController_LoginController/test5#01 in Kaban/internal/Deliver/httpController.executor": "Debug",
-    "Go Test.TestNewAesGcmEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestNewDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewDownloadEncrypt_decryptFile/test_1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewDownload_Download/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewDownload_DownloadApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewLoginController_Login in Kaban/internal/Deliver/http.executor": "Run",
-    "Go Test.TestNewLogin_LoginApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewLogin_LoginApplication/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewLogin_LoginApplication/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewLogin_LoginApplication/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewLogin_LoginApplication/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewRegisterApplication_RegisterApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewRegisterApplication_RegisterApplication/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewRegisterApplication_RegisterApplication/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewRegisterApplication_RegisterApplication/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewRegister_Register in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestNewRegister_Register/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestNewRegister_Register/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestNewRegister_Register/test3 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestNewUploadEncrypt_EncryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUploadEncrypt_EncryptFile/test1 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestNewUploadEncrypt_EncryptFile/test_1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUploadEncrypt_EncryptFile1 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestNewUploadEncrypt_EncryptFile1/test_1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUploadEncrypt_UploadEncrypt/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUpload_UploadApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUpload_UploadApplication/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUpload_UploadApplication/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestNewUpload_UploadApplication/test3 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestNewUpload_UploadApplication/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestParsing_JsonDecode/test1 in Kaban/internal/InfrastructureLayer/RepoParsers.executor": "Run",
-    "Go Test.TestParsing_JsonParseNotThread in Kaban/internal/InfrastructureLayer/DeliverPackages/RepoParsers.executor": "Run",
-    "Go Test.TestParsing_JsonParseNotThread in Kaban/internal/InfrastructureLayer/RepoParsers.executor": "Run",
-    "Go Test.TestParsing_JsonParseNotThread/test1 in Kaban/internal/InfrastructureLayer/DeliverPackages/RepoParsers.executor": "Run",
-    "Go Test.TestParsing_JsonParsers in Kaban/internal/InfrastructureLayer/DeliverHandlers/Parsers.executor": "Run",
-    "Go Test.TestParsing_JsonParsers/test1 in Kaban/internal/InfrastructureLayer/DeliverHandlers/Parsers.executor": "Run",
-    "Go Test.TestParsing_JsonParsers/test1 in Kaban/internal/InfrastructureLayer/DeliverPackages/Parsers.executor": "Run",
-    "Go Test.TestProcess in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestProtectFile_protectFile/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestRegisterController_Register/#00 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestRegisterController_Register/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestRegisterController_Register/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestRegisterController_Register/test3 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestRegistrationStorageAndHashFailures/password_too_long_for_bcrypt in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestRsaEncryption_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestRsaEncryption_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestRsaEncryption_MakeCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestRsaEncryption_MakeCrypto/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestRsaEncryption_MakeCrypto/test3#01 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestSetAnswer/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestSigners/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor": "Run",
-    "Go Test.TestTokenFailures in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestTokens/test1 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test2 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test3 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test4 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test5 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test6 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test7 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestTokens/test8 in Kaban/internal/Drivers/Tokens.executor": "Run",
-    "Go Test.TestUploadController_FileUploader in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadController_FileUploader/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadController_FileUploader/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadController_FileUploader/test3 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadEncryptController_FileUploaderEncrypt in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadEncryptController_FileUploaderEncrypt/test1 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadEncryptController_FileUploaderEncrypt/test2 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadEncryptController_FileUploaderEncrypt/test3 in Kaban/internal/Deliver/httpController.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test1#01 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test4 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test5 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication/test6 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_UploadEncryptApplication1/test1 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile/test1 in Kaban/internal/Service/Application.executor": "Coverage",
-    "Go Test.TestUploadEncrypt_encryptFile/test2 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile/test3 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile/test4 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile/test5 in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUploadEncrypt_encryptFile/test6 in Kaban/internal/Service/Application.executor": "Debug",
-    "Go Test.TestUploader in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test1 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test10 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test2 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test3 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test4 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test5 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test6 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test7 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test8 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test9 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_ValidateDate/test9#01 in Kaban/internal/Dto.executor": "Debug",
-    "Go Test.TestUserDataRegister_getEmailError/test1 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getEmailError/test2 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getEmailError/test3 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getEmailError/test4 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getNameError in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getPasswordError in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getPasswordError/test3 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserDataRegister_getPasswordError/test4 in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserLoginData_ValidateData in Kaban/internal/Dto.executor": "Run",
-    "Go Test.TestUserLoginData_getPasswordError in Kaban/internal/Dto.executor": "Run",
-    "Go Test.Test_funcName in Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.go test Kaban/internal/Service/Application.executor": "Run",
-    "Go Test.gobench Kaban/internal/Dto.executor": "Profiler#1",
-    "Go Test.gobench Kaban/internal/Service/Application.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.GoLinterPluginOnboarding": "true",
-    "RunOnceActivity.GoLinterPluginOnboardingV2": "true",
-    "RunOnceActivity.GoLinterPluginStorageMigration": "true",
-    "RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.go.analysis.ui.options.defaults": "true",
-    "RunOnceActivity.go.formatter.settings.were.checked": "true",
-    "RunOnceActivity.go.migrated.go.modules.settings": "true",
-    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "deleter-communication",
-    "go.import.settings.migrated": "true",
-    "go.sdk.automatically.set": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/Users/pasabaranov/GolandProjects/Kaban/internal/Deliver/httpController",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "studio.ml.bot.history.legacyLocationsMigrated": "true",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
+    &quot;Docker.Dockerfile.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build Kaban.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build RepoEncryption.go.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Build.go build main.go.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build sa.go.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch.go (1).executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch.go (2).executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch.go (3).executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch.go (4).executor&quot;: &quot;Debug&quot;,
+    &quot;Go Build.go build scratch.go (5).executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch.go.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build scratch_1.go.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build testData.go.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.BenchmarkDecryptFileModify in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkDecryptFilesNormal in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.BenchmarkDownloadEncrypt_DownloadEncrypt in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#1&quot;,
+    &quot;Go Test.BenchmarkEncryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkEncryptFile/Decrypt in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkEncryptFile/Encrypt in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkIoCrypto in Kaban/internal/Service/Application.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkNewAesCtr in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.BenchmarkNewHttpUploader in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Profiler#2&quot;,
+    &quot;Go Test.TestAesCtrEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesCtr_Encrypter in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesCtr_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesCtr_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesCtr_MakeCrypto1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestAesCtr_MakeCrypto1/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestAesCtr_MakeCrypto1/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestAesEncryption_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesEncryption_MakeCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesEncryption_MakeCrypto/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestAesEncryption_MakeCrypto/test4 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestAesStreamCTR_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestAesStreamCTR_MakeCrypto/test_1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestApplicationIO in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationIO/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationIO/test1#01 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationIOCrypto in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationIOCrypto/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationIOCrypto/test1#01 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestApplicationLayer in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationUploaders in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationUploaders/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestApplicationUploaders/test1#01 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckJwt in Kaban/internal/InfrastructureLayer/AuthTokensManage.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckJwt/Test_1 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckJwt/Test_2 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckJwt/Test_3 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckJwt/Test_4 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckingDenyList/Test_1 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestChecking_CheckingDenyList/Test_2 in Kaban/internal/InfrastructureLayer/AuthTokensManage/ValidatingTokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestCryptoFunctions in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDecryptFileInfo in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadController_Download in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadController_Download/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadController_Download/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadController_DownloadWithNotEncrypt/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncryptController_DownloadEncrypt in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncryptController_DownloadEncrypt/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncryptController_DownloadEncrypt/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncryptController_DownloadEncrypt/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncryptController_DownloadEncrypt/test4 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptApplication/test5 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_DownloadEncryptdecryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_decryptFile/test_5 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncrypt_getFileData in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestDownloadEncrypt_getFileData/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncrypt_getFileData/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncrypt_getFileData/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestDownloadEncrypt_getFileData/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEe2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEe2 in Kaban/internal/InfrastructureLayer/GrpcManage/HandlingRequests.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEncryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEncryptFile/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestEncryptFile/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEncryption/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestEncryption/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestFirstExchange_GetEncryptedPacket/test1 in Kaban/internal/Protocol/send.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test1 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test2 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test3 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test4 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test5 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetNewKey_GetPacketData/test6 in Kaban/internal/Protocol/receive.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestGetTestFlow in Kaban/internal/InfrastructureLayer/FileTransferring/testFileTransfering.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestHandlerPackAuthTokens_AuthTest in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestHttpUploader_Uploader in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestHttpUploader_Uploader/test1 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestHttpUploader_Uploader/test2 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestHttpUploader_Uploader/test3 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestHttpUploader_Uploader/test4 in Kaban/internal/InfrastructureLayer/FileTransferring/TransferringHttpRepo.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIo in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIoCrypto in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIoCrypto/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIoCrypto/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIoCrypto/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestIoCrypto/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestKeys_UpdateNewKey in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestKeys_UpdateNewKey/#00 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestKeys_UpdateNewKey/test1 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestKeys_UpdateNewKey/test2 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestKeys_UpdateOldKey/test1 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestKeys_UpdateOldKey/test2 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestKeys_UpdateOldKey/test3 in Kaban/internal/InfrastructureLayer/RepoEncrypterKeys.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestLoginController_LoginController in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test4 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test5#01 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test6 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test7 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestLoginController_LoginController/test8 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewAesGcmEncryption in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewDownloadEncrypt_decryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewDownloadEncrypt_decryptFile/test_1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewDownload_Download/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewDownload_DownloadApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLoginController_Login in Kaban/internal/Deliver/http.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLogin_LoginApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLogin_LoginApplication/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLogin_LoginApplication/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLogin_LoginApplication/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewLogin_LoginApplication/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegisterApplication_RegisterApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegisterApplication_RegisterApplication/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegisterApplication_RegisterApplication/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegisterApplication_RegisterApplication/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegister_Register in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegister_Register/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegister_Register/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewRegister_Register/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_EncryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_EncryptFile/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_EncryptFile/test_1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_EncryptFile1 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_EncryptFile1/test_1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUploadEncrypt_UploadEncrypt/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUpload_UploadApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUpload_UploadApplication/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUpload_UploadApplication/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestNewUpload_UploadApplication/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestNewUpload_UploadApplication/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonDecode/test1 in Kaban/internal/InfrastructureLayer/RepoParsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParseNotThread in Kaban/internal/InfrastructureLayer/DeliverPackages/RepoParsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParseNotThread in Kaban/internal/InfrastructureLayer/RepoParsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParseNotThread/test1 in Kaban/internal/InfrastructureLayer/DeliverPackages/RepoParsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParsers in Kaban/internal/InfrastructureLayer/DeliverHandlers/Parsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParsers/test1 in Kaban/internal/InfrastructureLayer/DeliverHandlers/Parsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestParsing_JsonParsers/test1 in Kaban/internal/InfrastructureLayer/DeliverPackages/Parsers.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestProcess in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestProtectFile_protectFile/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegisterController_Register/#00 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegisterController_Register/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegisterController_Register/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegisterController_Register/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRegistrationStorageAndHashFailures/password_too_long_for_bcrypt in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRsaEncryption_MakeCrypto in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRsaEncryption_MakeCrypto/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRsaEncryption_MakeCrypto/test2 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRsaEncryption_MakeCrypto/test3 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestRsaEncryption_MakeCrypto/test3#01 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestSetAnswer/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestSigners/test1 in Kaban/internal/InfrastructureLayer/Crypto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokenFailures in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test1 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test2 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test3 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test4 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test5 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test6 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test7 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestTokens/test8 in Kaban/internal/Drivers/Tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadController_FileUploader in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadController_FileUploader/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadController_FileUploader/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadController_FileUploader/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncryptController_FileUploaderEncrypt in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncryptController_FileUploaderEncrypt/test1 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncryptController_FileUploaderEncrypt/test2 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncryptController_FileUploaderEncrypt/test3 in Kaban/internal/Deliver/httpController.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test1#01 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test5 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication/test6 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_UploadEncryptApplication1/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test1 in Kaban/internal/Service/Application.executor&quot;: &quot;Coverage&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test2 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test3 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test4 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test5 in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUploadEncrypt_encryptFile/test6 in Kaban/internal/Service/Application.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestUploader in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test1 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test10 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test2 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test3 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test4 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test5 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test6 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test7 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test8 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test9 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_ValidateDate/test9#01 in Kaban/internal/Dto.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Test.TestUserDataRegister_getEmailError/test1 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getEmailError/test2 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getEmailError/test3 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getEmailError/test4 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getNameError in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getPasswordError in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getPasswordError/test3 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserDataRegister_getPasswordError/test4 in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserLoginData_ValidateData in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.TestUserLoginData_getPasswordError in Kaban/internal/Dto.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.Test_funcName in Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.gobench Kaban/internal/Dto.executor&quot;: &quot;Profiler#1&quot;,
+    &quot;Go Test.gobench Kaban/internal/Service/Application.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginOnboarding&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginOnboardingV2&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginStorageMigration&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.analysis.ui.options.defaults&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;deleter-communication&quot;,
+    &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
+    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/pasabaranov/GolandProjects/Kaban/internal/Deliver/httpController&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "vgo",
-      "go"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;vgo&quot;,
+      &quot;go&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="GoExtractInterfaceDialog.RECENT_KEY">
       <recent name="$PROJECT_DIR$/internal/Service/Application" />
@@ -458,11 +468,11 @@
       <recent name="$PROJECT_DIR$/internal/Protocol/receive" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/internal/Deliver/httpController" />
       <recent name="$PROJECT_DIR$/pcf" />
       <recent name="$PROJECT_DIR$/internal/Protocol/receive" />
       <recent name="$PROJECT_DIR$/internal/Protocol/Preparing" />
       <recent name="$PROJECT_DIR$/internal" />
-      <recent name="$PROJECT_DIR$/internal/InfrastructureLayer/Grpc" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -488,7 +498,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Go Test.TestUploadController_FileUploader/test3 in Kaban/internal/Deliver/httpController">
+  <component name="RunManager" selected="Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController">
     <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
       <deployment type="dockerfile">
         <settings />
@@ -562,7 +572,7 @@
       <pattern value="^\QBenchmarkNewHttpUploader\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestUploadController_FileUploader in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+    <configuration name="TestLoginController_LoginController in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
       <root_directory value="$PROJECT_DIR$" />
@@ -571,10 +581,10 @@
       <directory value="$PROJECT_DIR$" />
       <filePath value="$PROJECT_DIR$" />
       <framework value="gotest" />
-      <pattern value="^\QTestUploadController_FileUploader\E$" />
+      <pattern value="^\QTestLoginController_LoginController\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestUploadController_FileUploader/test1 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+    <configuration name="TestLoginController_LoginController/test2 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
       <root_directory value="$PROJECT_DIR$" />
@@ -583,10 +593,10 @@
       <directory value="$PROJECT_DIR$" />
       <filePath value="$PROJECT_DIR$" />
       <framework value="gotest" />
-      <pattern value="^\QTestUploadController_FileUploader\E$/^\Qtest1\E$" />
+      <pattern value="^\QTestLoginController_LoginController\E$/^\Qtest2\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestUploadController_FileUploader/test2 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+    <configuration name="TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
       <root_directory value="$PROJECT_DIR$" />
@@ -595,10 +605,10 @@
       <directory value="$PROJECT_DIR$" />
       <filePath value="$PROJECT_DIR$" />
       <framework value="gotest" />
-      <pattern value="^\QTestUploadController_FileUploader\E$/^\Qtest2\E$" />
+      <pattern value="^\QTestLoginController_LoginController\E$/^\Qtest5\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestUploadController_FileUploader/test3 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+    <configuration name="TestLoginController_LoginController/test8 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
       <root_directory value="$PROJECT_DIR$" />
@@ -607,10 +617,10 @@
       <directory value="$PROJECT_DIR$" />
       <filePath value="$PROJECT_DIR$" />
       <framework value="gotest" />
-      <pattern value="^\QTestUploadController_FileUploader\E$/^\Qtest3\E$" />
+      <pattern value="^\QTestLoginController_LoginController\E$/^\Qtest8\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestUploadEncryptController_FileUploaderEncrypt/test1 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+    <configuration name="TestRegisterController_Register in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
       <root_directory value="$PROJECT_DIR$" />
@@ -619,7 +629,7 @@
       <directory value="$PROJECT_DIR$" />
       <filePath value="$PROJECT_DIR$" />
       <framework value="gotest" />
-      <pattern value="^\QTestUploadEncryptController_FileUploaderEncrypt\E$/^\Qtest1\E$" />
+      <pattern value="^\QTestRegisterController_Register\E$" />
       <method v="2" />
     </configuration>
     <configuration name="go test Kaban/internal/Service/Application" type="GoTestRunConfiguration" factoryName="Go Test" nameIsGenerated="true">
@@ -642,11 +652,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Go Test.TestUploadController_FileUploader/test3 in Kaban/internal/Deliver/httpController" />
-        <item itemvalue="Go Test.TestUploadController_FileUploader/test1 in Kaban/internal/Deliver/httpController" />
-        <item itemvalue="Go Test.TestUploadController_FileUploader/test2 in Kaban/internal/Deliver/httpController" />
-        <item itemvalue="Go Test.TestUploadController_FileUploader in Kaban/internal/Deliver/httpController" />
-        <item itemvalue="Go Test.TestUploadEncryptController_FileUploaderEncrypt/test1 in Kaban/internal/Deliver/httpController" />
+        <item itemvalue="Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController" />
+        <item itemvalue="Go Test.TestLoginController_LoginController in Kaban/internal/Deliver/httpController" />
+        <item itemvalue="Go Test.TestLoginController_LoginController/test2 in Kaban/internal/Deliver/httpController" />
+        <item itemvalue="Go Test.TestLoginController_LoginController/test8 in Kaban/internal/Deliver/httpController" />
+        <item itemvalue="Go Test.TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController" />
       </list>
     </recent_temporary>
   </component>
@@ -693,7 +703,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="WP 05.10.26&#10;collectors and builders have been finished&#10;Routers system is being developed" />
     <MESSAGE value="WP 06.10.26&#10;a routers system has been finished" />
     <MESSAGE value="WP 07.10.26&#10;Some changes" />
     <MESSAGE value="WP 10.10.26&#10;Dto structures have been distributed" />
@@ -718,214 +727,45 @@
     <MESSAGE value="WP 21.11.26&#10;Tests for controllers are being developed&#10;Some changes have been in Application tests" />
     <MESSAGE value="WP 23.11.26&#10;Tests for controllers are being developed&#10;Some changes have been in Application tests" />
     <MESSAGE value="WP 2.12.26&#10;Some minor changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="WP 2.12.26&#10;Some minor changes" />
+    <MESSAGE value="WP 11.12.26&#10;&#10;some additional tests are being developed" />
+    <option name="LAST_COMMIT_MESSAGE" value="WP 11.12.26&#10;&#10;some additional tests are being developed" />
     <option name="GROUP_MULTIFILE_MERGE_BY_DIRECTORY" value="true" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt_test.go</url>
-          <line>293</line>
-          <option name="timeStamp" value="291" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt_test.go</url>
-          <line>294</line>
-          <option name="timeStamp" value="292" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>39</line>
-          <option name="timeStamp" value="293" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>57</line>
-          <option name="timeStamp" value="294" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>64</line>
-          <option name="timeStamp" value="295" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>66</line>
-          <option name="timeStamp" value="296" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>65</line>
-          <option name="timeStamp" value="297" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin_test.go</url>
-          <line>90</line>
-          <option name="timeStamp" value="299" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go</url>
-          <line>15</line>
-          <option name="timeStamp" value="300" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
           <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go</url>
           <line>30</line>
-          <option name="timeStamp" value="301" />
+          <option name="timeStamp" value="348" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/DomainLevel/Redis.go</url>
-          <line>25</line>
-          <option name="timeStamp" value="302" />
+          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go</url>
+          <line>22</line>
+          <option name="timeStamp" value="349" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/DomainLevel/Redis.go</url>
-          <line>24</line>
-          <option name="timeStamp" value="303" />
+          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go</url>
+          <line>21</line>
+          <option name="timeStamp" value="350" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationUploadEncrypt.go</url>
-          <line>42</line>
-          <option name="timeStamp" value="304" />
+          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go</url>
+          <line>34</line>
+          <option name="timeStamp" value="355" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>286</line>
-          <option name="timeStamp" value="305" />
+          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go</url>
+          <line>36</line>
+          <option name="timeStamp" value="356" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>398</line>
-          <option name="timeStamp" value="307" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>397</line>
-          <option name="timeStamp" value="308" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>396</line>
-          <option name="timeStamp" value="309" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>390</line>
-          <option name="timeStamp" value="310" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>391</line>
-          <option name="timeStamp" value="311" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>287</line>
-          <option name="timeStamp" value="312" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt_test.go</url>
-          <line>288</line>
-          <option name="timeStamp" value="313" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationAuth_test.go</url>
-          <line>76</line>
-          <option name="timeStamp" value="314" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownload_test.go</url>
-          <line>65</line>
-          <option name="timeStamp" value="316" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go</url>
-          <line>60</line>
-          <option name="timeStamp" value="318" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go</url>
-          <line>58</line>
-          <option name="timeStamp" value="321" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>76</line>
-          <option name="timeStamp" value="324" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>71</line>
-          <option name="timeStamp" value="326" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>75</line>
-          <option name="timeStamp" value="327" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>74</line>
-          <option name="timeStamp" value="328" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>78</line>
-          <option name="timeStamp" value="329" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>77</line>
-          <option name="timeStamp" value="330" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>119</line>
-          <option name="timeStamp" value="331" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>121</line>
-          <option name="timeStamp" value="332" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Service/Application/applicationDownloadEncrypt.go</url>
-          <line>123</line>
-          <option name="timeStamp" value="333" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/sessions.go</url>
-          <line>113</line>
-          <option name="timeStamp" value="335" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/sessions.go</url>
-          <line>114</line>
-          <option name="timeStamp" value="336" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go</url>
-          <line>61</line>
-          <option name="timeStamp" value="338" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go</url>
-          <line>67</line>
-          <option name="timeStamp" value="339" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go</url>
-          <line>20</line>
-          <option name="timeStamp" value="340" />
+          <url>file://$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister_test.go</url>
+          <line>16</line>
+          <option name="timeStamp" value="358" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
-    <watches-manager>
-      <configuration name="GoTestRunConfiguration">
-        <watch expression="encryptedPacket" language="go" />
-      </configuration>
-    </watches-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Kaban$TestUploadEncrypt_UploadEncryptApplication_test2_in_Kaban_internal_Service_Application.out" NAME="TestUploadEncrypt_UploadEncryptApplication/test2 in Kaban/internal/Service/Application Coverage Results" MODIFIED="1795249755327" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="GoCoverage" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" />

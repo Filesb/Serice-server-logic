@@ -25,15 +25,15 @@ type S3Upload struct {
 func NewS3Upload(connection *Connection) S3Upload {
 	return S3Upload{connection: connection}
 }
-func (s *S3Upload) SetName(s2 string) DomainLevel.MakerUploader {
+func (s S3Upload) SetName(s2 string) DomainLevel.MakerUploader {
 	s.name = s2
-	return s
+	return &s
 }
 
-func (s *S3Upload) SetSize(i int64) DomainLevel.MakerUploader {
+func (s S3Upload) SetSize(i int64) DomainLevel.MakerUploader {
 
 	s.size = i
-	return s
+	return &s
 }
 
 func (s *S3Upload) SetAdditionalWriter(writer io.Writer) DomainLevel.MakerUploader {
@@ -65,20 +65,20 @@ func (s *S3Upload) Upload(reader io.Reader) error {
 	return ErrorStrangeError
 }
 
-func (s *S3Upload) CloseSource() error {
+func (s S3Upload) CloseSource() error {
 	return nil
 }
 
-func (s *S3Upload) GetFileSize() int64 {
+func (s S3Upload) GetFileSize() int64 {
 
 	return s.size
 }
 
-func (s *S3Upload) GetFileName() string {
+func (s S3Upload) GetFileName() string {
 	return s.name
 }
 
-func (s *S3Upload) Make(ctx context.Context) (DomainLevel.Upload, error) {
+func (s S3Upload) Make(ctx context.Context) (DomainLevel.Upload, error) {
 	if s.size == 0 {
 		return nil, ErrorFileSize
 	}
@@ -86,16 +86,21 @@ func (s *S3Upload) Make(ctx context.Context) (DomainLevel.Upload, error) {
 		var x strings.Builder
 		x.WriteString("NotIdentifyFile_")
 		x.WriteString(rand.Text()[:10])
-		s.SetName(x.String())
+		s.name = (x.String())
 	}
 	settings := DomainLevel.GetNewFileSettings(s.size, s.name)
 	parts, goroutines := settings.FindBestOptions()
-	s.extension = settings.FindFormatOfFile()
 	client := transfermanager.New(s.connection.client, func(options *transfermanager.Options) {
 		options.Concurrency = goroutines
 		options.PartSizeBytes = int64(parts)
 	})
-	s.ctx = ctx
-	s.uploader = client
-	return s, nil
+
+	return &S3Upload{
+		connection: s.connection,
+		uploader:   client,
+		ctx:        ctx,
+		extension:  settings.FindFormatOfFile(),
+		name:       s.name,
+		size:       s.size,
+	}, nil
 }

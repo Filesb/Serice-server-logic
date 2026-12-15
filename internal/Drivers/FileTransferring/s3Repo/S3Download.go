@@ -25,8 +25,8 @@ type S3Download struct {
 func NewS3Downloader(connection *Connection) S3Download {
 	return S3Download{connection: connection}
 }
-func (s *S3Download) SetAdditionalReader(reader io.Reader) DomainLevel.MakerDownloader {
-	return s
+func (s S3Download) SetAdditionalReader(reader io.Reader) DomainLevel.MakerDownloader {
+	return &s
 }
 
 func (s *S3Download) Downloader() (io.Reader, error) {
@@ -36,7 +36,7 @@ func (s *S3Download) Downloader() (io.Reader, error) {
 	})
 	if err == nil {
 		s.body = &output.Body
-		s.SetSize(*output.ContentLength)
+		s.size = *output.ContentLength
 		return output.Body, nil
 	}
 	var ns *types.NoSuchKey
@@ -52,18 +52,18 @@ func (s *S3Download) Downloader() (io.Reader, error) {
 	return nil, ErrorStrangeError
 }
 
-func (s *S3Download) CloseSource() error {
+func (s S3Download) CloseSource() error {
 	return nil
 }
 
-func (s *S3Download) SetName(s2 string) DomainLevel.MakerDownloader {
+func (s S3Download) SetName(s2 string) DomainLevel.MakerDownloader {
 	s.name = s2
-	return s
+	return &s
 }
 
-func (s *S3Download) SetSize(i int64) DomainLevel.MakerDownloader {
+func (s S3Download) SetSize(i int64) DomainLevel.MakerDownloader {
 	s.size = i
-	return s
+	return &s
 }
 
 func (s *S3Download) GetFileSize() int64 {
@@ -74,7 +74,7 @@ func (s *S3Download) GetFileName() string {
 	return s.name
 }
 
-func (s *S3Download) Make(ctx context.Context) (DomainLevel.Download, error) {
+func (s S3Download) Make(ctx context.Context) (DomainLevel.Download, error) {
 	if s.size == 0 {
 		slog.Error("S3 downloader: the file size isn't defined")
 		return nil, ErrorFileSize
@@ -89,8 +89,12 @@ func (s *S3Download) Make(ctx context.Context) (DomainLevel.Download, error) {
 		options.Concurrency = goroutines
 		options.PartSizeBytes = int64(opts)
 	})
-	s.ctx = ctx
-
-	s.obj = downloadObj
-	return s, nil
+	return &S3Download{
+		connection: s.connection,
+		name:       s.name,
+		size:       s.size,
+		ctx:        ctx,
+		obj:        downloadObj,
+		body:       nil,
+	}, nil
 }
