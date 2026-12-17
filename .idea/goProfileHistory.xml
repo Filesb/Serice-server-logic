@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GoProfileHistory">
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-cpu_profile-2026-10-16-193222-845.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792168342852" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-cpu_profile-2026-10-16-193222-845.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_Encrypt_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195912-020.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792169952036" />
+        <option name="file" value="BenchmarkEncryptFile_Encrypt_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195912-020.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195916-643.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792169956654" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195916-643.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195922-641.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792169962649" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195922-641.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_Decrypt_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195929-279.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792169969291" />
+        <option name="file" value="BenchmarkEncryptFile_Decrypt_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195929-279.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195935-717.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792169975729" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-195935-717.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-201540-145.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792170940160" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-201540-145.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-212218-974.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792174938989" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-212218-974.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-212318-119.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792174998131" />
+        <option name="file" value="BenchmarkEncryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-10-16-212318-119.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkIoCrypto_in_Kaban_internal_Service_Application-memory_profile-2026-10-17-092347-808.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1792218227815" />
+        <option name="file" value="BenchmarkIoCrypto_in_Kaban_internal_Service_Application-memory_profile-2026-10-17-092347-808.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkNewHttpUploader_in_Kaban_internal_InfrastructureLayer_FileTransferring_TransferringHttpRepo-memory_profile-2026-10-28-215347-346.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1793213627359" />
+        <option name="file" value="BenchmarkNewHttpUploader_in_Kaban_internal_InfrastructureLayer_FileTransferring_TransferringHttpRepo-memory_profile-2026-10-28-215347-346.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkNewHttpUploader_in_Kaban_internal_InfrastructureLayer_FileTransferring_TransferringHttpRepo-memory_profile-2026-10-28-215729-758.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1793213849767" />
+        <option name="file" value="BenchmarkNewHttpUploader_in_Kaban_internal_InfrastructureLayer_FileTransferring_TransferringHttpRepo-memory_profile-2026-10-28-215729-758.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkNewAesCtr_in_Kaban_internal_InfrastructureLayer_Crypto-memory_profile-2026-10-28-220434-094.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1793214274101" />
+        <option name="file" value="BenchmarkNewAesCtr_in_Kaban_internal_InfrastructureLayer_Crypto-memory_profile-2026-10-28-220434-094.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkNewAesCtr_in_Kaban_internal_InfrastructureLayer_Crypto-memory_profile-2026-10-28-220627-453.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1793214387465" />
+        <option name="file" value="BenchmarkNewAesCtr_in_Kaban_internal_InfrastructureLayer_Crypto-memory_profile-2026-10-28-220627-453.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/TestUploadEncrypt_UploadEncryptApplication_test4_in_Kaban_internal_Service_Application-mutex_profile-2026-11-03-092202-639.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1793686922660" />
+        <option name="file" value="TestUploadEncrypt_UploadEncryptApplication_test4_in_Kaban_internal_Service_Application-mutex_profile-2026-11-03-092202-639.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-103921-165.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1794209961185" />
+        <option name="file" value="BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-103921-165.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-104146-005.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1794210106018" />
+        <option name="file" value="BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-104146-005.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-cpu_profile-2026-11-09-104216-383.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1794210136403" />
+        <option name="file" value="BenchmarkDownloadEncrypt_decryptFile_in_Kaban_internal_Service_Application-cpu_profile-2026-11-09-104216-383.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/BenchmarkDecryptFileModify_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-145428-802.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1794225268810" />
+        <option name="file" value="BenchmarkDecryptFileModify_in_Kaban_internal_Service_Application-memory_profile-2026-11-09-145428-802.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+    <profile entry="$USER_HOME$/GoLandProfiles/TestUploadEncrypt_encryptFile_test1_in_Kaban_internal_Service_Application-memory_profile-2026-11-20-214316-530.pprof">
+      <GoProfileMapEntry>
+        <option name="buildAnchorMillis" value="1795200196545" />
+        <option name="file" value="TestUploadEncrypt_encryptFile_test1_in_Kaban_internal_Service_Application-memory_profile-2026-11-20-214316-530.pprof" />
+        <option name="ours" value="true" />
+      </GoProfileMapEntry>
+    </profile>
+  </component>
+</project>

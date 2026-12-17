@@ -4,39 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 11.12.26&#10;&#10;some additional tests are being developed">
+    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 15.12.26&#10;Controllers' tests have been re-written&#10;Deleter, Deleter's interface has been deleted">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmds/Builder.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Builder.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmds/Collectors.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Collectors.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmds/Routers.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmds/Routers.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/LoggerSetting.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/CheckerBots.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/CheckerBots.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/LoggingRequests.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/LoggingRequests.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/Middlewares/checkAuth.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/Middlewares/checkAuth.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownloadEncrypt_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownload_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerDownload_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUploadEncrypt_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUploadEncrypt_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerFileUpload_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerLogin_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerRegister_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerUrlUploader.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/ControllerUrlUploader.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpConst.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpConst.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/login_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/register.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/httpData/register.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/DomainLevel/DeliverRepo.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/DomainLevel/DeliverRepo.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/DomainLevel/FileTransferring.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/DomainLevel/FileTransferring.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/repoCrypto.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/repoCrypto.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Crypto/repoSign.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Crypto/repoSign.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/TransferringHttpRepo/httpUploader.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/TransferringHttpRepo/httpUploader.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Deleter.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Download.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Download.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/S3Variables.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/s3Upload.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/FileTransferring/s3Repo/s3Upload.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testLogin.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Service/Application/testFunctions/testLogin.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,61 +74,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.2031631094720724E-63" />
-      <entry key="MS500" value="3.6231360831172724E-13" />
-      <entry key="S2" value="0.0011681147785304003" />
-      <entry key="S5" value="0.1009654993526141" />
-      <entry key="S10" value="0.485099825229713" />
-      <entry key="S30" value="2.056008805097295" />
-      <entry key="S60" value="3.3961714053904495" />
-      <entry key="M2" value="4.661245702447775" />
-      <entry key="M5" value="7.9871834490115345" />
-      <entry key="M10" value="14.170381311042288" />
-      <entry key="M15" value="20.19156704199089" />
-      <entry key="M30" value="34.123181891938486" />
-      <entry key="H1" value="52.40792704761727" />
-      <entry key="H2" value="93.42015265505255" />
-      <entry key="H4" value="179.98469143404688" />
-      <entry key="D1" value="588.147540759174" />
-      <entry key="W1" value="2443.1999503179636" />
+      <entry key="MS100" value="1.4383284165417483" />
+      <entry key="MS500" value="3.9876475058196106" />
+      <entry key="S2" value="9.113555492144815" />
+      <entry key="S5" value="12.070224356843424" />
+      <entry key="S10" value="13.41381381906332" />
+      <entry key="S30" value="14.466582952000387" />
+      <entry key="S60" value="14.941335164011676" />
+      <entry key="M2" value="15.527585692015624" />
+      <entry key="M5" value="16.234234131034754" />
+      <entry key="M10" value="16.578501466870005" />
+      <entry key="M15" value="16.709572609881803" />
+      <entry key="M30" value="16.84984058904486" />
+      <entry key="H1" value="16.92547925769186" />
+      <entry key="H2" value="17.552725807805814" />
+      <entry key="H4" value="31.580862344917144" />
+      <entry key="D1" value="416.2085606671346" />
+      <entry key="W1" value="2344.040746921344" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000172733243" />
-      <entry key="S2" value="1.0253251036037336" />
-      <entry key="S5" value="1.3303538207504788" />
-      <entry key="S10" value="1.80494446362167" />
-      <entry key="S30" value="2.473384589381944" />
-      <entry key="S60" value="2.717652106290481" />
-      <entry key="M2" value="2.9556436503244408" />
-      <entry key="M5" value="4.397040408631874" />
-      <entry key="M10" value="7.476341704810689" />
-      <entry key="M15" value="10.633883409039568" />
-      <entry key="M30" value="18.6026651478366" />
-      <entry key="H1" value="29.90713888704027" />
-      <entry key="H2" value="57.286962320921674" />
-      <entry key="H4" value="119.88646641410499" />
-      <entry key="D1" value="362.16364547663613" />
-      <entry key="W1" value="773.9441607660768" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="6.828703234793904E-283" />
+      <entry key="M2" value="1.481577114865959E-141" />
+      <entry key="M5" value="1.3279732670601193E-56" />
+      <entry key="M10" value="4.108691942407519E-28" />
+      <entry key="M15" value="1.5370978659000765E-18" />
+      <entry key="M30" value="7.0726144069929495E-9" />
+      <entry key="H1" value="5.831459635774669E-4" />
+      <entry key="H2" value="0.2529629965946935" />
+      <entry key="H4" value="7.966558716130816" />
+      <entry key="D1" value="230.49152073690527" />
+      <entry key="W1" value="725.5609954539239" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.01159784039553944" />
-      <entry key="MS500" value="0.410086499829758" />
-      <entry key="S2" value="0.8201163297165112" />
-      <entry key="S5" value="1.3091975421335473" />
-      <entry key="S10" value="2.1985980599133033" />
-      <entry key="S30" value="4.483291463258818" />
-      <entry key="S60" value="6.08770586762563" />
-      <entry key="M2" value="7.602010466791912" />
-      <entry key="M5" value="12.372060453436976" />
-      <entry key="M10" value="21.63235694623559" />
-      <entry key="M15" value="30.81010246335617" />
-      <entry key="M30" value="52.71134482511124" />
-      <entry key="H1" value="82.30316536983217" />
-      <entry key="H2" value="150.69596526394187" />
-      <entry key="H4" value="299.8598732795968" />
-      <entry key="D1" value="950.3054751964155" />
-      <entry key="W1" value="3217.142315325769" />
+      <entry key="MS100" value="1.4015214966704508" />
+      <entry key="MS500" value="3.9506497361164867" />
+      <entry key="S2" value="9.090728572200375" />
+      <entry key="S5" value="12.058313703398039" />
+      <entry key="S10" value="13.407246652462325" />
+      <entry key="S30" value="14.46423793373632" />
+      <entry key="S60" value="14.940134101531571" />
+      <entry key="M2" value="15.526970929532338" />
+      <entry key="M5" value="16.23398193524283" />
+      <entry key="M10" value="16.578373880448144" />
+      <entry key="M15" value="16.70948717746745" />
+      <entry key="M30" value="16.849797680099535" />
+      <entry key="H1" value="16.92604064854482" />
+      <entry key="H2" value="17.805627421862223" />
+      <entry key="H4" value="39.5466556083631" />
+      <entry key="D1" value="646.696429803696" />
+      <entry key="W1" value="3069.6000553861522" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -498,7 +468,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController">
+  <component name="RunManager" selected="Go Build.go build Parser.go">
     <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
       <deployment type="dockerfile">
         <settings />
@@ -518,6 +488,15 @@
       <package value="Kaban" />
       <directory value="$PROJECT_DIR$" />
       <auto_managed_config_id value="$PROJECT_DIR$" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go build Parser.go" type="GoApplicationRunConfiguration" factoryName="Go Application" temporary="true" nameIsGenerated="true">
+      <module name="Kaban" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="FILE" />
+      <package value="Kaban" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/internal/DomainLevel/Parser.go" />
       <method v="2" />
     </configuration>
     <configuration name="BenchmarkDecryptFileModify in Kaban/internal/Service/Application" type="GoTestRunConfiguration" factoryName="Go Test" nameIsGenerated="true">
@@ -596,18 +575,6 @@
       <pattern value="^\QTestLoginController_LoginController\E$/^\Qtest2\E$" />
       <method v="2" />
     </configuration>
-    <configuration name="TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
-      <module name="Kaban" />
-      <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
-      <root_directory value="$PROJECT_DIR$" />
-      <kind value="PACKAGE" />
-      <package value="Kaban/internal/Deliver/httpController" />
-      <directory value="$PROJECT_DIR$" />
-      <filePath value="$PROJECT_DIR$" />
-      <framework value="gotest" />
-      <pattern value="^\QTestLoginController_LoginController\E$/^\Qtest5\E$" />
-      <method v="2" />
-    </configuration>
     <configuration name="TestLoginController_LoginController/test8 in Kaban/internal/Deliver/httpController" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
       <module name="Kaban" />
       <working_directory value="$PROJECT_DIR$/internal/Deliver/httpController" />
@@ -652,11 +619,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Go Build.go build Parser.go" />
         <item itemvalue="Go Test.TestRegisterController_Register in Kaban/internal/Deliver/httpController" />
         <item itemvalue="Go Test.TestLoginController_LoginController in Kaban/internal/Deliver/httpController" />
         <item itemvalue="Go Test.TestLoginController_LoginController/test2 in Kaban/internal/Deliver/httpController" />
         <item itemvalue="Go Test.TestLoginController_LoginController/test8 in Kaban/internal/Deliver/httpController" />
-        <item itemvalue="Go Test.TestLoginController_LoginController/test5 in Kaban/internal/Deliver/httpController" />
       </list>
     </recent_temporary>
   </component>
@@ -703,7 +670,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="WP 06.10.26&#10;a routers system has been finished" />
     <MESSAGE value="WP 07.10.26&#10;Some changes" />
     <MESSAGE value="WP 10.10.26&#10;Dto structures have been distributed" />
     <MESSAGE value="WP 13.10.26&#10;Some changes have been invoked to Crypto functions:&#10;- The implementation of AES-GCM has been changed&#10;&#10;Tests for application download and upload have been written.&#10;Tests for the functions UploadEncrypt and DownloadEncrypt have been written." />
@@ -728,7 +694,8 @@
     <MESSAGE value="WP 23.11.26&#10;Tests for controllers are being developed&#10;Some changes have been in Application tests" />
     <MESSAGE value="WP 2.12.26&#10;Some minor changes" />
     <MESSAGE value="WP 11.12.26&#10;&#10;some additional tests are being developed" />
-    <option name="LAST_COMMIT_MESSAGE" value="WP 11.12.26&#10;&#10;some additional tests are being developed" />
+    <MESSAGE value="WP 15.12.26&#10;Controllers' tests have been re-written&#10;Deleter, Deleter's interface has been deleted" />
+    <option name="LAST_COMMIT_MESSAGE" value="WP 15.12.26&#10;Controllers' tests have been re-written&#10;Deleter, Deleter's interface has been deleted" />
     <option name="GROUP_MULTIFILE_MERGE_BY_DIRECTORY" value="true" />
   </component>
   <component name="XDebuggerManager">
