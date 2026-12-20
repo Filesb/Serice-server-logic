@@ -74,61 +74,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4383284165417483" />
-      <entry key="MS500" value="3.9876475058196106" />
-      <entry key="S2" value="9.113555492144815" />
-      <entry key="S5" value="12.070224356843424" />
-      <entry key="S10" value="13.41381381906332" />
-      <entry key="S30" value="14.466582952000387" />
-      <entry key="S60" value="14.941335164011676" />
-      <entry key="M2" value="15.527585692015624" />
-      <entry key="M5" value="16.234234131034754" />
-      <entry key="M10" value="16.578501466870005" />
-      <entry key="M15" value="16.709572609881803" />
-      <entry key="M30" value="16.84984058904486" />
-      <entry key="H1" value="16.92547925769186" />
-      <entry key="H2" value="17.552725807805814" />
-      <entry key="H4" value="31.580862344917144" />
-      <entry key="D1" value="416.2085606671346" />
-      <entry key="W1" value="2344.040746921344" />
+      <entry key="MS100" value="1.0185441209656032" />
+      <entry key="MS500" value="2.0241407232562287" />
+      <entry key="S2" value="3.824889042848372" />
+      <entry key="S5" value="5.0438653820373505" />
+      <entry key="S10" value="6.419545389286832" />
+      <entry key="S30" value="8.391264815195436" />
+      <entry key="S60" value="9.235471498954169" />
+      <entry key="M2" value="12.312271448866952" />
+      <entry key="M5" value="29.670608463299935" />
+      <entry key="M10" value="48.43063181765983" />
+      <entry key="M15" value="58.02157438493382" />
+      <entry key="M30" value="70.00880664973968" />
+      <entry key="H1" value="77.08689027964661" />
+      <entry key="H2" value="81.48884006256945" />
+      <entry key="H4" value="97.1088526228724" />
+      <entry key="D1" value="481.885711032438" />
+      <entry key="W1" value="2410.3405369636243" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="6.828703234793904E-283" />
-      <entry key="M2" value="1.481577114865959E-141" />
-      <entry key="M5" value="1.3279732670601193E-56" />
-      <entry key="M10" value="4.108691942407519E-28" />
-      <entry key="M15" value="1.5370978659000765E-18" />
-      <entry key="M30" value="7.0726144069929495E-9" />
-      <entry key="H1" value="5.831459635774669E-4" />
-      <entry key="H2" value="0.2529629965946935" />
-      <entry key="H4" value="7.966558716130816" />
-      <entry key="D1" value="230.49152073690527" />
-      <entry key="W1" value="725.5609954539239" />
+      <entry key="MS500" value="8.76516543085861E-309" />
+      <entry key="S2" value="9.675870101090729E-78" />
+      <entry key="S5" value="1.5641414019991971E-31" />
+      <entry key="S10" value="3.9549227577782053E-16" />
+      <entry key="S30" value="7.340280708661438E-6" />
+      <entry key="S60" value="0.0027092952420623034" />
+      <entry key="M2" value="0.052050890886346075" />
+      <entry key="M5" value="0.3065993761635142" />
+      <entry key="M10" value="0.5537141646766084" />
+      <entry key="M15" value="0.6743061007538308" />
+      <entry key="M30" value="0.8211614396116296" />
+      <entry key="H1" value="0.9066971852415654" />
+      <entry key="H2" value="1.1902582450340289" />
+      <entry key="H4" value="8.708275597580503" />
+      <entry key="D1" value="230.3452234358638" />
+      <entry key="W1" value="726.0456695860508" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4015214966704508" />
-      <entry key="MS500" value="3.9506497361164867" />
-      <entry key="S2" value="9.090728572200375" />
-      <entry key="S5" value="12.058313703398039" />
-      <entry key="S10" value="13.407246652462325" />
-      <entry key="S30" value="14.46423793373632" />
-      <entry key="S60" value="14.940134101531571" />
-      <entry key="M2" value="15.526970929532338" />
-      <entry key="M5" value="16.23398193524283" />
-      <entry key="M10" value="16.578373880448144" />
-      <entry key="M15" value="16.70948717746745" />
-      <entry key="M30" value="16.849797680099535" />
-      <entry key="H1" value="16.92604064854482" />
-      <entry key="H2" value="17.805627421862223" />
-      <entry key="H4" value="39.5466556083631" />
-      <entry key="D1" value="646.696429803696" />
-      <entry key="W1" value="3069.6000553861522" />
+      <entry key="MS100" value="0.9883714185193965" />
+      <entry key="MS500" value="2.0000955647077276" />
+      <entry key="S2" value="3.8135899085704508" />
+      <entry key="S5" value="5.037929897743658" />
+      <entry key="S10" value="6.415740734544691" />
+      <entry key="S30" value="8.3896054622564" />
+      <entry key="S60" value="9.23708786019244" />
+      <entry key="M2" value="12.361953694036623" />
+      <entry key="M5" value="29.972376359535588" />
+      <entry key="M10" value="48.980003613869805" />
+      <entry key="M15" value="58.692353132268735" />
+      <entry key="M30" value="70.82781741526352" />
+      <entry key="H1" value="77.99239947429822" />
+      <entry key="H2" value="82.6784264235245" />
+      <entry key="H4" value="105.8160705064813" />
+      <entry key="D1" value="712.2272474104323" />
+      <entry key="W1" value="3136.3845130797586" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -407,6 +407,7 @@
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;deleter-communication&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
     &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
@@ -415,7 +416,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
     &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   },
@@ -457,6 +458,7 @@
           <value>
             <set>
               <option value="go build Kaban" />
+              <option value="go build Parser.go" />
             </set>
           </value>
         </entry>
