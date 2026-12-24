@@ -28,7 +28,6 @@ func GetDownloadApplicationBuilder(Transferring DownloadBuilderApplication) Appl
 		DownloadFileControl: Application.DownloadFileControl{
 			Downloader: &Transferring.Trans.Download,
 			Uploader:   &Transferring.Trans.HttpFileTransferringCollector.Upload,
-			Deleter:    &Transferring.Trans.Delete,
 			Decoder:    Transferring.Parse.Parser,
 		},
 		Reader: Transferring.Red.Read,
@@ -57,7 +56,6 @@ func GetDownloadEncryptApplicationBuilder(D DownloadEncryptApplication) Applicat
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
 			Uploader:   &D.Transferring.HttpFileTransferringCollector.Upload,
 			Downloader: &D.Transferring.S3FileTransferringCollector.Download,
-			Deleter:    &D.Transferring.Delete,
 		},
 		Decoder: D.Parser,
 	}

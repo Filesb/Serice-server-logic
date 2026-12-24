@@ -4,11 +4,11 @@ import (
 	"Kaban/internal/DomainLevel"
 	"Kaban/internal/Drivers/Crypto"
 	"Kaban/internal/Drivers/Crypto/testCryptoFunctions"
-	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
 	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
+	"Kaban/internal/Drivers/etcd/testFunctions"
 	"bytes"
 	"context"
 	"crypto/rand"
@@ -18,8 +18,10 @@ import (
 	"testing"
 )
 
+const downloadTestContents = "Hello! It's an example"
+
 func PrepareData() ([]byte, []byte) {
-	text := []byte("Hello! It's an example")
+	text := []byte(downloadTestContents)
 	data := make([]byte, 32)
 	io.ReadFull(rand.Reader, data)
 	aes, _ := Crypto.NewAesGcmEncryption().MakeCrypto(data, nil)
@@ -48,26 +50,32 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 		NewDownloadEncryptCrypto      NewDownloadEncryptCrypto
 		NewDownloadEncryptFileControl NewDownloadEncryptFileControl
 		Decoder                       DomainLevel.Decoder
-		f                             testFileTransfering.Flow
+		downloadFails                 bool
 	}
 
 	type args struct {
 		data DownloadEncryptIncomeData
 	}
 
-	label, cipherText := PrepareData()
-	defaultArgs := args{
-		data: DownloadEncryptIncomeData{
-			dst:           io.MultiWriter(),
-			Ctx:           context.Background(),
-			EncryptedName: "12345",
-		},
+	defaultArgs := func() args {
+
+		return args{
+			data: DownloadEncryptIncomeData{
+				dst:           io.MultiWriter(),
+				Ctx:           context.Background(),
+				EncryptedName: "12345",
+			},
+		}
 	}
+	previousKeys := DomainLevel.GetCryptoKeys
+	t.Cleanup(func() { DomainLevel.GetCryptoKeys = previousKeys })
+	label, cipherText := PrepareData()
 	defaultfields := fields{
 		NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-			WriterRedis:  redisTests.NewRedisWriteTest(),
-			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(label),
 			DeleterRedis: redisTests.NewRedisDeleteTest(),
+			WriterRedis:  redisTests.NewRedisWriteTest(),
+			EventReader:  testFunctions.NewEtcdReadTest(0, label),
+			EventWriter:  testFunctions.NewEtcdWrite(0, label),
 		},
 		NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -76,10 +84,8 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 		NewDownloadEncryptFileControl: NewDownloadEncryptFileControl{
 			Uploader:   nil,
 			Downloader: nil,
-			Deleter:    s3Repo.NewS3DeleteTest(),
 		},
 		Decoder: Parsers.GetNewParsing(),
-		f:       *testFileTransfering.GetTestFlow(),
 	}
 	tests := []struct {
 		name    string
@@ -90,7 +96,7 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 		{
 			name:    "test1",
 			fields:  defaultfields,
-			args:    defaultArgs,
+			args:    defaultArgs(),
 			wantErr: false,
 		},
 		{
@@ -103,9 +109,8 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 				},
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
 				Decoder:                       Parsers.GetNewParsing(),
-				f:                             *testFileTransfering.GetTestFlow(),
 			},
-			args:    defaultArgs,
+			args:    defaultArgs(),
 			wantErr: true,
 		},
 		{
@@ -115,7 +120,7 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
 				NewDownloadEncryptFileControl: NewDownloadEncryptFileControl{},
 				Decoder:                       Parsers.GetNewParsing(),
-				f:                             testFileTransfering.GetTestErrorFlow(),
+				downloadFails:                 true,
 			},
 			args: args{
 				data: DownloadEncryptIncomeData{
@@ -130,41 +135,54 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			name: "test4",
 			fields: fields{
 				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-					ReaderRedis:  redisTests.NewRedisReadTest(1),
 					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
 					WriterRedis:  defaultfields.NewDownloadEncryptDelivery.WriterRedis,
+					EventReader:  testFunctions.NewEtcdReadTest(0, label),
+					EventWriter:  testFunctions.NewEtcdWrite(1, label),
 				},
 				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
 				Decoder:                       defaultfields.Decoder,
-				f:                             defaultfields.f,
 			},
-			args:    defaultArgs,
-			wantErr: true,
+			args:    defaultArgs(),
+			wantErr: false,
 		},
 		{
 			name: "test5",
 			fields: fields{
 				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-					ReaderRedis:  defaultfields.NewDownloadEncryptDelivery.ReaderRedis,
 					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
-					WriterRedis:  redisTests.NewRedisWriteTest(0),
+					WriterRedis:  defaultfields.NewDownloadEncryptDelivery.WriterRedis,
+					EventReader:  defaultfields.NewDownloadEncryptDelivery.EventReader,
+					EventWriter:  testFunctions.NewEtcdWrite(1, label),
 				},
-				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
+				NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
+					Aes: testCryptoFunctions.NewAesGcmError(),
+					Rsa: testCryptoFunctions.NewRsaError(),
+				},
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
 				Decoder:                       defaultfields.Decoder,
-				f:                             defaultfields.f,
 			},
-			args:    defaultArgs,
+			args:    defaultArgs(),
 			wantErr: true,
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			x, _ := tt.fields.f.U.Make(nil)
-			x.Upload(bytes.NewReader(cipherText))
-			tt.fields.NewDownloadEncryptFileControl.Uploader = tt.fields.f.U
-			tt.fields.NewDownloadEncryptFileControl.Downloader = tt.fields.f.D
+			source := testFileTransfering.GetTestFlow()
+			destination := testFileTransfering.GetTestFlow()
+			seed, err := source.U.Make(t.Context())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := seed.Upload(bytes.NewReader(cipherText)); err != nil {
+				t.Fatal(err)
+			}
+			tt.fields.NewDownloadEncryptFileControl.Downloader = source.D
+			if tt.fields.downloadFails {
+				tt.fields.NewDownloadEncryptFileControl.Downloader = testFileTransfering.GetTestErrorFlow().D
+			}
+			tt.fields.NewDownloadEncryptFileControl.Uploader = destination.U
 			s := &DownloadEncrypt{
 				NewDownloadEncryptDelivery:    tt.fields.NewDownloadEncryptDelivery,
 				NewDownloadEncryptCrypto:      tt.fields.NewDownloadEncryptCrypto,
@@ -173,6 +191,9 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			}
 			if err := s.DownloadEncryptApplication(tt.args.data); (err != nil) != tt.wantErr {
 				t.Errorf("DownloadEncryptApplication() error = %v, wantErr %v", err, tt.wantErr)
+			}
+			if !tt.wantErr && string(destination.Check()) != downloadTestContents {
+				t.Errorf("downloaded %q, want %q", destination.Check(), downloadTestContents)
 			}
 		})
 	}
@@ -213,6 +234,8 @@ func getFileDataPrepareData() encryptedFileData {
 	}
 }
 func TestDownloadEncrypt_getFileData(t *testing.T) {
+	previousKeys := DomainLevel.GetCryptoKeys
+	t.Cleanup(func() { DomainLevel.GetCryptoKeys = previousKeys })
 	data := getFileDataPrepareData()
 	type fields struct {
 		NewDownloadEncryptDelivery    NewDownloadEncryptDelivery

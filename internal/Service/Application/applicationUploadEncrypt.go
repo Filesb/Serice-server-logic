@@ -21,8 +21,8 @@ type NewUploadEncryptDataManage struct {
 	Encode DomainLevel.Encoder
 }
 type NewUploadEncryptDelivery struct {
-	Uploader    DomainLevel.MakerUploader
-	RedisWriter DomainLevel.WritingRedis
+	Uploader   DomainLevel.MakerUploader
+	EvenWriter DomainLevel.EventWriter
 }
 type UploadEncrypt struct {
 	NewUploadEncryptDataManage
@@ -90,12 +90,7 @@ func (u *UploadEncrypt) UploadEncryptApplication(data UploadEncryptIncomeData) (
 	if err = g.Wait(); err != nil {
 		return "", err
 	}
-
-	err = u.RedisWriter.WriteData(DomainLevel.WriteDataIncomeData{
-		FileName: shortNameFile,
-		Info:     encryptedFileInfo,
-		Ctx:      data.Ctx,
-	})
+	err = u.EvenWriter.SendKey(data.Ctx, []byte(shortNameFile), encryptedFileInfo)
 	if err != nil {
 		return "", err
 	}

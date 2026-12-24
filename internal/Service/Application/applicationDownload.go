@@ -11,7 +11,6 @@ import (
 type DownloadFileControl struct {
 	Downloader DomainLevel.MakerDownloader
 	Uploader   DomainLevel.MakerUploader
-	Deleter    DomainLevel.MakerDeleter
 	Decoder    DomainLevel.Decoder
 }
 

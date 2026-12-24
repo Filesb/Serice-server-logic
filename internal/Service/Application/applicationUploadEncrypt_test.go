@@ -6,14 +6,14 @@ import (
 	"Kaban/internal/Drivers/Crypto/testCryptoFunctions"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
+	etcdTests "Kaban/internal/Drivers/etcd/testFunctions"
 	"bytes"
 	"context"
 	"crypto/rand"
+	"errors"
 	"io"
 	"testing"
-	"time"
 )
 
 func TestUploadEncrypt_encryptFile(t *testing.T) {
@@ -154,154 +154,88 @@ func TestUploadEncrypt_encryptFile(t *testing.T) {
 		})
 	}
 }
+
+type uploadEventRecorder struct {
+	etcdTests.EtcdWriteTest
+	key     string
+	payload []byte
+	calls   int
+	err     error
+}
+
+func (w *uploadEventRecorder) SendKey(ctx context.Context, key, payload []byte) error {
+	w.calls++
+	w.key = string(key)
+	w.payload = bytes.Clone(payload)
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	return w.err
+}
+
 func TestUploadEncrypt_UploadEncryptApplication(t *testing.T) {
-	type fields struct {
-		NewUploadEncryptDataManage NewUploadEncryptDataManage
-		NewUploadEncryptCrypto     NewUploadEncryptCrypto
-		Keys                       DomainLevel.CryptoKeys
-		NewUploadEncryptDelivery   NewUploadEncryptDelivery
-	}
-	type args struct {
-		makeArgs func() args
-		data     UploadEncryptIncomeData
-	}
+	previousKeys := DomainLevel.GetCryptoKeys
+	DomainLevel.GetCryptoKeys = RepoEncrypterKeys.NewNormalKeyTest()
+	t.Cleanup(func() { DomainLevel.GetCryptoKeys = previousKeys })
 
-	defaultFields := fields{
-		NewUploadEncryptDataManage: NewUploadEncryptDataManage{
-			Encode: Parsers.GetNewParsing(),
-		},
-		NewUploadEncryptCrypto: NewUploadEncryptCrypto{
-			Generate: Crypto.GetNewGenerating(),
-			Aes:      Crypto.NewAesGcmEncryption(),
-			Rsa:      Crypto.NewRsaEncryption(),
-		},
-		Keys: func() DomainLevel.CryptoKeys {
-			DomainLevel.GetCryptoKeys = RepoEncrypterKeys.NewNormalKeyTest()
-			return DomainLevel.GetCryptoKeys
-		}(),
-		NewUploadEncryptDelivery: func() NewUploadEncryptDelivery {
-			flow := testFileTransfering.GetTestFlow()
-			d := NewUploadEncryptDelivery{
-				Uploader:    flow.U,
-				RedisWriter: redisTests.NewRedisWriteTest(),
-			}
-			return d
-		}(),
-	}
-
-	defaultArgs := args{
-		makeArgs: func() args {
-			d := UploadEncryptIncomeData{
-				File: bytes.NewReader([]byte("Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!Hello!!")),
-				Name: []byte("Hello"),
-				Ctx:  context.Background(),
-				Size: 100,
-			}
-			return args{
-				data: d,
-			}
-		},
-	}
-
-	tests := []struct {
-		name    string
-		fields  fields
-		args    args
-		wantErr bool
+	writeErr := errors.New("etcd write failed")
+	const contents = "example file contents"
+	for _, tc := range []struct {
+		name       string
+		size       int64
+		aes, rsa   DomainLevel.CryptoMaker
+		writeErr   error
+		wantErr    bool
+		wantWrites int
 	}{
-		{
-			name:    "test1",
-			fields:  defaultFields,
-			args:    defaultArgs.makeArgs(),
-			wantErr: false,
-		},
-		{
-			name:   "test2",
-			fields: defaultFields,
-			args: args{
-				data: UploadEncryptIncomeData{
-					File: defaultArgs.data.File,
-					Name: defaultArgs.data.Name,
-					Ctx:  defaultArgs.data.Ctx,
-					Size: 1000 * 1024 * 1024,
-				},
-			},
-			wantErr: true,
-		},
-		{
-			name: "test3",
-			fields: fields{
-				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
+		{name: "stores metadata", wantWrites: 1},
+		{name: "file too large", size: FileMaxSize, wantErr: true},
+		{name: "file encryption fails", aes: testCryptoFunctions.NewAesGcmError(), wantErr: true},
+		{name: "metadata encryption fails", rsa: testCryptoFunctions.NewRsaError(), wantErr: true},
+		{name: "etcd write fails", writeErr: writeErr, wantErr: true, wantWrites: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			writer := &uploadEventRecorder{err: tc.writeErr}
+			app := UploadEncrypt{
+				NewUploadEncryptDataManage: NewUploadEncryptDataManage{Encode: Parsers.GetNewParsing()},
 				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
-					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
-					Aes:      testCryptoFunctions.NewAesGcmError(),
-					Rsa:      defaultFields.NewUploadEncryptCrypto.Rsa,
+					Generate: Crypto.GetNewGenerating(),
+					Aes:      Crypto.NewAesGcmEncryption(),
+					Rsa:      Crypto.NewRsaEncryption(),
 				},
-				Keys:                     defaultFields.Keys,
-				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,
-			},
-			args:    defaultArgs.makeArgs(),
-			wantErr: true,
-		},
-		{
-			name: "test4",
-			fields: fields{
-				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
-				NewUploadEncryptCrypto: NewUploadEncryptCrypto{
-					Generate: defaultFields.NewUploadEncryptCrypto.Generate,
-					Aes:      defaultFields.NewUploadEncryptCrypto.Aes,
-					Rsa:      testCryptoFunctions.NewRsaError(),
-				},
-				Keys:                     defaultFields.Keys,
-				NewUploadEncryptDelivery: defaultFields.NewUploadEncryptDelivery,
-			},
-			args:    defaultArgs.makeArgs(),
-			wantErr: true,
-		},
-		{
-			name: "test5",
-			fields: fields{
-				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
-				NewUploadEncryptCrypto:     defaultFields.NewUploadEncryptCrypto,
-				Keys:                       defaultFields.Keys,
 				NewUploadEncryptDelivery: NewUploadEncryptDelivery{
-					Uploader:    defaultFields.NewUploadEncryptDelivery.Uploader,
-					RedisWriter: redisTests.NewRedisWriteTest(1),
+					Uploader:   testFileTransfering.GetTestFlow().U,
+					EvenWriter: writer,
 				},
-			},
-			args:    defaultArgs.makeArgs(),
-			wantErr: true,
-		},
-		{
-			name: "test6",
-			fields: fields{
-				NewUploadEncryptDataManage: defaultFields.NewUploadEncryptDataManage,
-				NewUploadEncryptCrypto:     defaultFields.NewUploadEncryptCrypto,
-				Keys:                       defaultFields.Keys,
-				NewUploadEncryptDelivery: NewUploadEncryptDelivery{
-					Uploader:    defaultFields.NewUploadEncryptDelivery.Uploader,
-					RedisWriter: redisTests.NewRedisWriteTest(1),
-				},
-			},
-			args:    defaultArgs.makeArgs(),
-			wantErr: true,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			u := &UploadEncrypt{
-				NewUploadEncryptDataManage: tt.fields.NewUploadEncryptDataManage,
-				NewUploadEncryptCrypto:     tt.fields.NewUploadEncryptCrypto,
-				NewUploadEncryptDelivery:   tt.fields.NewUploadEncryptDelivery,
 			}
-			_, err := u.UploadEncryptApplication(tt.args.data)
-			if (err != nil) != tt.wantErr {
-				t.Errorf("UploadEncryptApplication() error = %v, wantErr %v", err, tt.wantErr)
+			if tc.aes != nil {
+				app.Aes = tc.aes
+			}
+			if tc.rsa != nil {
+				app.Rsa = tc.rsa
+			}
+			size := int64(len(contents))
+			if tc.size != 0 {
+				size = tc.size
+			}
+			name, err := app.UploadEncryptApplication(UploadEncryptIncomeData{
+				File: bytes.NewBufferString(contents), Name: []byte("report.txt"), Ctx: t.Context(), Size: size,
+			})
+			if (err != nil) != tc.wantErr || (tc.writeErr != nil && !errors.Is(err, tc.writeErr)) {
+				t.Fatalf("UploadEncryptApplication returned %v", err)
+			}
+			if writer.calls != tc.wantWrites {
+				t.Fatalf("SendKey called %d times, want %d", writer.calls, tc.wantWrites)
+			}
+			if err != nil {
+				if name != "" {
+					t.Errorf("failed upload returned name %q", name)
+				}
 				return
 			}
-
-			time.Sleep(10 * time.Millisecond)
+			if name == "" || writer.key != name || len(writer.payload) == 0 {
+				t.Errorf("upload returned %q, stored key %q with %d bytes of metadata", name, writer.key, len(writer.payload))
+			}
 		})
 	}
 }

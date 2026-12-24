@@ -31,7 +31,7 @@ func TestNewDownload_DownloadApplication(t *testing.T) {
 	app := NewDownload{
 		DownloadFileControl: DownloadFileControl{
 			Downloader: flow.D, Uploader: TransferringHttpRepo.NewHttpUploader(),
-			Deleter: flow.D_, Decoder: Parsers.GetNewParsing(),
+			Decoder: Parsers.GetNewParsing(),
 		},
 		Reader: redisTests.NewRedisTestDownloadEncrypt([]byte(`"report.txt"`)),
 		Writer: redisTests.NewRedisWriteTest(),
@@ -91,14 +91,6 @@ func (s failedUploadSetup) SetSize(int64) DomainLevel.MakerUploader             
 func (s failedUploadSetup) SetAdditionalWriter(io.Writer) DomainLevel.MakerUploader { return s }
 func (s failedUploadSetup) Make(context.Context) (DomainLevel.Upload, error)        { return nil, s.err }
 
-type failedDeleteSetup struct {
-	DomainLevel.MakerDeleter
-	err error
-}
-
-func (s failedDeleteSetup) SetName(string) DomainLevel.MakerDeleter          { return s }
-func (s failedDeleteSetup) Make(context.Context) (DomainLevel.Delete, error) { return nil, s.err }
-
 type timerRecorder struct {
 	DomainLevel.WritingRedis
 	name string
@@ -123,14 +115,12 @@ func TestDownloadFailuresRestoreTimer(t *testing.T) {
 		{"prepare upload", func(a *NewDownload) { a.Uploader = failedUploadSetup{err: failure} }, true},
 		{"read source", func(a *NewDownload) { a.Downloader = testFileTransfering.NewDownloadError(failure) }, true},
 		{"write destination", func(a *NewDownload) { a.Uploader = testFileTransfering.NewErrorUpload(failure) }, true},
-		{"prepare deletion", func(a *NewDownload) { a.Deleter = failedDeleteSetup{err: failure} }, true},
-		{"delete source", func(a *NewDownload) { a.Deleter = testFileTransfering.NewDeleteError(failure) }, true},
 		{"completed transfer", func(*NewDownload) {}, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			flow := testFileTransfering.GetTestFlow()
 			timer := &timerRecorder{err: restoreErr}
-			app := NewDownload{DownloadFileControl: DownloadFileControl{Downloader: flow.D, Uploader: TransferringHttpRepo.NewHttpUploader(), Deleter: flow.D_, Decoder: Parsers.GetNewParsing()}, Reader: redisTests.NewRedisTestDownloadEncrypt([]byte(`"report.txt"`)), Writer: timer}
+			app := NewDownload{DownloadFileControl: DownloadFileControl{Downloader: flow.D, Uploader: TransferringHttpRepo.NewHttpUploader(), Decoder: Parsers.GetNewParsing()}, Reader: redisTests.NewRedisTestDownloadEncrypt([]byte(`"report.txt"`)), Writer: timer}
 			tc.setup(&app)
 			err := app.DownloadApplication(t.Context(), "file-id", httptest.NewRecorder())
 			if !errors.Is(err, restoreErr) || errors.Is(err, failure) != tc.wantTransferErr {

@@ -6,10 +6,9 @@ import (
 )
 
 type Flow struct {
-	U  DomainLevel.MakerUploader
-	D  DomainLevel.MakerDownloader
-	D_ DomainLevel.MakerDeleter
-	h  *[]byte
+	U DomainLevel.MakerUploader
+	D DomainLevel.MakerDownloader
+	h *[]byte
 }
 
 func (f *Flow) Check() []byte {
@@ -29,9 +28,7 @@ func GetTestFlow() *Flow {
 		D: testDownload{
 			&testHub,
 		},
-		D_: testDelete{
-			h: &testHub,
-		},
+
 		h: &testHub,
 	}
 }
@@ -40,8 +37,5 @@ func GetTestErrorFlow() Flow {
 	return Flow{
 		U: ErrorUpload{err: errors.New("Error")},
 		D: DownloadError{err: errors.New("Errror")},
-		D_: DeleteError{
-			err: errors.New("error"),
-		},
 	}
 }

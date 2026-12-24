@@ -4,7 +4,6 @@ import (
 	"Kaban/internal/DomainLevel"
 	"Kaban/internal/Drivers/Crypto"
 	"Kaban/internal/Drivers/FileTransferring/TransferringHttpRepo"
-	"Kaban/internal/Drivers/FileTransferring/s3Repo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
 	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
@@ -54,7 +53,6 @@ func DownloadEncryptTest(inputData []byte) Application.DownloadEncryptApplicatio
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
 			Uploader:   flow.U,
 			Downloader: flow.D,
-			Deleter:    s3Repo.NewS3DeleteTest(),
 		},
 		Decoder: Parsers.GetNewParsing(),
 	}
@@ -98,7 +96,6 @@ func DownloadEncryptBadRsa(inputData []byte) Application.DownloadEncryptApplicat
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
 			Uploader:   TransferringHttpRepo.NewHttpUploader(),
 			Downloader: flow.D,
-			Deleter:    s3Repo.NewS3DeleteTest(),
 		},
 		Decoder: Parsers.GetNewParsing(),
 	}
@@ -144,7 +141,6 @@ func DownloadEncryptBadAesKey(inputData []byte) Application.DownloadEncryptAppli
 		NewDownloadEncryptFileControl: Application.NewDownloadEncryptFileControl{
 			Uploader:   TransferringHttpRepo.NewHttpUploader(),
 			Downloader: flow.D,
-			Deleter:    s3Repo.NewS3DeleteTest(),
 		},
 		Decoder: Parsers.GetNewParsing(),
 	}

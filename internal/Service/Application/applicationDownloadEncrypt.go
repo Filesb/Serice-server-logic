@@ -16,12 +16,13 @@ import (
 type NewDownloadEncryptFileControl struct {
 	Uploader   DomainLevel.MakerUploader
 	Downloader DomainLevel.MakerDownloader
-	Deleter    DomainLevel.MakerDeleter
 }
 type NewDownloadEncryptDelivery struct {
-	ReaderRedis  DomainLevel.ReadingRedis
+	//ReaderRedis  DomainLevel.ReadingRedis
 	DeleterRedis DomainLevel.DeleterRedis
 	WriterRedis  DomainLevel.WritingRedis
+	EventReader  DomainLevel.EventRead
+	EventWriter  DomainLevel.EventWriter
 }
 
 type NewDownloadEncryptCrypto struct {
@@ -43,20 +44,16 @@ type DownloadEncryptIncomeData struct {
 
 func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeData) (err error) {
 
-	g, _ := errgroup.WithContext(data.Ctx)
-
-	fileInfoInBytes, TTL, err := s.ReaderRedis.GetFileInfo(data.Ctx, []byte(data.EncryptedName))
+	g, ctx := errgroup.WithContext(data.Ctx)
+	CancelCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	fileInfoInBytes, Id, err := s.EventReader.GetKey(data.Ctx, []byte(data.EncryptedName))
 	if err != nil {
 		return err
 	}
-	metadataDeleted := false
-	defer func() {
-		if !metadataDeleted {
-			if restoreErr := s.WriterRedis.ContinueTimer([]byte(data.EncryptedName), TTL); restoreErr != nil {
-				err = errors.Join(err, restoreErr)
-			}
-		}
-	}()
+	g.Go(func() error {
+		return s.EventWriter.KeepAlive(CancelCtx, Id)
+	})
 	key, fileName, err := s.getFileData(fileInfoInBytes)
 	if err != nil {
 		return err
@@ -64,6 +61,7 @@ func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeD
 	defer func() {
 		key.Destroy()
 		fileName.Destroy()
+
 	}()
 	downloadedObject, err := s.Downloader.SetName(data.EncryptedName).Make(data.Ctx)
 	if err != nil {
@@ -86,18 +84,16 @@ func (s *DownloadEncrypt) DownloadEncryptApplication(data DownloadEncryptIncomeD
 		if err != nil {
 			return err
 		}
+		cancel()
 		return nil
 	})
 	if err = g.Wait(); err != nil {
 		return err
 	}
-
-	// Mark this key as expired and then a deleter server will immediately delete a file and its info
-	err = s.WriterRedis.ContinueTimer(fileName.Bytes(), -1)
+	err = s.EventWriter.DeleteKey(data.Ctx, []byte(data.EncryptedName))
 	if err != nil {
 		return err
 	}
-	metadataDeleted = true
 	return nil
 }
 
