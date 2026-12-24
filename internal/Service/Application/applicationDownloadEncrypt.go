@@ -18,11 +18,8 @@ type NewDownloadEncryptFileControl struct {
 	Downloader DomainLevel.MakerDownloader
 }
 type NewDownloadEncryptDelivery struct {
-	//ReaderRedis  DomainLevel.ReadingRedis
-	DeleterRedis DomainLevel.DeleterRedis
-	WriterRedis  DomainLevel.WritingRedis
-	EventReader  DomainLevel.EventRead
-	EventWriter  DomainLevel.EventWriter
+	EventReader DomainLevel.EventRead
+	EventWriter DomainLevel.EventWriter
 }
 
 type NewDownloadEncryptCrypto struct {

@@ -25,18 +25,27 @@ func main() {
 	cmds.SettingSlog()
 	memguard.CatchInterrupt()
 	defer memguard.Purge()
-	connections := cmds.GetConnections()
-	defer connections.CloseConnections()
+	connections, err := cmds.GetConnections()
+	if err != nil {
+		return
+	}
+	defer func() {
+		recover()
+		connections.CloseConnections()
+
+	}()
 	RepoEncrypterKeys.SetKeys()
-	grpcCollector := cmds.GetGrpcCollector(connections.GrpcConnect)
+	grpcCollector := cmds.GetGrpcCollector(connections.GrpcConn)
 	router := mux.NewRouter()
 	cryptoCollector := cmds.GetCryptoCollector()
-	databaseCollector := cmds.GetDatabaseCollector(connections.Db)
-	fileTransferringCollector := cmds.GetFileTransferringCollector(connections.S3)
+	databaseCollector := cmds.GetDatabaseCollector(connections.DbConn)
+	fileTransferringCollector := cmds.GetFileTransferringCollector(connections.S3Conn)
 	parserCollector := cmds.GetParsersCollector()
-	redisCollector := cmds.GetRedisCollector(connections.Conn)
+	redisCollector := cmds.GetRedisCollector(connections.RedisConn)
 	authTokensCollector := cmds.GetTokensAuthCollector()
 	sessionCollector := cmds.GetSessionCollector()
+	etcdCollector := cmds.GetEtcdCollector(&connections)
+
 	apps := cmds.CollectApplicationBuilders(cmds.CollectorsApp{
 		FileTransferringCollector: fileTransferringCollector,
 		RedisCollector:            redisCollector,
@@ -44,6 +53,7 @@ func main() {
 		CryptoCollector:           cryptoCollector,
 		DatabaseCollector:         databaseCollector,
 		AuthTokensCollector:       authTokensCollector,
+		EtcdCollector:             etcdCollector,
 	})
 
 	controllers := cmds.CollectControllers(cmds.CollectorsController{
@@ -96,8 +106,8 @@ func main() {
 	})
 
 	var serverConfig = cmds.ServerConfig(router)
-	runtime.GC()
 	cmds.SetRouters(router, &controllers)
+	runtime.GC()
 
 	wg.Go(func() {
 		select {

@@ -14,6 +14,7 @@ import (
 	"Kaban/internal/Drivers/Parsers"
 	"Kaban/internal/Drivers/RedisInteration"
 	"Kaban/internal/Drivers/Tokens"
+	"Kaban/internal/Drivers/etcd"
 
 	grpcHub "Kaban/internal/Drivers/Grpc"
 
@@ -132,4 +133,17 @@ func GetTokensAuthCollector() TokensAuthCollector {
 
 func GetSessionCollector() httpController.Session {
 	return httpController.GetNewSessionConnect()
+}
+
+type EtcdCollector struct {
+	Writer etcd.EtcdWriter
+	Reader etcd.EtcdReader
+}
+
+func GetEtcdCollector(conn *Conns) EtcdCollector {
+
+	return EtcdCollector{
+		Writer: *etcd.NewEtcdWriter(conn.EtcdConn),
+		Reader: *etcd.NewEtcdReader(conn.EtcdConn),
+	}
 }

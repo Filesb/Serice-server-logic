@@ -8,11 +8,15 @@ import (
 	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
-type etcdWriter struct {
+type EtcdWriter struct {
 	conn *clientv3.Client
 }
 
-func (e *etcdWriter) KeepAlive(ctx context.Context, keyId int64) error {
+func NewEtcdWriter(conn *clientv3.Client) *EtcdWriter {
+	return &EtcdWriter{conn: conn}
+}
+
+func (e *EtcdWriter) KeepAlive(ctx context.Context, keyId int64) error {
 	alive, err := e.conn.KeepAlive(ctx, clientv3.LeaseID(keyId))
 	if err != nil {
 		slog.Error("KeepAlive(etcd): can't start holding", "ERROR", err)
@@ -25,7 +29,7 @@ func (e *etcdWriter) KeepAlive(ctx context.Context, keyId int64) error {
 	return nil
 }
 
-func (e *etcdWriter) DeleteKey(ctx context.Context, key []byte) error {
+func (e *EtcdWriter) DeleteKey(ctx context.Context, key []byte) error {
 
 	_, err := e.conn.Delete(ctx, string(key))
 	if err != nil {
@@ -35,7 +39,7 @@ func (e *etcdWriter) DeleteKey(ctx context.Context, key []byte) error {
 	return nil
 }
 
-func (e *etcdWriter) SendKey(ctx context.Context, key []byte, payload []byte) error {
+func (e *EtcdWriter) SendKey(ctx context.Context, key []byte, payload []byte) error {
 	lease, err := e.conn.Grant(ctx, int64(6*time.Minute.Seconds()))
 	if err != nil {
 		slog.Error("SendKey: error to make Grant object", "ERROR", err)

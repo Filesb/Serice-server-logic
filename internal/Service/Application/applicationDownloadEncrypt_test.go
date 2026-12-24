@@ -6,7 +6,6 @@ import (
 	"Kaban/internal/Drivers/Crypto/testCryptoFunctions"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
 	"Kaban/internal/Drivers/etcd/testFunctions"
 	"bytes"
@@ -72,10 +71,8 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 	label, cipherText := PrepareData()
 	defaultfields := fields{
 		NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-			DeleterRedis: redisTests.NewRedisDeleteTest(),
-			WriterRedis:  redisTests.NewRedisWriteTest(),
-			EventReader:  testFunctions.NewEtcdReadTest(0, label),
-			EventWriter:  testFunctions.NewEtcdWrite(0, label),
+			EventReader: testFunctions.NewEtcdReadTest(0, label),
+			EventWriter: testFunctions.NewEtcdWrite(0, label),
 		},
 		NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -135,10 +132,8 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			name: "test4",
 			fields: fields{
 				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
-					WriterRedis:  defaultfields.NewDownloadEncryptDelivery.WriterRedis,
-					EventReader:  testFunctions.NewEtcdReadTest(0, label),
-					EventWriter:  testFunctions.NewEtcdWrite(1, label),
+					EventReader: testFunctions.NewEtcdReadTest(0, label),
+					EventWriter: testFunctions.NewEtcdWrite(1, label),
 				},
 				NewDownloadEncryptCrypto:      defaultfields.NewDownloadEncryptCrypto,
 				NewDownloadEncryptFileControl: defaultfields.NewDownloadEncryptFileControl,
@@ -151,10 +146,8 @@ func TestDownloadEncrypt_DownloadEncryptApplication(t *testing.T) {
 			name: "test5",
 			fields: fields{
 				NewDownloadEncryptDelivery: NewDownloadEncryptDelivery{
-					DeleterRedis: defaultfields.NewDownloadEncryptDelivery.DeleterRedis,
-					WriterRedis:  defaultfields.NewDownloadEncryptDelivery.WriterRedis,
-					EventReader:  defaultfields.NewDownloadEncryptDelivery.EventReader,
-					EventWriter:  testFunctions.NewEtcdWrite(1, label),
+					EventReader: defaultfields.NewDownloadEncryptDelivery.EventReader,
+					EventWriter: testFunctions.NewEtcdWrite(1, label),
 				},
 				NewDownloadEncryptCrypto: NewDownloadEncryptCrypto{
 					Aes: testCryptoFunctions.NewAesGcmError(),

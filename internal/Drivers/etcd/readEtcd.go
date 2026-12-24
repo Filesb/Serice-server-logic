@@ -7,11 +7,15 @@ import (
 	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
-type etcdReader struct {
+type EtcdReader struct {
 	conn *clientv3.Client
 }
 
-func (e *etcdReader) GetKey(ctx context.Context, key []byte) ([]byte, int64, error) {
+func NewEtcdReader(conn *clientv3.Client) *EtcdReader {
+	return &EtcdReader{conn: conn}
+}
+
+func (e *EtcdReader) GetKey(ctx context.Context, key []byte) ([]byte, int64, error) {
 	resp, err := e.conn.Get(ctx, string(key))
 	if err != nil {
 		slog.Error("GetKey Etcd: error to get a key", "ERROR", err)

@@ -7,6 +7,7 @@ import (
 	"Kaban/internal/Deliver/httpController"
 	"Kaban/internal/DomainLevel"
 	"Kaban/internal/Drivers/Parsers"
+	"Kaban/internal/Drivers/etcd"
 	"Kaban/internal/Protocol/receive"
 	"Kaban/internal/Protocol/send"
 	"Kaban/internal/Service/Application"
@@ -36,18 +37,18 @@ func GetDownloadApplicationBuilder(Transferring DownloadBuilderApplication) Appl
 }
 
 type DownloadEncryptApplication struct {
-	Red          RedisCollector
 	Crypt        CryptoCollector
 	Transferring FileTransferringCollector
 	Parser       Parsers.Parsing
+	EtcdWriter   etcd.EtcdWriter
+	EtcdReader   etcd.EtcdReader
 }
 
 func GetDownloadEncryptApplicationBuilder(D DownloadEncryptApplication) Application.DownloadEncrypt {
 	return Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			WriterRedis:  &D.Red.Write,
-			ReaderRedis:  D.Red.Read,
-			DeleterRedis: D.Red.Delete,
+			EventReader: &D.EtcdReader,
+			EventWriter: &D.EtcdWriter,
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: &D.Crypt.AesCtrRealization,
@@ -130,8 +131,8 @@ func GetUploadEncryptBuilder(d UploadEncrypt) Application.UploadEncrypt {
 			Rsa:      &d.Crypt.RsaRealization,
 		},
 		NewUploadEncryptDelivery: Application.NewUploadEncryptDelivery{
-			Uploader:    &d.Transferring.S3FileTransferringCollector.Upload,
-			RedisWriter: &d.Red.Write,
+			Uploader:   &d.Transferring.S3FileTransferringCollector.Upload,
+			EvenWriter: nil,
 		},
 	}
 }

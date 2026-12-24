@@ -6,8 +6,8 @@ import (
 	"Kaban/internal/Drivers/FileTransferring/TransferringHttpRepo"
 	"Kaban/internal/Drivers/FileTransferring/testFileTransfering"
 	"Kaban/internal/Drivers/Parsers"
-	redisTests "Kaban/internal/Drivers/RedisInteration/tests"
 	"Kaban/internal/Drivers/RepoEncrypterKeys"
+	"Kaban/internal/Drivers/etcd/testFunctions"
 	"Kaban/internal/Service/Application"
 	"bytes"
 	"crypto/rand"
@@ -42,9 +42,8 @@ func DownloadEncryptTest(inputData []byte) Application.DownloadEncryptApplicatio
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			WriterRedis:  redisTests.NewRedisWriteTest(),
-			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: redisTests.NewRedisDeleteTest(),
+			EventReader: testFunctions.NewEtcdReadTest(0, labels),
+			EventWriter: testFunctions.NewEtcdWrite(0, labels),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -85,9 +84,8 @@ func DownloadEncryptBadRsa(inputData []byte) Application.DownloadEncryptApplicat
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			WriterRedis:  redisTests.NewRedisWriteTest(),
-			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: redisTests.NewRedisDeleteTest(),
+			EventReader: testFunctions.NewEtcdReadTest(0, labels),
+			EventWriter: testFunctions.NewEtcdWrite(0, labels),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),
@@ -130,9 +128,8 @@ func DownloadEncryptBadAesKey(inputData []byte) Application.DownloadEncryptAppli
 
 	return &Application.DownloadEncrypt{
 		NewDownloadEncryptDelivery: Application.NewDownloadEncryptDelivery{
-			WriterRedis:  redisTests.NewRedisWriteTest(),
-			ReaderRedis:  redisTests.NewRedisTestDownloadEncrypt(labels),
-			DeleterRedis: redisTests.NewRedisDeleteTest(),
+			EventReader: testFunctions.NewEtcdReadTest(0, labels),
+			EventWriter: testFunctions.NewEtcdWrite(0, labels),
 		},
 		NewDownloadEncryptCrypto: Application.NewDownloadEncryptCrypto{
 			Aes: Crypto.NewAesGcmEncryption(),

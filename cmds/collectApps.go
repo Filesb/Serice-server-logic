@@ -19,6 +19,7 @@ type CollectorsApp struct {
 	CryptoCollector           CryptoCollector
 	DatabaseCollector         DatabaseCollector
 	AuthTokensCollector       TokensAuthCollector
+	EtcdCollector             EtcdCollector
 }
 
 func CollectApplicationBuilders(c CollectorsApp) AppBuilders {
@@ -28,10 +29,11 @@ func CollectApplicationBuilders(c CollectorsApp) AppBuilders {
 		Parse: c.ParserCollector,
 	})
 	downloadEncryptApplication := GetDownloadEncryptApplicationBuilder(DownloadEncryptApplication{
-		Red:          c.RedisCollector,
 		Crypt:        c.CryptoCollector,
 		Transferring: c.FileTransferringCollector,
 		Parser:       c.ParserCollector.Parser,
+		EtcdWriter:   c.EtcdCollector.Writer,
+		EtcdReader:   c.EtcdCollector.Reader,
 	})
 	loginApplication := GetLoginApplicationBuilder(LoginApplication{
 		DB:     c.DatabaseCollector,
