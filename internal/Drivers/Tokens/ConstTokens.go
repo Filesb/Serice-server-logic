@@ -4,11 +4,11 @@ import (
 	"errors"
 	"os"
 
-	"github.com/joho/godotenv"
+	"github.com/awnumar/memguard"
 )
 
 var (
-	Key []byte
+	Key *memguard.LockedBuffer
 )
 
 var ErrorTokenKey = errors.New("the token key wasn't found")
@@ -18,13 +18,10 @@ var ErrorTokenAuthFail = errors.New("token's auth is failed")
 var ErrorTokenFail = errors.New("a token isn't correct")
 var ErrorTokenExpired = errors.New("the token is expired")
 
-func init() {
-	if err := godotenv.Load(); err != nil {
-		panic(err)
+func SetCookie() error {
+	if os.Getenv("KEY_FOR_JWT") == "" {
+		return errors.New("the cookie key wasn't set up")
 	}
-	k := os.Getenv("KEY_FOR_JWT")
-	if k == "" {
-		panic(ErrorTokenKey)
-	}
-	Key = []byte(k)
+	Key = memguard.NewBufferFromBytes([]byte(os.Getenv("KEY_FOR_JWT")))
+	return nil
 }

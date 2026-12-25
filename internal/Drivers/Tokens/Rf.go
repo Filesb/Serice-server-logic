@@ -57,12 +57,12 @@ func (j *RfToken) IsTokenCorrect(Token []byte) error {
 }
 
 func (j *RfToken) SetAdditionalData(bytes []byte) DomainLevel.AuthMaker {
-	return j
+	return &RfToken{}
 }
-func (j *RfToken) Make() (DomainLevel.Auth, error) {
+func (j RfToken) Make() (DomainLevel.Auth, error) {
 	d, err := jose.NewSigner(jose.SigningKey{
 		Algorithm: jose.HS512,
-		Key:       Key,
+		Key:       Key.Bytes(),
 	}, nil)
 
 	if err != nil {
@@ -70,6 +70,7 @@ func (j *RfToken) Make() (DomainLevel.Auth, error) {
 		return nil, ErrorTokenKey
 	}
 
-	j.sig = d
-	return j, nil
+	return &RfToken{
+		sig: d,
+	}, nil
 }

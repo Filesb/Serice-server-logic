@@ -2,9 +2,8 @@ package DomainLevel
 
 import (
 	"encoding/hex"
+	"errors"
 	"os"
-
-	"github.com/joho/godotenv"
 )
 
 type NewServerKeys struct {
@@ -18,25 +17,25 @@ func (s NewServerKeys) GerOurPrivateKey() []byte {
 	return s.WorkerPrivateKey
 }
 
-func init() {
-	err := godotenv.Load()
-	if err != nil {
-		panic(err)
+func SetCryptoKeys() error {
+	if os.Getenv("Public_Key_Master_Server") == "" || os.Getenv("Our_Private_Key") == "" {
+		return errors.New("keys weren't set up ")
 	}
 	masterKey := os.Getenv("Public_Key_Master_Server")
 	ourKey := os.Getenv("Our_Private_Key")
 	k1, err := hex.DecodeString(masterKey)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	k2, err := hex.DecodeString(ourKey)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	ServerKeys = NewServerKeys{
 		MasterKeyPublic:  k1,
 		WorkerPrivateKey: k2,
 	}
+	return nil
 }
 
 func (s NewServerKeys) GetMasterPublicKey() []byte {

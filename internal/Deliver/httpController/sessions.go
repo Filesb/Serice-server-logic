@@ -5,6 +5,7 @@ package httpController
 import (
 	"Kaban/internal/Drivers/Tokens"
 	"encoding/hex"
+	"errors"
 	"log/slog"
 	"net/http"
 	"os"
@@ -18,11 +19,13 @@ const TokenName = "token6"
 
 var store *sessions.CookieStore
 
-func init() {
-	key := os.Getenv("session_key")
-	keyIntoBytes, err := hex.DecodeString(key)
+func SetSessions() error {
+	if os.Getenv("session_key") == "" {
+		return errors.New("the session key wasn't set up")
+	}
+	keyIntoBytes, err := hex.DecodeString(os.Getenv("session_key"))
 	if err != nil {
-		panic(err)
+		return err
 	}
 	store = sessions.NewCookieStore(keyIntoBytes)
 	store.Options = &sessions.Options{
@@ -32,6 +35,7 @@ func init() {
 		HttpOnly: true,
 		SameSite: http.SameSiteDefaultMode,
 	}
+	return nil
 }
 
 type Session interface {

@@ -63,7 +63,7 @@ func (j *JwtToken) SetAdditionalData(bytes []byte) DomainLevel.AuthMaker {
 func (j *JwtToken) Make() (DomainLevel.Auth, error) {
 	d, err := jose.NewSigner(jose.SigningKey{
 		Algorithm: jose.HS512,
-		Key:       Key,
+		Key:       Key.Bytes(),
 	}, nil)
 
 	if err != nil {

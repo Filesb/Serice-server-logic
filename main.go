@@ -20,7 +20,12 @@ import (
 func main() {
 	err := godotenv.Load()
 	if err != nil {
-		panic(err)
+		slog.Error("Error to load env", "ERROR", err)
+	}
+	err = cmds.SetEnvironments()
+	if err != nil {
+		slog.Error("Error to set environments", "ERROR", err)
+		return
 	}
 	cmds.SettingSlog()
 	memguard.CatchInterrupt()
