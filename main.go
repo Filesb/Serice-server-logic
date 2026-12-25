@@ -75,6 +75,7 @@ func main() {
 
 	preparingData, err := protocolFirst.GetEncryptedPacket()
 	if err != nil {
+		slog.Error("Error to get an encrypted packet", "ERROR", err)
 		return
 	}
 	grpcMaker, err := grpcCollector.Reqs.Make(context.Background())
@@ -92,18 +93,18 @@ func main() {
 
 	timeDuration, err := GetPacketData.GetPacketData(data)
 	if err != nil {
-		panic(err)
+		slog.Error("Error to get a packet", "ERROR", err)
+		return
 	}
 	ticker := time.NewTicker(timeDuration)
 	defer ticker.Stop()
 
-	stopSignal := make(chan struct{}, 1)
 	var wg sync.WaitGroup
 	wg.Go(func() {
 		for _ = range ticker.C {
 			exchangeTime, err := tryPacket(redisCollector, GetPacketData)
 			if err != nil {
-				stopSignal <- struct{}{}
+				slog.Error("Error to get a packet", "ERROR", err)
 				return
 			}
 			ticker = time.NewTicker(exchangeTime)
@@ -115,13 +116,6 @@ func main() {
 	runtime.GC()
 
 	wg.Go(func() {
-		select {
-		case _, _ = <-stopSignal:
-			return
-
-		default:
-
-		}
 		slog.Info("The server started at", "Configure", serverConfig.Addr)
 		if err = serverConfig.ListenAndServe(); err != nil {
 			slog.Error("Server couldn't start", "Error", err)
@@ -129,7 +123,6 @@ func main() {
 
 		}
 	})
-
 	wg.Wait()
 }
 

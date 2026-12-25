@@ -4,14 +4,8 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 24.12.26&#10;&#10;Some fixes">
-      <change afterPath="$PROJECT_DIR$/cmds/prepareEnvironments.go" afterDir="false" />
+    <list default="true" id="49760499-503e-43ce-b7ac-72d37fa96e13" name="Changes" comment="WP 25.12.26&#10;&#10;&#10;The functions prepareEnvironments has been added. It sets up environments in packages. &#10;&#10;Packages that have used init functions before  use SetUp functions now.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Deliver/httpController/sessions.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/DomainLevel/ServerKeys.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/DomainLevel/ServerKeys.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Tokens/ConstTokens.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Tokens/ConstTokens.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Tokens/Jwt.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Tokens/Jwt.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/Drivers/Tokens/Rf.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/Drivers/Tokens/Rf.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/main.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -80,61 +74,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000004892198864" />
-      <entry key="MS500" value="1.0810303511656978" />
-      <entry key="S2" value="2.215735062558813" />
-      <entry key="S5" value="3.9838371188513273" />
-      <entry key="S10" value="6.125699362918697" />
-      <entry key="S30" value="13.349520444268691" />
-      <entry key="S60" value="23.50502527309601" />
-      <entry key="M2" value="38.09881887250782" />
-      <entry key="M5" value="60.026721114942255" />
-      <entry key="M10" value="77.31530028629803" />
-      <entry key="M15" value="86.94995762075077" />
-      <entry key="M30" value="100.59407268852797" />
-      <entry key="H1" value="109.71468077878419" />
-      <entry key="H2" value="116.97674040845497" />
-      <entry key="H4" value="161.50213114332806" />
-      <entry key="D1" value="957.3535928348937" />
-      <entry key="W1" value="3239.286051974072" />
+      <entry key="MS100" value="1.000014841579068" />
+      <entry key="MS500" value="1.124444948493434" />
+      <entry key="S2" value="2.848380280786469" />
+      <entry key="S5" value="5.265617430507435" />
+      <entry key="S10" value="6.804388932941324" />
+      <entry key="S30" value="8.367135403836492" />
+      <entry key="S60" value="10.014971311075465" />
+      <entry key="M2" value="19.016542082877063" />
+      <entry key="M5" value="57.84572949922958" />
+      <entry key="M10" value="104.68023084524447" />
+      <entry key="M15" value="133.38927949530589" />
+      <entry key="M30" value="175.8723420741583" />
+      <entry key="H1" value="205.32536527799866" />
+      <entry key="H2" value="224.73164163756283" />
+      <entry key="H4" value="274.4194043252922" />
+      <entry key="D1" value="1072.258555590504" />
+      <entry key="W1" value="3357.9861035172444" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="9.586339177031112E-42" />
-      <entry key="MS500" value="6.256724160948654E-9" />
-      <entry key="S2" value="0.009923370847455528" />
-      <entry key="S5" value="0.2744800635076597" />
-      <entry key="S10" value="1.1824956096301993" />
-      <entry key="S30" value="5.110378394677385" />
-      <entry key="S60" value="9.710690597631197" />
-      <entry key="M2" value="15.578711307304289" />
-      <entry key="M5" value="22.84223785123187" />
-      <entry key="M10" value="27.275774739455972" />
-      <entry key="M15" value="29.499053388345974" />
-      <entry key="M30" value="32.53351469358395" />
-      <entry key="H1" value="34.534004789316" />
-      <entry key="H2" value="36.559942603369564" />
-      <entry key="H4" value="55.97136001771872" />
-      <entry key="D1" value="437.4662657034235" />
-      <entry key="W1" value="1138.5268201775375" />
+      <entry key="MS100" value="2.171878272932878E-27" />
+      <entry key="MS500" value="6.95419799862158E-6" />
+      <entry key="S2" value="0.08545075043607464" />
+      <entry key="S5" value="0.5661431405057885" />
+      <entry key="S10" value="1.0639362662614527" />
+      <entry key="S30" value="1.6337544617412467" />
+      <entry key="S60" value="2.0027459480378056" />
+      <entry key="M2" value="3.095159270569115" />
+      <entry key="M5" value="8.48407160086351" />
+      <entry key="M10" value="17.17663798401493" />
+      <entry key="M15" value="23.076871258062557" />
+      <entry key="M30" value="32.178964044500674" />
+      <entry key="H1" value="38.63744820570781" />
+      <entry key="H2" value="43.33079499660661" />
+      <entry key="H4" value="63.525192884040315" />
+      <entry key="D1" value="444.3874474935469" />
+      <entry key="W1" value="1147.3841597320484" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.03039594080926186" />
-      <entry key="MS500" value="0.5654194925556656" />
-      <entry key="S2" value="1.9783328350644127" />
-      <entry key="S5" value="4.079717017743242" />
-      <entry key="S10" value="7.120861045573773" />
-      <entry key="S30" value="18.250066534276144" />
-      <entry key="S60" value="33.02119124948242" />
-      <entry key="M2" value="53.521084218384566" />
-      <entry key="M5" value="82.7751021953877" />
-      <entry key="M10" value="104.53379909791562" />
-      <entry key="M15" value="116.40730478278525" />
-      <entry key="M30" value="133.10434334335275" />
-      <entry key="H1" value="144.23628374244967" />
-      <entry key="H2" value="153.53008978128688" />
-      <entry key="H4" value="217.46829924573524" />
-      <entry key="D1" value="1394.8128098826653" />
-      <entry key="W1" value="4377.810223906621" />
+      <entry key="MS100" value="0.049051042262334386" />
+      <entry key="MS500" value="0.6710769042866003" />
+      <entry key="S2" value="2.775728141255255" />
+      <entry key="S5" value="5.725181952931216" />
+      <entry key="S10" value="7.791628728285828" />
+      <entry key="S30" value="9.94869248692713" />
+      <entry key="S60" value="11.972032323070657" />
+      <entry key="M2" value="22.071141925947988" />
+      <entry key="M5" value="66.28817094691429" />
+      <entry key="M10" value="121.81665671939318" />
+      <entry key="M15" value="156.43056768838719" />
+      <entry key="M30" value="208.0267288043232" />
+      <entry key="H1" value="243.9481141827688" />
+      <entry key="H2" value="268.0542052930521" />
+      <entry key="H4" value="337.938518367114" />
+      <entry key="D1" value="1516.6388179721662" />
+      <entry key="W1" value="4505.367591073328" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -689,7 +683,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="WP 13.10.26&#10;Some changes have been invoked to Crypto functions:&#10;- The implementation of AES-GCM has been changed&#10;&#10;Tests for application download and upload have been written.&#10;Tests for the functions UploadEncrypt and DownloadEncrypt have been written." />
     <MESSAGE value="WP 17.10.26&#10;&#10;Added tests for IOApplicationCrypto and for IOApplication" />
     <MESSAGE value="WP 17.10.26&#10;&#10;Application interfaces and consts have been moved to another file" />
     <MESSAGE value="WP 20.10.26&#10;Tests for functions  are being written&#10;&#10;Signs have been moved to a special category" />
@@ -714,7 +707,8 @@
     <MESSAGE value="WP 15.12.26&#10;Controllers' tests have been re-written&#10;Deleter, Deleter's interface has been deleted" />
     <MESSAGE value="WP 24.12.26&#10;&#10;Etcd interfaces have been made" />
     <MESSAGE value="WP 24.12.26&#10;&#10;Some fixes" />
-    <option name="LAST_COMMIT_MESSAGE" value="WP 24.12.26&#10;&#10;Some fixes" />
+    <MESSAGE value="WP 25.12.26&#10;&#10;&#10;The functions prepareEnvironments has been added. It sets up environments in packages. &#10;&#10;Packages that have used init functions before  use SetUp functions now." />
+    <option name="LAST_COMMIT_MESSAGE" value="WP 25.12.26&#10;&#10;&#10;The functions prepareEnvironments has been added. It sets up environments in packages. &#10;&#10;Packages that have used init functions before  use SetUp functions now." />
     <option name="GROUP_MULTIFILE_MERGE_BY_DIRECTORY" value="true" />
   </component>
   <component name="XDebuggerManager">
